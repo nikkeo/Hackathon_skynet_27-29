@@ -1,0 +1,4 @@
+interface:
+  display_name: "gpt2md"
+  short_description: "Экспорт чатов в Markdown с картинками"
+  default_prompt: "Используй $gpt2md: экспортируй этот чат в Markdown для Obsidian с изображениями и отчётом о полноте."
