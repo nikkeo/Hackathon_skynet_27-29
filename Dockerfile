@@ -5,6 +5,7 @@ COPY pyproject.toml uv.lock ./
 COPY src ./src
 COPY dashboard ./dashboard
 COPY data/evaluation ./data/evaluation
+COPY config ./config
 COPY data/demo/demo_offer.json ./data/demo/demo_offer.json
 RUN uv sync --frozen --no-dev
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1

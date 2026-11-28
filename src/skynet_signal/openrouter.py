@@ -58,6 +58,8 @@ class OpenRouterClient:
         self.sleep = sleep
 
     async def complete(self, *, model: str, messages: list[dict], schema: dict, name: str) -> Completion:
+        if self.settings.execution_backend != "openrouter":
+            raise ProviderError("external_agent_mode_no_api")
         key = self.settings.openrouter_api_key.get_secret_value()
         if not key:
             raise ProviderError("api_key_missing")

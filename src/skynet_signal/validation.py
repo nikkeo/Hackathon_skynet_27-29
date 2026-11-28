@@ -51,7 +51,7 @@ JUDGE_SCHEMA = {
     "properties": {
         "conversation_id": {"type": "string"},
         "verdict": {"type": "string", "enum": ["pass", "fail", "insufficient_data"]},
-        "checks": {"type": "array", "minItems": 5, "maxItems": 50, "items": {
+        "checks": {"type": "array", "minItems": 12, "maxItems": 50, "items": {
             "type": "object", "additionalProperties": False,
             "required": ["kind", "field_path", "verdict", "explanation", "evidence_turn_ids"],
             "properties": {
@@ -87,6 +87,11 @@ def validate_judgment(value, conversation, analysis):
         issues.append({"path": "/conversation_id", "code": "id_mismatch"})
     if set(c["kind"] for c in value["checks"]) != set(JUDGE_KINDS):
         issues.append({"path": "/checks", "code": "missing_judge_dimensions"})
+    required = {("outcome_and_sentiment", "/" + k + "/value") for k in ["outcome", "sentiment_start", "sentiment_end"]}
+    required |= {("applicability", "/criteria/" + k + "/status") for k in CRITERIA}
+    present = {(c["kind"], c["field_path"]) for c in value["checks"]}
+    for kind, pointer in sorted(required - present):
+        issues.append({"path": "/checks", "code": "missing_explicit_field_check", "kind": kind, "field_path": pointer})
     ids = {t.id for t in conversation.utterances}
     for c in value["checks"]:
         if not set(c["evidence_turn_ids"]) <= ids:

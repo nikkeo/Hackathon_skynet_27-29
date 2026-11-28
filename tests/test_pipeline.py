@@ -9,6 +9,7 @@ from skynet_signal.analytics import dashboard
 from skynet_signal.pipeline import Pipeline, worker_lock
 from skynet_signal.openrouter import ProviderError
 from skynet_signal.validation import JUDGE_KINDS, ResultValidationError, validate_analysis, validate_judgment
+from skynet_signal.contracts import CRITERIA
 
 
 def test_persistent_batch_cache_and_resume(pipeline, conversation):
@@ -63,10 +64,13 @@ def test_assets_change_invalidates_job_and_cache(pipeline, conversation, analysi
 
 
 def judgment(conversation, verdict="pass"):
+    checks = [("outcome_and_sentiment", "/" + k + "/value") for k in ["outcome", "sentiment_start", "sentiment_end"]]
+    checks += [("applicability", "/criteria/" + k + "/status") for k in CRITERIA]
+    checks += [(k, "") for k in ["evidence", "factual_grounding", "recommendations"]]
     return {"conversation_id": conversation.conversation_id, "verdict": verdict, "checks": [
-        {"kind": kind, "field_path": "", "verdict": verdict if index == 0 else "pass",
+        {"kind": kind, "field_path": pointer, "verdict": verdict if index == 0 else "pass",
          "explanation": "Контрольный тест.", "evidence_turn_ids": ["u01"]}
-        for index, kind in enumerate(JUDGE_KINDS)]}
+        for index, (kind, pointer) in enumerate(checks)]}
 
 
 def test_judge_is_separate_and_flags_excluded(pipeline, conversation, analysis):

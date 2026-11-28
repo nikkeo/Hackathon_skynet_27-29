@@ -43,6 +43,8 @@ class Assets:
     judge_rubric: dict
     signature: str
     draft: bool
+    analyzer_instruction: str = ANALYZER_SYSTEM
+    judge_instruction: str = JUDGE_SYSTEM
 
     @classmethod
     def load(cls, settings: Settings):
@@ -52,6 +54,8 @@ class Assets:
         schema = json.loads((folder / "analysis_schema.json").read_text())
         few = json.loads((folder / "few_shot.json").read_text())
         judge = yaml.safe_load((folder / "judge_rubric.yaml").read_text())
+        analyzer_instruction = (folder / "analyzer_instructions.md").read_text() if (folder / "analyzer_instructions.md").exists() else ANALYZER_SYSTEM
+        judge_instruction = (folder / "judge_instructions.md").read_text() if (folder / "judge_instructions.md").exists() else JUDGE_SYSTEM
         try:
             Draft202012Validator.check_schema(schema)
         except SchemaError:
@@ -70,11 +74,13 @@ class Assets:
             validate_analysis(example["output"], sample, schema)
         signature = digest({"rubric": rubric, "offer": offer, "schema": schema,
                             "examples": few, "judge": judge,
-                            "analyzer_system": ANALYZER_SYSTEM, "judge_system": JUDGE_SYSTEM,
-                            "validation_version": 1,
-                            "max_output_tokens": settings.openrouter_max_output_tokens})
+                            "analyzer_system": analyzer_instruction, "judge_system": judge_instruction,
+                            "validation_version": 2,
+                            "execution_backend": settings.execution_backend,
+                            "max_output_tokens": settings.openrouter_max_output_tokens if settings.execution_backend == "openrouter" else None})
         return cls(rubric, offer, schema, few["examples"], judge, signature,
-                   rubric.get("review_status") != "approved" or few.get("status") != "approved")
+                   rubric.get("review_status") != "approved" or few.get("status") != "approved",
+                   analyzer_instruction, judge_instruction)
 
     def analyzer_signature(self, model: str) -> str:
         return digest({"assets": self.signature, "role": "analyze", "model": model})
@@ -85,7 +91,7 @@ class Assets:
     def analyzer_messages(self, conversation: Conversation) -> list[dict]:
         if conversation.offer_id != self.offer["id"]:
             raise ValueError("Unknown offer_id; add the correct offer before analysis")
-        messages = [{"role": "system", "content": ANALYZER_SYSTEM + "\nРубрика:\n" +
+        messages = [{"role": "system", "content": self.analyzer_instruction + "\nРубрика:\n" +
                      json.dumps(self.rubric, ensure_ascii=False) + "\nСправочник:\n" + json.dumps(self.offer, ensure_ascii=False)}]
         target = conversation.prompt_input()
         target_turns = digest([{k: t[k] for k in ["role", "text"]} for t in target["utterances"]])
@@ -104,7 +110,7 @@ class Assets:
 
     def judge_messages(self, conversation: Conversation, analysis: dict) -> list[dict]:
         return [
-            {"role": "system", "content": JUDGE_SYSTEM + "\nБизнес-рубрика:\n" + json.dumps(self.rubric, ensure_ascii=False) +
+            {"role": "system", "content": self.judge_instruction + "\nБизнес-рубрика:\n" + json.dumps(self.rubric, ensure_ascii=False) +
              "\nРубрика судьи:\n" + json.dumps(self.judge_rubric, ensure_ascii=False) + "\nСправочник:\n" + json.dumps(self.offer, ensure_ascii=False)},
             {"role": "user", "content": json.dumps({"conversation": conversation.prompt_input(), "analyzer_output": analysis}, ensure_ascii=False)},
         ]

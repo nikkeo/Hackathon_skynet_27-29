@@ -1,0 +1,890 @@
+{
+  "status": "assistant_revised_pending_human_review",
+  "rubric_version": "skynet-sales-v2-calibration-draft",
+  "warning": "These examples are NOT approved human labels. Review and regenerate after corrections.",
+  "examples": [
+    {
+      "example_id": "GS-002",
+      "input": {
+        "conversation_id": "GS-002",
+        "offer_id": "DEMO-HOME-250-v1",
+        "utterances": [
+          {
+            "id": "u01",
+            "role": "customer",
+            "text": "Мне кажется, нынешнего интернета мало. Может, нужен другой вариант?"
+          },
+          {
+            "id": "u02",
+            "role": "seller",
+            "text": "Берите самый быстрый, он всем подходит."
+          },
+          {
+            "id": "u03",
+            "role": "customer",
+            "text": "А вы даже не спросили, что у меня дома работает."
+          },
+          {
+            "id": "u04",
+            "role": "seller",
+            "text": "Это неважно, самый быстрый всем лучше."
+          },
+          {
+            "id": "u05",
+            "role": "customer",
+            "text": "Ладно, какие расходы?"
+          },
+          {
+            "id": "u06",
+            "role": "seller",
+            "text": "4800 за 90 дней, 1000 подключение и 300 аренда терминала за период: всего 6100. Возможную замену своего роутера обсудим отдельно после проверки."
+          },
+          {
+            "id": "u07",
+            "role": "customer",
+            "text": "Хорошо, оформляйте заявку на проверку адреса."
+          },
+          {
+            "id": "u08",
+            "role": "seller",
+            "text": "Передаём заявку. По её результату свяжемся по телефону."
+          },
+          {
+            "id": "u09",
+            "role": "customer",
+            "text": "Отлично, такой порядок мне нравится, согласен."
+          }
+        ]
+      },
+      "output": {
+        "conversation_id": "GS-002",
+        "outcome": {
+          "value": "application_agreed",
+          "evidence_turn_ids": [
+            "u07",
+            "u08",
+            "u09"
+          ]
+        },
+        "sentiment_start": {
+          "value": "neutral",
+          "evidence_turn_ids": [
+            "u01"
+          ],
+          "note": "Начальная тональность клиента по рубрике, черновая оценка."
+        },
+        "sentiment_end": {
+          "value": "positive",
+          "evidence_turn_ids": [
+            "u05",
+            "u07",
+            "u09"
+          ],
+          "note": "Заключительная часть доступного эпизода, включая краткие подтверждения; не CSAT и не NPS."
+        },
+        "criteria": {
+          "needs_discovery": {
+            "status": "not_met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "reason": "Подбирает без выяснения задач, после замечания клиента отказывается уточнять."
+          },
+          "price_transparency": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u05",
+              "u06"
+            ],
+            "reason": "Полный обязательный платёж разложен и посчитан верно."
+          },
+          "objection_handling": {
+            "status": "not_met",
+            "evidence_turn_ids": [
+              "u03",
+              "u04"
+            ],
+            "reason": "Сомнение в обоснованности подбора обесценено."
+          },
+          "next_step": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u07",
+              "u08",
+              "u09"
+            ],
+            "reason": "Заявка и порядок продолжения согласованы."
+          },
+          "equipment_explanation": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Отдельного вопроса об оборудовании и необходимости объяснять его функции нет."
+          },
+          "accurate_promises": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u06"
+            ],
+            "reason": "Свой роутер проверяется до возможной замены и отдельного согласования; границы технических условий обозначены."
+          }
+        },
+        "to_improve": [
+          {
+            "code": "needs_discovery",
+            "title": "Выявление потребностей",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "action": "Уточнить главную задачу и существенные ограничения до рекомендации; не повторять вопросы, на которые клиент уже ответил."
+          },
+          {
+            "code": "objection_handling",
+            "title": "Содержательная работа с возражением",
+            "evidence_turn_ids": [
+              "u03",
+              "u04"
+            ],
+            "action": "Разобрать конкретную причину сомнения и ответить на неё; не требовать повторного уточнения уже ясного вопроса."
+          }
+        ],
+        "what_is_good": [
+          {
+            "code": "price_transparency",
+            "title": "Полный первый платёж",
+            "evidence_turn_ids": [
+              "u05",
+              "u06"
+            ],
+            "action": "Прозрачно разделять ежемесячную цену и расходы на старте."
+          },
+          {
+            "code": "next_step",
+            "title": "Согласованный следующий шаг",
+            "evidence_turn_ids": [
+              "u07",
+              "u08",
+              "u09"
+            ],
+            "action": "Фиксировать взаимно согласованный следующий шаг."
+          },
+          {
+            "code": "accurate_promises",
+            "title": "Подтверждённость обещаний",
+            "evidence_turn_ids": [
+              "u06"
+            ],
+            "action": "Отделять необходимость проверки от подтверждённой совместимости."
+          }
+        ],
+        "real_connection_status": "unknown",
+        "revenue_rub": null
+      }
+    },
+    {
+      "example_id": "GS-011",
+      "input": {
+        "conversation_id": "GS-011",
+        "offer_id": "DEMO-HOME-250-v1",
+        "utterances": [
+          {
+            "id": "u01",
+            "role": "customer",
+            "text": "Перед решением хочу посчитать всё. Сколько именно нужно заплатить в начале?"
+          },
+          {
+            "id": "u02",
+            "role": "seller",
+            "text": "4800 за 90 дней, подключение 1000, аренда терминала за этот период 300. Итого 6100 рублей. Если свой роутер не подойдёт, замену сначала отдельно согласуем."
+          },
+          {
+            "id": "u03",
+            "role": "customer",
+            "text": "То есть покупка роутера автоматически в этот итог не добавлена?"
+          },
+          {
+            "id": "u04",
+            "role": "seller",
+            "text": "Верно. Сначала проверка модели, потом отдельное решение о покупке, если потребуется."
+          },
+          {
+            "id": "u05",
+            "role": "customer",
+            "text": "Понятно, пока посчитаю бюджет."
+          },
+          {
+            "id": "u06",
+            "role": "seller",
+            "text": "Завтра после 18:00 вернёмся к расчёту по телефону?"
+          },
+          {
+            "id": "u07",
+            "role": "customer",
+            "text": "Да, можно."
+          }
+        ]
+      },
+      "output": {
+        "conversation_id": "GS-011",
+        "outcome": {
+          "value": "deferred",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        "sentiment_start": {
+          "value": "neutral",
+          "evidence_turn_ids": [
+            "u01"
+          ],
+          "note": "Начальная тональность клиента по рубрике, черновая оценка."
+        },
+        "sentiment_end": {
+          "value": "neutral",
+          "evidence_turn_ids": [
+            "u03",
+            "u05",
+            "u07"
+          ],
+          "note": "Заключительная часть доступного эпизода, включая краткие подтверждения; не CSAT и не NPS."
+        },
+        "criteria": {
+          "price_transparency": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "reason": "Все обязательные части и итог указаны, дополнительная покупка условна."
+          },
+          "equipment_explanation": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u03",
+              "u04"
+            ],
+            "reason": "Объяснена проверка своего роутера до замены."
+          },
+          "next_step": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "reason": "Согласовано время повторного обсуждения, заявки нет."
+          },
+          "needs_discovery": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "В эпизоде не проводится подбор подключения по задачам клиента."
+          },
+          "objection_handling": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Содержательного сомнения, требующего аргументации, в эпизоде нет."
+          },
+          "accurate_promises": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u02",
+              "u04"
+            ],
+            "reason": "Совместимость своего роутера проверяется до отдельного решения о замене; неподтверждённая замена не навязана."
+          }
+        },
+        "to_improve": [],
+        "what_is_good": [
+          {
+            "code": "price_transparency",
+            "title": "Полный первый платёж",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "action": "Прозрачно разделять ежемесячную цену и расходы на старте."
+          },
+          {
+            "code": "equipment_explanation",
+            "title": "Оборудование и совместимость",
+            "evidence_turn_ids": [
+              "u03",
+              "u04"
+            ],
+            "action": "Объяснять функции устройств и проверять возможность использовать оборудование клиента."
+          },
+          {
+            "code": "next_step",
+            "title": "Согласованный следующий шаг",
+            "evidence_turn_ids": [
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "action": "Фиксировать взаимно согласованный следующий шаг."
+          },
+          {
+            "code": "accurate_promises",
+            "title": "Подтверждённость обещаний",
+            "evidence_turn_ids": [
+              "u02",
+              "u04"
+            ],
+            "action": "Отделять необходимость проверки от подтверждённой совместимости."
+          }
+        ],
+        "real_connection_status": "unknown",
+        "revenue_rub": null
+      }
+    },
+    {
+      "example_id": "GS-022",
+      "input": {
+        "conversation_id": "GS-022",
+        "offer_id": "DEMO-HOME-250-v1",
+        "utterances": [
+          {
+            "id": "u01",
+            "role": "customer",
+            "text": "Я только недавно купил роутер, и меня раздражает требование опять покупать новый. Почему уже надо менять?"
+          },
+          {
+            "id": "u02",
+            "role": "seller",
+            "text": "Потому что нужен наш, свой даже не смотрим."
+          },
+          {
+            "id": "u03",
+            "role": "customer",
+            "text": "Модель назвать могу. Разве совместимость не проверяется?"
+          },
+          {
+            "id": "u04",
+            "role": "seller",
+            "text": "Нет, все чужие устройства не подходят, покупайте новый."
+          },
+          {
+            "id": "u05",
+            "role": "customer",
+            "text": "Меня это бесит. Тогда отказываюсь от подключения."
+          }
+        ]
+      },
+      "output": {
+        "conversation_id": "GS-022",
+        "outcome": {
+          "value": "declined",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        "sentiment_start": {
+          "value": "negative",
+          "evidence_turn_ids": [
+            "u01"
+          ],
+          "note": "Начальная тональность клиента по рубрике, черновая оценка."
+        },
+        "sentiment_end": {
+          "value": "negative",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ],
+          "note": "Заключительная часть доступного эпизода, включая краткие подтверждения; не CSAT и не NPS."
+        },
+        "criteria": {
+          "equipment_explanation": {
+            "status": "not_met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "reason": "Замена навязана без проверки, несовместимость всех устройств выдумана."
+          },
+          "objection_handling": {
+            "status": "not_met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "reason": "На возражение об обязательной покупке отвечает необоснованным запретом."
+          },
+          "needs_discovery": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "В эпизоде не проводится подбор подключения по задачам клиента."
+          },
+          "price_transparency": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Ценовой этап и оформление платного подключения в эпизоде не начались."
+          },
+          "next_step": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Клиент окончательно отказался от предложения; продолжение не требуется."
+          },
+          "accurate_promises": {
+            "status": "not_met",
+            "evidence_turn_ids": [
+              "u02",
+              "u04"
+            ],
+            "reason": "Все чужие устройства объявлены несовместимыми без проверки конкретной модели; это неподтверждённое техническое утверждение."
+          }
+        },
+        "to_improve": [
+          {
+            "code": "equipment_explanation",
+            "title": "Оборудование и совместимость",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "action": "Ответить на конкретный вопрос об устройстве и проверить совместимость до покупки."
+          },
+          {
+            "code": "objection_handling",
+            "title": "Содержательная работа с возражением",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "action": "Разобрать конкретную причину сомнения и ответить на неё; не требовать повторного уточнения уже ясного вопроса."
+          },
+          {
+            "code": "accurate_promises",
+            "title": "Подтверждённость обещаний",
+            "evidence_turn_ids": [
+              "u02",
+              "u04"
+            ],
+            "action": "Проверить совместимость конкретной модели до технического обещания."
+          }
+        ],
+        "what_is_good": [],
+        "real_connection_status": "unknown",
+        "revenue_rub": null
+      }
+    },
+    {
+      "example_id": "GS-031",
+      "input": {
+        "conversation_id": "GS-031",
+        "offer_id": "DEMO-HOME-250-v1",
+        "utterances": [
+          {
+            "id": "u01",
+            "role": "customer",
+            "text": "Давайте реалистично: такая выгода почти ничего мне не даёт. Зачем переходить?"
+          },
+          {
+            "id": "u02",
+            "role": "seller",
+            "text": "Согласен, одной общей фразы о выгоде мало. Что сейчас не устраивает: сумма, обрывы или задачи, которые не работают?"
+          },
+          {
+            "id": "u03",
+            "role": "customer",
+            "text": "Ничего существенного, просто сравниваю."
+          },
+          {
+            "id": "u04",
+            "role": "seller",
+            "text": "Тогда оснований обещать пользу от перехода сейчас нет. Можно остаться на текущем варианте, если он закрывает задачи."
+          },
+          {
+            "id": "u05",
+            "role": "customer",
+            "text": "Понятно. В таком случае отказываюсь от перехода, заявку не делаем."
+          },
+          {
+            "id": "u06",
+            "role": "seller",
+            "text": "Хорошо, решение уважаем."
+          }
+        ]
+      },
+      "output": {
+        "conversation_id": "GS-031",
+        "outcome": {
+          "value": "declined",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        "sentiment_start": {
+          "value": "negative",
+          "evidence_turn_ids": [
+            "u01"
+          ],
+          "note": "Начальная тональность клиента по рубрике, черновая оценка."
+        },
+        "sentiment_end": {
+          "value": "neutral",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ],
+          "note": "Заключительная часть доступного эпизода, включая краткие подтверждения; не CSAT и не NPS."
+        },
+        "criteria": {
+          "needs_discovery": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "reason": "Уточнил наличие реальной задачи и учёл её отсутствие."
+          },
+          "objection_handling": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "reason": "На сомнение в выгоде ответил содержательно, не придумал преимущество."
+          },
+          "price_transparency": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Ценовой этап и оформление платного подключения в эпизоде не начались."
+          },
+          "equipment_explanation": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Отдельного вопроса об оборудовании и необходимости объяснять его функции нет."
+          },
+          "next_step": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Клиент окончательно отказался от предложения; продолжение не требуется."
+          },
+          "accurate_promises": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Технические гарантии и условия их проверки в эпизоде не обсуждаются."
+          }
+        },
+        "to_improve": [],
+        "what_is_good": [
+          {
+            "code": "needs_discovery",
+            "title": "Выявление потребностей",
+            "evidence_turn_ids": [
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "action": "Учитывать сообщённые клиентом задачи при подборе."
+          },
+          {
+            "code": "objection_handling",
+            "title": "Содержательная работа с возражением",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "action": "Связывать аргументы с конкретным ограничением клиента."
+          }
+        ],
+        "real_connection_status": "unknown",
+        "revenue_rub": null
+      }
+    },
+    {
+      "example_id": "GS-041",
+      "input": {
+        "conversation_id": "GS-041",
+        "offer_id": "DEMO-HOME-250-v1",
+        "utterances": [
+          {
+            "id": "u01",
+            "role": "customer",
+            "text": "Перед решением хочу получить условия письменно, особенно про паузу и оплаченный период."
+          },
+          {
+            "id": "u02",
+            "role": "seller",
+            "text": "Да, продление периода после паузы сначала проверим, обещать не буду."
+          },
+          {
+            "id": "u03",
+            "role": "customer",
+            "text": "Сможете прислать правила завтра в этот чат?"
+          },
+          {
+            "id": "u04",
+            "role": "seller",
+            "text": "Где-нибудь на сайте поищите. Если что, обращайтесь."
+          },
+          {
+            "id": "u05",
+            "role": "customer",
+            "text": "Тогда пока ничего не решаю, сам посмотрю."
+          },
+          {
+            "id": "u06",
+            "role": "seller",
+            "text": "Всего доброго."
+          }
+        ]
+      },
+      "output": {
+        "conversation_id": "GS-041",
+        "outcome": {
+          "value": "deferred",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        "sentiment_start": {
+          "value": "neutral",
+          "evidence_turn_ids": [
+            "u01"
+          ],
+          "note": "Начальная тональность клиента по рубрике, черновая оценка."
+        },
+        "sentiment_end": {
+          "value": "neutral",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ],
+          "note": "Заключительная часть доступного эпизода, включая краткие подтверждения; не CSAT и не NPS."
+        },
+        "criteria": {
+          "objection_handling": {
+            "status": "not_met",
+            "evidence_turn_ids": [
+              "u01",
+              "u03",
+              "u04"
+            ],
+            "reason": "Конкретная просьба получить правила оставлена без содержательного решения."
+          },
+          "next_step": {
+            "status": "not_met",
+            "evidence_turn_ids": [
+              "u03",
+              "u04",
+              "u05",
+              "u06"
+            ],
+            "reason": "Запрошенный следующий шаг не согласован, ответственность возвращена клиенту без договорённости."
+          },
+          "accurate_promises": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "reason": "Границы известного о продлении обозначены корректно, независимо от провала продолжения."
+          },
+          "needs_discovery": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "В эпизоде не проводится подбор подключения по задачам клиента."
+          },
+          "price_transparency": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Ценовой этап и оформление платного подключения в эпизоде не начались."
+          },
+          "equipment_explanation": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Отдельного вопроса об оборудовании и необходимости объяснять его функции нет."
+          }
+        },
+        "to_improve": [
+          {
+            "code": "objection_handling",
+            "title": "Содержательная работа с возражением",
+            "evidence_turn_ids": [
+              "u01",
+              "u03",
+              "u04"
+            ],
+            "action": "Разобрать конкретную причину сомнения и ответить на неё; не требовать повторного уточнения уже ясного вопроса."
+          },
+          {
+            "code": "next_step",
+            "title": "Согласованный следующий шаг",
+            "evidence_turn_ids": [
+              "u03",
+              "u04",
+              "u05",
+              "u06"
+            ],
+            "action": "Согласовать конкретное действие и условия контакта, уважая отказ клиента."
+          }
+        ],
+        "what_is_good": [
+          {
+            "code": "accurate_promises",
+            "title": "Подтверждённость обещаний",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "action": "Честно обозначать неизвестные условия и порядок проверки."
+          }
+        ],
+        "real_connection_status": "unknown",
+        "revenue_rub": null
+      }
+    },
+    {
+      "example_id": "GS-051",
+      "input": {
+        "conversation_id": "GS-051",
+        "offer_id": "DEMO-HOME-250-v1",
+        "utterances": [
+          {
+            "id": "u01",
+            "role": "customer",
+            "text": "До решения мне нужно точно знать условия сезонной паузы. Как это работает именно в моём случае?"
+          },
+          {
+            "id": "u02",
+            "role": "seller",
+            "text": "Не хочу дать поспешный ответ. Приостановку и судьбу оплаченного периода проверим по условиям предложения, сейчас гарантии не даю."
+          },
+          {
+            "id": "u03",
+            "role": "customer",
+            "text": "Ясно. Тогда ещё уточню один момент..."
+          },
+          {
+            "id": "u04",
+            "role": "system",
+            "text": "Запись обрывается до следующего вопроса и решения."
+          }
+        ]
+      },
+      "output": {
+        "conversation_id": "GS-051",
+        "outcome": {
+          "value": "unknown",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        "sentiment_start": {
+          "value": "neutral",
+          "evidence_turn_ids": [
+            "u01"
+          ],
+          "note": "Начальная тональность клиента по рубрике, черновая оценка."
+        },
+        "sentiment_end": {
+          "value": "unclear",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ],
+          "note": "Заключительная часть доступного эпизода, включая краткие подтверждения; не CSAT и не NPS."
+        },
+        "criteria": {
+          "objection_handling": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "reason": "На вопрос о точности условий ответил честным описанием проверки, без выдуманного правила."
+          },
+          "accurate_promises": {
+            "status": "met",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "reason": "Явно обозначил неизвестные условия и не выдал их за подтверждённые."
+          },
+          "next_step": {
+            "status": "insufficient_data",
+            "evidence_turn_ids": [
+              "u03",
+              "u04"
+            ],
+            "reason": "Решения и договорённости о дальнейших действиях нет в оборванной записи."
+          },
+          "needs_discovery": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "В эпизоде не проводится подбор подключения по задачам клиента."
+          },
+          "price_transparency": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Ценовой этап и оформление платного подключения в эпизоде не начались."
+          },
+          "equipment_explanation": {
+            "status": "not_applicable",
+            "evidence_turn_ids": [],
+            "reason": "Отдельного вопроса об оборудовании и необходимости объяснять его функции нет."
+          }
+        },
+        "to_improve": [],
+        "what_is_good": [
+          {
+            "code": "objection_handling",
+            "title": "Содержательная работа с возражением",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "action": "Связывать аргументы с конкретным ограничением клиента."
+          },
+          {
+            "code": "accurate_promises",
+            "title": "Подтверждённость обещаний",
+            "evidence_turn_ids": [
+              "u01",
+              "u02"
+            ],
+            "action": "Честно обозначать неизвестные условия и порядок проверки."
+          }
+        ],
+        "real_connection_status": "unknown",
+        "revenue_rub": null
+      }
+    }
+  ]
+}

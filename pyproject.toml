@@ -1,7 +1,7 @@
 [project]
 name = "skynet-signal"
 version = "0.1.0"
-description = "Local conversation analysis and evaluation environment with OpenRouter"
+description = "Conversation analysis with isolated external-agent handoffs and offline evaluation"
 requires-python = ">=3.11,<3.15"
 dependencies = [
   "fastapi>=0.115,<1",

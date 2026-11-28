@@ -11,6 +11,7 @@ from .contracts import Conversation
 from .evaluation import evaluate, evaluate_judge
 from .pipeline import Pipeline
 from .validation import ResultValidationError
+from . import agent_handoff
 
 
 def emit(value):
@@ -29,6 +30,19 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("init-db", help="Create an empty database schema")
     commands.add_parser("status", help="Show configuration booleans and database counts, never keys")
+    agent = commands.add_parser("agent", help="Prepare and receive isolated tasks; never call a model")
+    agent_commands = agent.add_subparsers(dest="agent_command", required=True)
+    prepare = agent_commands.add_parser("prepare", help="Export one task outside the repository, without reference answers")
+    prepare.add_argument("--kind", choices=["analyze", "judge"], required=True)
+    prepare.add_argument("--source", type=Path)
+    prepare.add_argument("--conversation-id")
+    prepare.add_argument("--analysis-id")
+    prepare.add_argument("--destination", type=Path, required=True)
+    receive = agent_commands.add_parser("accept", help="Validate an answer; import only with --execute")
+    receive.add_argument("task_id")
+    receive.add_argument("--answer", type=Path, required=True)
+    receive.add_argument("--metadata", type=Path)
+    receive.add_argument("--execute", action="store_true")
     serve = commands.add_parser("serve", help="Start the API and dashboard; no worker")
     serve.add_argument("--host")
     serve.add_argument("--port", type=int)
@@ -80,6 +94,13 @@ def run(args, settings):
     store.initialize()
     if args.command == "init-db":
         emit({"status": "initialized", "counts": store.counts(), "imported_by_this_command": 0})
+    elif args.command == "agent":
+        if args.agent_command == "prepare":
+            emit(agent_handoff.prepare(service, kind=args.kind, destination=args.destination,
+                source=args.source, conversation_id=args.conversation_id, analysis_id=args.analysis_id))
+        else:
+            emit(agent_handoff.accept(service, task_id=args.task_id, answer_path=args.answer,
+                metadata_path=args.metadata, execute=args.execute))
     elif args.command == "status":
         emit({"configuration": settings.public(), "storage": store.overview(),
               "assets": {"draft": service.assets.draft, "signature": service.assets.signature,
@@ -145,7 +166,7 @@ def main():
         emit({"error": "configuration_or_input_invalid", "fields": [".".join(map(str, e["loc"])) for e in error.errors()]})
         return sys.exit(1)
     except ResultValidationError as error:
-        emit({"error": "artifact_validation_failed", "issues": error.issues})
+        emit({"error": "agent_answer_invalid" if args.command == "agent" and args.agent_command == "accept" else "artifact_validation_failed", "issues": error.issues})
         return sys.exit(1)
     except (ValueError, OSError) as error:
         emit({"error": str(error) if isinstance(error, ValueError) else "filesystem_error"})

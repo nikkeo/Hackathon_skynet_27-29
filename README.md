@@ -5,7 +5,7 @@
 
 ## Запуск среды
 
-Python 3.12, FastAPI, SQLite, OpenRouter, отдельный воркер и дашборд с API.
+Python 3.12, FastAPI, SQLite, чистый внешний агент и дашборд с API.
 
 ```bash
 make setup
@@ -14,10 +14,12 @@ make dev
 
 Откройте http://127.0.0.1:8000/; API — http://127.0.0.1:8000/docs.
 `make setup` создаёт `.env` и пустую базу, без импорта данных и запросов к модели.
-Ключ и модели задаются в `.env`, который исключён из Git.
+Режим по умолчанию — `EXECUTION_BACKEND=agent`: ключи и запросы к API не нужны.
+Локальные настройки находятся в `.env`, который исключён из Git.
 
-Полная инструкция, архитектура и будущие команды первых проб:
-[docs/development.md](docs/development.md).
+Порядок передачи чистому агенту и импорта ответа:
+[docs/agent-workflow.md](docs/agent-workflow.md). Действующая конфигурация —
+[config/analysis_v2](config/analysis_v2/README.md).
 
 Дашборд [dashboard/index.html](dashboard/index.html) работает через сервер и
 показывает сохранённые результаты. Последний согласованный мок сохранён в
@@ -49,7 +51,8 @@ python3 scripts/build_demo_dataset.py
 - [Исследование конкурентов](docs/research/competitors.md).
 
 ```text
-src/skynet_signal/      API, OpenRouter, обработчик, judge, SQLite и оценка качества
+src/skynet_signal/      API, файловые задания агенту, judge, SQLite и оценка качества
+config/analysis_v2/     Действующие инструкции, схема, рубрики и few-shot v2
 dashboard/              Дашборд с API и сохранённый последний мок
 data/demo/              Учебные диалоги и ожидаемая разметка
 data/evaluation/        Рубрика, few-shot и кандидаты в golden set

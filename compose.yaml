@@ -7,6 +7,7 @@ services:
     volumes:
       - ./runtime:/app/runtime
       - ./data:/app/data:ro
+      - ./config:/app/config:ro
     restart: unless-stopped
   worker:
     build: .
@@ -15,5 +16,6 @@ services:
     volumes:
       - ./runtime:/app/runtime
       - ./data:/app/data:ro
+      - ./config:/app/config:ro
       - ./reports:/app/reports
     command: ["status"]

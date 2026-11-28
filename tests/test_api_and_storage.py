@@ -83,7 +83,7 @@ def test_offline_eval_reports_missing_and_draft_references(pipeline, conversatio
     (folder / "splits.json").write_text(json.dumps({"splits": {"holdout": [conversation.conversation_id, "UNIT-MISSING"]}, "few_shot_ids": []}))
     refs = [{"conversation_id": c, "review_status": "pending_user_review", "expected": analysis_for(conversation)} for c in [conversation.conversation_id, "UNIT-MISSING"]]
     (folder / "annotations.draft.jsonl").write_text("\n".join(json.dumps(r) for r in refs))
-    pipeline.settings.artifacts_directory = folder
+    pipeline.settings.evaluation_directory = folder
     before = evaluate(pipeline)
     assert before["scored_cases"] == 0 and before["metrics"]["outcome"]["accuracy"] is None
     pipeline.store.import_conversations([conversation])

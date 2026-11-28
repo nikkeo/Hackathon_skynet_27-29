@@ -78,7 +78,7 @@ def create_app(settings=None, *, pipeline=None):
         if conversation is None:
             raise HTTPException(404, "conversation_not_found")
         analysis = service.store.latest_analysis(ident, service.analyzer_signature)
-        judgment = service.store.latest_judgment(analysis["id"], service.assets.judge_signature(settings.openrouter_judge_model)) if analysis else None
+        judgment = service.store.latest_judgment(analysis["id"], service.judge_signature) if analysis else None
         return {"conversation": conversation.model_dump(mode="json"), "analysis": analysis,
                 "judgment": judgment,
                 "evidence_note": "Пустые ссылки у not_applicable относятся ко всему доступному эпизоду; см. обоснование."}

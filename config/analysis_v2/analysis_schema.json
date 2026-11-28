@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkyNet consultation analysis v1 draft",
+  "type": "object",
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "enum": [
+            "application_agreed",
+            "declined",
+            "deferred",
+            "unknown"
+          ]
+        },
+        "evidence_turn_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^u[0-9]{2,}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "value",
+        "evidence_turn_ids"
+      ],
+      "additionalProperties": false
+    },
+    "sentiment_start": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "enum": [
+            "positive",
+            "neutral",
+            "negative",
+            "unclear"
+          ]
+        },
+        "evidence_turn_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^u[0-9]{2,}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "value",
+        "evidence_turn_ids",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "sentiment_end": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "enum": [
+            "positive",
+            "neutral",
+            "negative",
+            "unclear"
+          ]
+        },
+        "evidence_turn_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^u[0-9]{2,}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "value",
+        "evidence_turn_ids",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "criteria": {
+      "type": "object",
+      "properties": {
+        "needs_discovery": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "met",
+                "not_met",
+                "not_applicable",
+                "insufficient_data"
+              ]
+            },
+            "evidence_turn_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^u[0-9]{2,}$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence_turn_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "price_transparency": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "met",
+                "not_met",
+                "not_applicable",
+                "insufficient_data"
+              ]
+            },
+            "evidence_turn_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^u[0-9]{2,}$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence_turn_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "equipment_explanation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "met",
+                "not_met",
+                "not_applicable",
+                "insufficient_data"
+              ]
+            },
+            "evidence_turn_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^u[0-9]{2,}$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence_turn_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "objection_handling": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "met",
+                "not_met",
+                "not_applicable",
+                "insufficient_data"
+              ]
+            },
+            "evidence_turn_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^u[0-9]{2,}$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence_turn_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "next_step": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "met",
+                "not_met",
+                "not_applicable",
+                "insufficient_data"
+              ]
+            },
+            "evidence_turn_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^u[0-9]{2,}$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence_turn_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "accurate_promises": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "met",
+                "not_met",
+                "not_applicable",
+                "insufficient_data"
+              ]
+            },
+            "evidence_turn_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^u[0-9]{2,}$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "evidence_turn_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "needs_discovery",
+        "price_transparency",
+        "equipment_explanation",
+        "objection_handling",
+        "next_step",
+        "accurate_promises"
+      ],
+      "additionalProperties": false
+    },
+    "to_improve": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "needs_discovery",
+              "price_transparency",
+              "equipment_explanation",
+              "objection_handling",
+              "next_step",
+              "accurate_promises"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_turn_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^u[0-9]{2,}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "evidence_turn_ids",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 6
+    },
+    "what_is_good": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "needs_discovery",
+              "price_transparency",
+              "equipment_explanation",
+              "objection_handling",
+              "next_step",
+              "accurate_promises"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_turn_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^u[0-9]{2,}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "evidence_turn_ids",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 6
+    },
+    "real_connection_status": {
+      "const": "unknown"
+    },
+    "revenue_rub": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "outcome",
+    "sentiment_start",
+    "sentiment_end",
+    "criteria",
+    "to_improve",
+    "what_is_good",
+    "real_connection_status",
+    "revenue_rub"
+  ],
+  "additionalProperties": false
+}

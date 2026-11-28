@@ -25,7 +25,7 @@ def classification_scores(pairs):
 
 
 def evaluate(pipeline, split="holdout"):
-    folder = pipeline.settings.artifacts_directory
+    folder = pipeline.settings.evaluation_directory
     spec = json.loads((folder / "splits.json").read_text())
     ids = spec["splits"][split]
     approved = folder / "annotations.approved.jsonl"
@@ -71,7 +71,7 @@ def evaluate_judge(pipeline, reference_path: Path):
     """Reference rows: analysis_id, expected_verdict, review_status=approved."""
     refs = [json.loads(line) for line in reference_path.read_text().splitlines() if line.strip()]
     pairs, missing, unapproved = [], [], []
-    signature = pipeline.assets.judge_signature(pipeline.settings.openrouter_judge_model)
+    signature = pipeline.judge_signature
     seen = set()
     for ref in refs:
         aid = ref["analysis_id"]

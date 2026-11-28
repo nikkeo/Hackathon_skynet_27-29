@@ -31,13 +31,21 @@ class Pipeline:
         self.settings = settings
         self.store = store or Store(settings.database_path)
         self.assets = assets or Assets.load(settings)
-        self.client = client or OpenRouterClient(settings)
+        self.client = client or (OpenRouterClient(settings) if settings.execution_backend == "openrouter" else None)
 
     @property
     def analyzer_signature(self):
-        return self.assets.analyzer_signature(self.settings.openrouter_analyzer_model)
+        identity = "agent:" + self.settings.agent_analyzer_label if self.settings.execution_backend == "agent" else self.settings.openrouter_analyzer_model
+        return self.assets.analyzer_signature(identity)
+
+    @property
+    def judge_signature(self):
+        identity = "agent:" + self.settings.agent_judge_label if self.settings.execution_backend == "agent" else self.settings.openrouter_judge_model
+        return self.assets.judge_signature(identity)
 
     def enqueue(self, kind, ids, force=False):
+        if self.settings.execution_backend == "agent":
+            raise ValueError("agent_mode_use_agent_prepare")
         if kind not in {"analyze", "judge"}:
             raise ValueError("invalid_batch_kind")
         model = self.settings.openrouter_analyzer_model if kind == "analyze" else self.settings.openrouter_judge_model
@@ -93,6 +101,8 @@ class Pipeline:
         return ("completed" if data["status"] == "succeeded" else "failed"), ident, data.get("error_code")
 
     async def run_batch(self, ident, *, limit=None, retry_failed=False):
+        if self.settings.execution_backend == "agent":
+            raise ValueError("agent_mode_network_worker_disabled")
         batch = self.store.batch(ident)
         if batch is None:
             raise ValueError("batch_not_found")

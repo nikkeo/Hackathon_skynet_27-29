@@ -43,7 +43,7 @@ def previous_month(month):
 
 def dashboard(pipeline, *, employee_id=None, month=None, top=3, dataset_split=None):
     rows = pipeline.store.dashboard_rows(pipeline.analyzer_signature,
-        pipeline.assets.judge_signature(pipeline.settings.openrouter_judge_model),
+        pipeline.judge_signature,
         employee_id=employee_id, dataset_split=dataset_split)
     months = sorted({r["month"] for r in rows})
     selected = month or (months[-1] if months else None)
@@ -81,7 +81,7 @@ def dashboard(pipeline, *, employee_id=None, month=None, top=3, dataset_split=No
 
 def journal(pipeline, *, employee_id=None, month=None, sort="date_desc", page=1, page_size=20, dataset_split=None):
     rows = pipeline.store.dashboard_rows(pipeline.analyzer_signature,
-        pipeline.assets.judge_signature(pipeline.settings.openrouter_judge_model),
+        pipeline.judge_signature,
         employee_id=employee_id, dataset_split=dataset_split)
     if month:
         rows = [r for r in rows if r["month"] == month]

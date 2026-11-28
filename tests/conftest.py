@@ -21,7 +21,7 @@ def forbid_live_openrouter(monkeypatch):
 
 @pytest.fixture
 def settings(tmp_path):
-    return Settings(_env_file=None, database_path=tmp_path / "test.sqlite3",
+    return Settings(_env_file=None, database_path=tmp_path / "test.sqlite3", execution_backend="openrouter",
                     openrouter_api_key="unit-test-placeholder", openrouter_analyzer_model="test/analyzer",
                     openrouter_judge_model="test/judge", openrouter_max_retries=0)
 

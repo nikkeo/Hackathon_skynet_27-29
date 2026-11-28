@@ -47,13 +47,18 @@ CREATE TABLE IF NOT EXISTS batch_items (
  analysis_id TEXT REFERENCES analyses(id), status TEXT NOT NULL,
  result_id TEXT, error_code TEXT, UNIQUE(batch_id,conversation_id)
 );
-PRAGMA user_version=1;
+CREATE TABLE IF NOT EXISTS external_results (
+ task_id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('analyze','judge')),
+ result_id TEXT NOT NULL, answer_hash TEXT NOT NULL, receipt_hash TEXT NOT NULL,
+ metadata TEXT NOT NULL, created_at TEXT NOT NULL
+);
+PRAGMA user_version=2;
 """
 
 
 class Store:
     def __init__(self, path: Path):
-        self.path = Path(path)
+        self.path = Path(path).resolve()
 
     @contextmanager
     def connection(self):
@@ -74,7 +79,7 @@ class Store:
     def initialize(self):
         with self.connection() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version > 1:
+            if version > 2:
                 raise RuntimeError("Database schema is newer than this application")
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
@@ -82,7 +87,7 @@ class Store:
     def counts(self):
         with self.connection() as db:
             return {table: db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
-                    for table in ["conversations", "analyses", "judgments", "batches"]}
+                    for table in ["conversations", "analyses", "judgments", "batches", "external_results"]}
 
     def import_conversations(self, conversations: list[Conversation]):
         added, skipped = 0, 0
@@ -286,3 +291,53 @@ class Store:
             where = " WHERE dataset_split=?" if dataset_split else " WHERE dataset_split NOT IN ('evaluation_candidate','evaluation')"
             count = db.execute("SELECT COUNT(*) FROM conversations" + where, args).fetchone()[0]
         return rows, count
+
+    def accept_external(self, receipt, answer, metadata):
+        """Atomically attach a validated external answer to its frozen source.
+
+        The caller validates hashes, schemas and evidence before entering here.
+        A repeated task/answer is idempotent; conflicting answers never overwrite.
+        """
+        from .contracts import digest
+        conversation = Conversation.model_validate(receipt["conversation"])
+        answer_hash, receipt_hash = digest(answer), digest(receipt)
+        metadata_text = canonical(metadata)
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            old = db.execute("SELECT * FROM external_results WHERE task_id=?", (receipt["task_id"],)).fetchone()
+            if old:
+                if old["answer_hash"] != answer_hash or old["receipt_hash"] != receipt_hash or old["metadata"] != metadata_text:
+                    raise ValueError("external_task_already_imported_with_different_answer_or_metadata")
+                return {"task_id": receipt["task_id"], "kind": receipt["kind"], "result_id": old["result_id"], "cached": True}
+            payload = canonical(conversation.model_dump(mode="json"))
+            existing = db.execute("SELECT payload FROM conversations WHERE id=?", (conversation.conversation_id,)).fetchone()
+            if existing and existing["payload"] != payload:
+                raise ValueError("conversation_id_conflict")
+            result_id = str(uuid4())
+            usage = canonical({"source": "external_agent", "billing_unknown": True})
+            if receipt["kind"] == "analyze":
+                if not existing:
+                    db.execute("INSERT INTO conversations VALUES (?,?,?,?,?,?,?,?,?)", (
+                        conversation.conversation_id, conversation.employee_id, conversation.employee_name,
+                        conversation.started_at.isoformat(), conversation.started_at.strftime("%Y-%m"),
+                        conversation.dataset_split, conversation.content_hash, payload, now()))
+                db.execute("""INSERT INTO analyses (id,conversation_id,content_hash,signature,cache_key,
+                    model,actual_model,assets_signature,rubric_version,status,result,usage,provider_request_id,created_at)
+                    VALUES (?,?,?,?,?,?,?,?,?,'succeeded',?,?,?,?)""", (
+                    result_id, conversation.conversation_id, conversation.content_hash, receipt["signature"],
+                    digest({"content": conversation.content_hash, "signature": receipt["signature"]}),
+                    receipt["identity"], metadata.get("model"), receipt["assets_signature"], receipt["rubric_version"],
+                    canonical(answer), usage, "external:" + receipt["task_id"], now()))
+            else:
+                base = db.execute("SELECT * FROM analyses WHERE id=?", (receipt["analysis_id"],)).fetchone()
+                if not existing or base is None or base["status"] != "succeeded" or base["content_hash"] != conversation.content_hash:
+                    raise ValueError("external_judge_source_missing_or_changed")
+                if digest(json.loads(base["result"])) != receipt["analysis_hash"]:
+                    raise ValueError("external_judge_analysis_changed")
+                db.execute("""INSERT INTO judgments (id,analysis_id,signature,model,status,result,usage,provider_request_id,created_at)
+                    VALUES (?,?,?,?,'succeeded',?,?,?,?)""", (
+                    result_id, receipt["analysis_id"], receipt["signature"], receipt["identity"],
+                    canonical(answer), usage, "external:" + receipt["task_id"], now()))
+            db.execute("INSERT INTO external_results VALUES (?,?,?,?,?,?,?)", (
+                receipt["task_id"], receipt["kind"], result_id, answer_hash, receipt_hash, metadata_text, now()))
+        return {"task_id": receipt["task_id"], "kind": receipt["kind"], "result_id": result_id, "cached": False}

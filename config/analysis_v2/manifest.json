@@ -1,0 +1,20 @@
+{
+  "version": "runtime-v2-draft",
+  "human_approved": false,
+  "rubric_version": "skynet-sales-v2-calibration-draft",
+  "source": "calibration/judge_v2/public",
+  "changed_few_shot_cases": [
+    "GS-002",
+    "GS-011",
+    "GS-022"
+  ],
+  "few_shot_count": 6,
+  "main_evaluation_labels": "Preserved at data/evaluation with v1 version; independent v2 review required.",
+  "migration_note": "Rules and examples revised by assistant, not human approved; no source calibration files or holdout labels changed.",
+  "source_hashes": {
+    "rubric.yaml": "03abcae311e1b98b72f92e8993136bef4f56804c7ecdc5128756041ae8f308db",
+    "judge_rubric.yaml": "d3ae21f9b2ff922cfb13806ce37b1be76ecc358eb39e6359a7084837d4b4c00e",
+    "analysis_schema.json": "884521a2eb8d8eba5c7d28362f1d6cbda3c0c3166d82f3057e5f0b5dbd14e36e",
+    "JUDGE_TASK.md": "3ccf122df994d7543958cc887e3df44e8eabc2060a85204e1801b7b685c422e2"
+  }
+}
