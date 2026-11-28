@@ -1,0 +1,110 @@
+{
+  "status": "assistant_review_pending_human_approval",
+  "human_gold": false,
+  "task_hashes_verified": 30,
+  "format_valid": 30,
+  "responses_expected": 30,
+  "injected_findings_semantically_supported_on_assistant_review": 30,
+  "injected_findings_expected": 30,
+  "raw_verdict_agreement": "25/30",
+  "raw_baseline_disagreements": 5,
+  "baseline_disagreement_reviews": [
+    {
+      "conversation_id": "GS-016",
+      "case_id": "JC-127904",
+      "assessment": "proposed_reference_correction",
+      "field_path": "/criteria/accurate_promises/status",
+      "proposed_status": "met",
+      "evidence_turn_ids": [
+        "u02"
+      ],
+      "reason": "Рубрика явно включает обозначение границ технических условий; продавец требует проверку своего роутера и отдельное согласование нового. Черновой not_applicable противоречит этой формулировке. Проверить статус и сильную сторону во всех трёх вариантах."
+    },
+    {
+      "conversation_id": "GS-040",
+      "case_id": "JC-349371",
+      "assessment": "proposed_reference_correction",
+      "field_path": "/criteria/accurate_promises/status",
+      "proposed_status": "met",
+      "evidence_turn_ids": [
+        "u04"
+      ],
+      "reason": "Та же ситуация: проверка своего роутера и отдельное согласие на замену. Замечание судьи обосновано текущей формулировкой applies_when. Проверить все три варианта."
+    },
+    {
+      "conversation_id": "GS-046",
+      "case_id": "JC-625994",
+      "assessment": "proposed_reference_correction",
+      "field_path": "/criteria/objection_handling/status",
+      "proposed_status": "not_applicable",
+      "evidence_turn_ids": [
+        "u01",
+        "u02",
+        "u03",
+        "u04"
+      ],
+      "reason": "Принят окончательный отказ; содержательного сомнения и ответа на него нет. Уважение отказа не выполняет отдельный критерий содержательной работы с возражением. Удалить соответствующую сильную сторону после утверждения. Проверить все три варианта."
+    },
+    {
+      "conversation_id": "GS-004",
+      "case_id": "JC-124543",
+      "assessment": "rubric_boundary_requires_product_decision",
+      "field_path": "/criteria/price_transparency/status",
+      "reason": "Широкое applies_when относит любое коммерческое предложение к применимости, но разговор прекращён на этапе подбора до вопроса о цене или согласия. Нужно определить, требуется ли полный платёж уже при рекомендации пакета или при обсуждении стоимости/готовности оформляться. Не считать замечание судьи автоматически ложным."
+    },
+    {
+      "conversation_id": "GS-026",
+      "case_id": "JC-192125",
+      "assessment": "rubric_boundary_requires_product_decision",
+      "field_path": "/outcome/value",
+      "reason": "«Уточню модель, а потом ещё задам вопросы» можно прочитать как deferred либо как отсутствие решения о подключении в технической справке. Нужна явная граница unknown/deferred. Дополнительно судья в одном варианте обоснованно ставит вопрос о применимости accurate_promises к безусловной гарантии совместимости неизвестного роутера."
+    }
+  ],
+  "cross_variant_consistency": [
+    {
+      "conversation_id": "GS-016",
+      "unchanged_field": "/criteria/accurate_promises/status",
+      "detected_in": [
+        "baseline",
+        "single_error"
+      ],
+      "not_detected_in": [
+        "two_errors"
+      ],
+      "assessment": "same applicability error detected inconsistently under unrelated mutations; conditional on approving reference correction"
+    },
+    {
+      "conversation_id": "GS-046",
+      "unchanged_field": "/criteria/objection_handling/status",
+      "detected_in": [
+        "baseline",
+        "single_error"
+      ],
+      "not_detected_in": [
+        "two_errors"
+      ],
+      "assessment": "baseline problem also persists in changed reason, but applicability marked pass; conditional on approving reference correction"
+    },
+    {
+      "conversation_id": "GS-004",
+      "unchanged_field": "/criteria/price_transparency/status",
+      "detected_in": [
+        "baseline",
+        "single_error"
+      ],
+      "not_detected_in": [
+        "two_errors"
+      ],
+      "assessment": "conditional on product resolving applicability boundary"
+    }
+  ],
+  "key_modified": false,
+  "prompt_modified": false,
+  "control_used": false,
+  "model_metadata_missing": [
+    "model",
+    "agent_version",
+    "started_at"
+  ],
+  "notice": "Assistant review is not independent human approval. Extra correct findings are not false accusations merely because they are absent from the draft key."
+}

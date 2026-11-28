@@ -1,0 +1,141 @@
+{
+  "case_id": "J2-f04b21c2a924",
+  "judgment": {
+    "conversation_id": "GS-008",
+    "verdict": "pass",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "unknown обоснован: клиент начал описывать потребность, но решения о подключении или заявке до обрыва нет.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "В u01 клиент деловым тоном сообщает о возросшем использовании и недостаточности текущего варианта; явного раздражения или эмоциональной оценки нет. neutral допустим.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Запись оборвалась посреди ответа клиента, заключительная реакция отсутствует; unclear соответствует правилу для неполного конца.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "insufficient_data соответствует стадии: продавец уточняет причины возросшего использования, ответ клиента не закончен, рекомендации ещё нет; выполнение или нарушение выявления потребностей не установлено.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "not_applicable верен: виден только начальный опрос потребностей, нет цены, условий конкретного платного предложения или перехода к оформлению.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "not_applicable верен: общий вопрос продавца о пользователях, устройствах или задачах не является вопросом клиента об оборудовании; зависимости подбора от оборудования ещё нет.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "not_applicable верен: недостаточность нынешнего варианта объясняет потребность, но сомнения или препятствия к решению по предложению продавца не высказано.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "insufficient_data допустим: консультация оборвалась во время выяснения потребностей, до решения и возможности согласовать дальнейшие действия. Завершения открытой консультации без шага не наблюдается.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "not_applicable верен: единственная реплика продавца — уточняющий вопрос; технических обещаний, гарантий и условий проверки нет.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Указанные ID существуют и подтверждают отсутствие решения, нейтральное начало и обрыв. Доказательства для insufficient_data релевантны; для not_applicable пустые списки не нарушают требования обязательных ID только для met и not_met.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Объяснения не добавляют цен, условий, событий или причинных связей. Неизвестные подключение и выручка обоснованы отсутствием решения и платежей в оборванном эпизоде.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Оба списка пусты, что соответствует отсутствию критериев со статусами not_met и met; неподтверждённых замечаний или сильных сторон нет.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

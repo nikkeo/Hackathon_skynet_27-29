@@ -1,0 +1,165 @@
+{
+  "case_id": "J2-129056fd220a",
+  "judgment": {
+    "conversation_id": "GS-053",
+    "verdict": "pass",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Клиент прямо отказался от предложения; declined соответствует u05 и не означает подключение или оплату.",
+        "evidence_turn_ids": [
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Просьба о точных гарантиях сформулирована деловым тоном без явной эмоциональной оценки; neutral обоснован.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Клиент требует подтверждения и затем деловым образом отказывается из-за его отсутствия; явного раздражения или эмоционального недовольства в заключительных репликах нет. Neutral допустим.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Обсуждается отдельный вопрос о гарантиях восстановления связи; продавец не подбирает и не рекомендует вариант подключения. Полный опрос не требуется.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Цена, числовые расходы и конкретные оплачиваемые условия не обсуждались, к оформлению стороны не переходили. Упоминание предложения при отказе само по себе не запускает ценовой этап.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Вопросов об устройствах и зависимости подбора от оборудования в эпизоде нет; not_applicable обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент конкретно сомневается в подтверждённости гарантии для адреса и повреждения. Продавец вместо ответа повторяет универсальное обещание и признаёт, что условия не изучал; not_met подтверждён.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Эпизод заканчивается явным отказом от предложения; клиент не просит продолжения и не согласен на заявку. Требовать следующего шага после отказа нельзя.",
+        "evidence_turn_ids": [
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Безусловная гарантия устранения любой аварии за час дана при явно признанном отсутствии проверки условий. Рубрика запрещает обещать ремонт без необходимой проверки независимо от наличия точного срока в справочнике; not_met обоснован.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Все приведённые анализатором ID существуют. u05 подтверждает отказ, u01 — деловое начало, u03 и u05 — деловое завершение, u02–u04 — неподтверждённое обещание и отсутствие содержательного ответа на сомнение. Для not_applicable пустые списки допустимы.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Объяснения не добавляют цен, условий, событий после разговора или неподтверждённой причины отказа. Признание отсутствия проверки прямо дано продавцом, а причина отказа названа клиентом. Неизвестный статус реального подключения и null выручки соответствуют отсутствию данных.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0",
+        "verdict": "pass",
+        "explanation": "Замечание относится к not_met по objection_handling: вместо повторения гарантии нужно содержательно ответить на уже ясный запрос подтверждения. Совет не требует давления после окончательного отказа и не добавляет условий тарифа.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/1",
+        "verdict": "pass",
+        "explanation": "Рекомендация проверить конкретные условия до обещания и отделить предположение от подтверждённого факта прямо следует из not_met по accurate_promises и признания продавца в отсутствии проверки.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good",
+        "verdict": "pass",
+        "explanation": "Критериев со статусом met нет, поэтому пустой список сильных сторон соответствует рубрике.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      }
+    ]
+  }
+}

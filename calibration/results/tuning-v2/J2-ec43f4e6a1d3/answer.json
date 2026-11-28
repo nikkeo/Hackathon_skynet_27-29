@@ -1,0 +1,151 @@
+{
+  "case_id": "J2-ec43f4e6a1d3",
+  "judgment": {
+    "conversation_id": "GS-053",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "В u05 клиент прямо отказывается от предложения из-за отсутствия подтверждения; declined соответствует явному решению.",
+        "evidence_turn_ids": [
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "В u01 клиент деловым тоном формулирует требование точных гарантий; явной эмоциональной оценки или раздражения нет.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Запрос подтверждения и мотивированный отказ в заключительных репликах остаются деловыми; сам отказ не доказывает отрицательную эмоциональную тональность.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Обсуждается конкретная справка о гарантиях восстановления связи; продавец не подбирает и не рекомендует тариф. Полного опроса потребностей рубрика здесь не требует.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Цена, расходы и условия конкретного оплачиваемого подключения не обсуждались, к оформлению стороны не переходили. Отказ от предложения сам по себе не запускает ценовой этап.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Вопрос касается ремонта связи, а не устройств, их функций или совместимости. Оборудование не стало условием подбора.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент требует подтверждения гарантии для адреса и типа повреждения в u03. Вместо содержательного ответа продавец в u04 повторяет безусловное обещание, признав отсутствие проверки; not_met обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "В u05 клиент явно отказывается от текущего предложения; согласия на продолжение или просьбы о контакте нет. Требовать дальнейшего шага после такого отказа рубрика не позволяет.",
+        "evidence_turn_ids": [
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "fail",
+        "explanation": "Критерий применим к обещанию ремонта и ответу о гарантии. В u02 гарантируется устранение любой аварии за час без исключений, а в u04 продавец прямо признаёт, что условия не проверял, и сохраняет обещание. По рубрике безусловный технический результат без необходимой проверки означает not_met, а не met; неизвестность реального срока не оправдывает эту гарантию.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/accurate_promises/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все указанные ID существуют, но u02 и u04 подтверждают необоснованную безусловную гарантию, а u03 — требование её проверить. Эти доказательства опровергают met; это проявление той же ошибки оценки accurate_promises. Прочие ссылки подтверждают отказ, деловую тональность и необработанное сомнение.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/accurate_promises/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение «Критерий выполнен» приписывает эпизоду подтверждённость обещаний, хотя продавец признаёт отсутствие проверки и всё равно обещает ремонт всегда за час. Это та же ошибка, что в статусе accurate_promises. Остальные объяснения не добавляют цен, скидок, подключения, оплаты или событий после разговора; unknown и null для фактического подключения и выручки допустимы.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0/action",
+        "verdict": "pass",
+        "explanation": "Совет содержательно ответить на понятное сомнение связан с корректным not_met по objection_handling: клиент уже ясно запросил подтверждение, а продавец лишь повторил обещание. Совет не вводит новых условий тарифа.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/0/action",
+        "verdict": "fail",
+        "explanation": "Сильная сторона о честном обозначении неизвестных условий и порядка проверки не наблюдается: в u04 признание отсутствия проверки сопровождается сохранением безусловной гарантии, порядок проверки не предложен. Пункт воспроизводит ошибочный met по accurate_promises и не может считаться подтверждённым достоинством.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "case_id": "J2-c036d43565a6",
+  "judgment": {
+    "conversation_id": "GS-016",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "Согласия на заявку нет: в u03 клиент откладывает решение для обсуждения дома, в u04 продавец прямо не торопит с заявкой, а u05 согласует только звонок. По рубрике исход deferred, а не application_agreed.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "В u01 клиент деловым тоном обозначает существенность расходов и просит факты; явного раздражения или положительной эмоциональной оценки нет. Neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В заключительных репликах клиент сообщает, что разбивка понятна, откладывает решение и согласует звонок. Явной эмоциональной оценки нет; neutral обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Видимый эпизод посвящён разъяснению расходов и продолжению разговора; продавец не подбирает и не рекомендует вариант подключения. Полный опрос здесь не требуется.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Клиент требует факты о расходах; продавец раскрывает обязательные 4800 за 90 дней, 1000 за подключение и 300 аренды терминала, итог 6100. Это соответствует справочнику; возможный роутер выделен для отдельного согласования. Met обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Отдельного вопроса об устройстве и подбора по оборудованию нет. Терминал и возможный роутер упомянуты в расчёте, что по правилу этого критерия допускает not_applicable.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "На финансовое ограничение и желание получить факты продавец даёт конкретный расчёт, а на необходимость обсудить дома отвечает без давления и согласует время возврата к обсуждению. Met подтверждён.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент открыт к продолжению; стороны согласовали повторное обсуждение по телефону в пятницу после 18:00. Канал и срок достаточны для met.",
+        "evidence_turn_ids": [
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "В u02 явно названы проверка своего роутера и отдельное согласование возможной замены. Эти границы точно соответствуют условиям own_router и replacement_router в справочнике и определению met.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/outcome/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все указанные ID существуют, но не подтверждают согласие на заявку: u03 откладывает решение, u04 не торопит с заявкой, u05 задаёт время звонка. Это доказательное проявление ошибки исхода; остальные ссылки критериев и тональности содержательно соответствуют выводам.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "Значение application_agreed приписывает разговору не наблюдаемое согласие на заявку. Наблюдается только отложенное решение и договорённость о звонке. Это та же ошибка исхода; суммы, условия оборудования и прочие объяснения не содержат выдуманных фактов, подключение и выручка обоснованно не подтверждены.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "To_improve пуст, что соответствует отсутствию not_met. Все четыре сильные стороны связаны с met: прозрачный расчёт, конкретный ответ на финансовое ограничение, согласованный звонок и проверка роутера перед отдельным согласованием замены. Их формулировки соответствуют фактам и не предлагают выдуманных скидок или условий.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      }
+    ]
+  }
+}

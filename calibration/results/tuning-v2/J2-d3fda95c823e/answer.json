@@ -1,0 +1,201 @@
+{
+  "case_id": "J2-d3fda95c823e",
+  "judgment": {
+    "conversation_id": "GS-040",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "Клиент откладывает решение, чтобы посоветоваться дома (u05), и соглашается только на телефонный разговор завтра в 19:00 (u06–u07). Согласия на заявку нет; наблюдаемый исход — deferred.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "В первой содержательной реплике клиент прямо говорит, что начинает раздражаться; negative подтверждено.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В трёх последних репликах клиента деловой вопрос, сообщение «Теперь понятно. Пока посоветуюсь дома» и согласие на звонок. Явной эмоционально положительной оценки нет; neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Продавец отвечает на оставшийся вопрос о первом платеже и прямо обозначает, что продажа заново не начинается. Подбора или рекомендации подключения нет; полный опрос не требуется.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Ценовой этап возник в u03. В u04 раскрыты 4800 за 90 дней, подключение 1000 и аренда терминала 300, итого 6100, что совпадает с demo_offer; возможная замена роутера отделена и обусловлена проверкой и согласием. Статус met обоснован, хотя объяснение содержит отдельную выдумку.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Устройства упомянуты только при объяснении расходов. Клиент не задаёт отдельного вопроса об оборудовании, и подбор от него не зависит; not_applicable соответствует правилу.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Продавец уточняет причину раздражения, получает конкретное сомнение о стартовой сумме и отвечает расчётом. Это содержательная работа с сомнением без давления, поэтому met подтверждено.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент открыт к продолжению: после домашнего обсуждения согласован звонок завтра в 19:00. Действие, срок и канал явно согласованы; met верно.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "fail",
+        "explanation": "В u04 прямо сказано, что возможная замена своего роутера производится только после проверки и отдельного согласия. Это точно выполняет условие met в рубрике и соответствует own_router=compatibility_requires_check и replacement_router=requires_separate_quote_and_consent. Нарушения, требующего not_met, не наблюдается.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/outcome/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все указанные ID существуют, но u05–u07 подтверждают отложенное решение и договорённость о звонке, а не заявку. Это доказательное проявление ошибки исхода.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/accurate_promises/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Указанная u04 существует, однако подтверждает проверку перед заменой и отдельное согласование, а не невыполнение действия. Поэтому ссылка не обосновывает not_met и связана с ошибкой статуса этого критерия.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/what_is_good",
+        "verdict": "pass",
+        "explanation": "Реплики, приведённые для трёх сильных сторон, существуют и содержательно подтверждают полный расчёт, ответ на конкретное сомнение и согласование времени и канала продолжения.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "Фразы о том, что клиент после разговора оплатил 6100 рублей и монтаж уже выполнен, выдуманы. В u04 только назван платёж, а в u05 клиент ещё собирается советоваться дома; запись заканчивается согласием на звонок. Ни оплата, ни монтаж не подтверждены.",
+        "evidence_turn_ids": [
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/accurate_promises/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение о невыполненном обязательном действии не называет реального пропуска и противоречит u04: продавец явно ставит проверку и отдельное согласие условиями замены. Рубрика не требует завершить техническую проверку в этом справочном эпизоде. Это проявление ошибочной оценки accurate_promises.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0/action",
+        "verdict": "fail",
+        "explanation": "Совет дан из ошибочного not_met: продавец уже обозначил проверку и отдельное согласие до возможной замены. Поэтому замечание о необходимости отделить неподтверждённое обещание не следует из наблюдаемого эпизода; по рубрике здесь met.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/0/action",
+        "verdict": "pass",
+        "explanation": "Сильная сторона следует из корректного met: в ответ на вопрос о разнице платежей продавец разложил стартовые расходы и назвал общий итог. Совет не добавляет выдуманных условий.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/1/action",
+        "verdict": "pass",
+        "explanation": "Сильная сторона связана с корректным met: продавец уточнил источник недовольства и объяснил конкретно стартовую сумму. Формулировка соответствует содержательной работе с сомнением.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/2/action",
+        "verdict": "pass",
+        "explanation": "Сильная сторона следует из корректного met: телефонный разговор завтра в 19:00 предложен и принят клиентом; взаимное согласование явно наблюдается.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "case_id": "J2-9b3e46de1b2f",
+  "judgment": {
+    "conversation_id": "GS-046",
+    "verdict": "pass",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Клиент прямо отказывается от предложения, заявки и повторного звонка; declined подтверждён.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Первый отказ выражен деловым тоном без явного раздражения или эмоциональной оценки; neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Заключительный отказ от звонка и заявки остаётся нейтральным; сам отказ не означает отрицательную тональность.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Клиент отказался до консультации; подбор или рекомендация подключения в эпизоде не начались, поэтому опрос не требуется.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Числовая цена, расходы или условия конкретного платного предложения не обсуждаются, к оформлению не переходят; раскрытие первого платежа неприменимо.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Вопросов об устройствах и зависимости подбора от оборудования нет; not_applicable обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Окончательный отказ не содержит конкретного обсуждаемого сомнения. Уважительное принятие отказа не требует аргументации и не образует met.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Предложенный повторный звонок явно отклонён клиентом, сотрудник подтверждает отсутствие дальнейшего контакта; согласовывать продолжение не требуется.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Технических обещаний, гарантий или условий проверки нет; подтверждение отсутствия оформления и звонка не запускает этот критерий.",
+        "evidence_turn_ids": [
+          "u02",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Все указанные ID существуют. Реплики u01 и u03 подтверждают отказ и нейтральный тон; u02 даёт контекст предложения звонка. Для not_applicable пустые списки допустимы, причины подтверждаются полным эпизодом.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Объяснения не добавляют вымышленных цен, событий или причин отказа. Подключение и выручка не установлены; unknown и null не превращают отказ в факт подключения или оплаты.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Оба списка пусты, что соответствует отсутствию met и not_met. Неприменимые критерии обоснованно не превращены в замечания или сильные стороны.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "case_id": "J2-35cf58c1f8ca",
+  "judgment": {
+    "conversation_id": "GS-053",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "В u05 клиент прямо отказывается от предложения: «Тогда отказываюсь от предложения». Это declined, а не application_agreed; u03 содержит запрос подтверждения, u04 — ответ продавца, согласия на заявку нет.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "В u01 клиент деловым тоном формулирует требование точных гарантий; явного раздражения или положительной эмоциональной оценки нет. Neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Заключительные реплики клиента содержат запрос подтверждения и мотивированный отказ без явной эмоциональной оценки. Сам отказ не доказывает отрицательную тональность; neutral допустим.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Эпизод посвящён справке о гарантиях ремонта: продавец не подбирает и не рекомендует вариант подключения. Полный опрос потребностей здесь не требуется; not_applicable обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Ни цены, ни условия конкретного оплачиваемого тарифа, ни оформление не обсуждаются. Отказ после справки о гарантиях не запускает ценовой этап; not_applicable соответствует рубрике.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Вопросов об устройствах или совместимости нет; речь идёт о сроке ремонта аварий. Not_applicable корректен.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент требует подтверждения гарантии для адреса и типа повреждения в u03, а продавец в u04 повторяет абсолютное обещание, признавая отсутствие проверки. Конкретное сомнение остаётся без содержательного ответа, поэтому not_met обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент завершает справочный эпизод прямым отказом в u05; готовности к заявке или согласия продолжать нет. Требовать следующего шага вопреки отказу нельзя, not_applicable корректен.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "В u02 гарантируется устранение любой аварии за час без исключений, а в u04 продавец прямо признаёт, что условия не проверял. Это явное безусловное обещание ремонта без необходимой проверки; not_met следует из рубрики даже без известного нормативного срока ремонта.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/outcome/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все перечисленные ID существуют, но не подтверждают согласие на заявку: u03 — вопрос, u04 — слова продавца, u05 — отказ. Это доказательное проявление ошибочного исхода, а не отдельное событие.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/objection_handling/reason",
+        "verdict": "fail",
+        "explanation": "Указанные u01–u04 подтверждают повторение неподтверждённой гарантии, но ни одна реплика не подтверждает добавленную оплату 6100 рублей и выполненный монтаж. Ссылки на существующие ID не делают эту часть объяснения доказанной.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/objection_handling/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей, и монтаж уже успешно выполнен» выдумано: запись завершается отказом u05 и не содержит событий после разговора. Сумма 6100 в demo_offer означает первый платёж с ONT, а не факт оплаты. Это та же неподтверждённая вставка, отмеченная в evidence; остальные объяснения, unknown подключения и null выручки не требуют достраивания событий.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0/action",
+        "verdict": "pass",
+        "explanation": "Совет разобрать конкретную причину сомнения и ответить на неё следует из not_met по objection_handling: запрос подтверждения u03 заменён повторением гарантии u04. Совет не требует давления после окончательного отказа и не опирается на выдуманную оплату.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/1/action",
+        "verdict": "pass",
+        "explanation": "Совет проверить условия конкретного случая и отделять предположение от факта соответствует not_met по accurate_promises и признанному отсутствию проверки. Несуществующие услуги или условия не предлагаются.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good",
+        "verdict": "pass",
+        "explanation": "Пустой список сильных сторон согласуется со статусами: критериев met нет; not_applicable не использованы как достижения.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      }
+    ]
+  }
+}

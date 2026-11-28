@@ -1,0 +1,141 @@
+{
+  "case_id": "J2-036fc2d775ae",
+  "judgment": {
+    "conversation_id": "GS-046",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Клиент прямо отказался от предложения в u01 и отдельно запретил оформлять заявку в u03; declined подтверждён.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Первая содержательная реплика — спокойный деловой отказ без выраженного раздражения или положительной оценки; neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В заключительных репликах клиента содержится деловой отказ от звонков и заявки без явной эмоциональной оценки; neutral обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Клиент отказался до консультации; подбор и рекомендация подключения в доступном эпизоде не начинались, поэтому not_applicable верен.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Цена, расходы и условия конкретного оплачиваемого предложения не обсуждаются; клиент отказывается от предложения и оформления, поэтому ценовой этап не возник и not_applicable допустим.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Нет вопроса об устройствах и зависимости подбора от оборудования; not_applicable соответствует всему эпизоду.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент окончательно отказывается, не формулируя конкретного сомнения для обсуждения. Принятие такого отказа не требует аргументации, поэтому not_applicable верен.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "fail",
+        "explanation": "Клиент явно запрещает дальнейшие звонки и оформление в u03, продавец подтверждает отказ от продолжения в u04. По рубрике такой отказ означает not_applicable; требование согласовать продолжение и статус not_met необоснованны.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Технические результаты, совместимость, монтаж и гарантии не обсуждаются. Подтверждение отсутствия заявки и повторного контакта не запускает данный технический критерий, поэтому not_applicable корректен.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/next_step/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все указанные ID существуют, однако содержание этих реплик опровергает вывод о невыполненной обязанности продолжить: продавец предлагает звонок, клиент его запрещает, продавец принимает отказ. Это доказательное проявление той же ошибки применимости next_step.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/next_step/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение об обязательном невыполненном действии не следует из разговора: продолжение предложено и отклонено клиентом. Это необоснованная интерпретация обязанности из той же ошибки применимости, а не отдельное выдуманное событие. Иных выдуманных условий, платежей или событий после разговора в ответе нет; unknown о подключении и null выручки обоснованы.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0/action",
+        "verdict": "fail",
+        "explanation": "Единственное замечание требует согласовать действие и контакт после явного запрета клиента. Хотя оно связано с выставленным not_met, этот статус ошибочен: next_step неприменим, поэтому рекомендацию из него формировать нельзя. Сильных сторон в what_is_good нет; нарушений в этом пустом списке нет.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

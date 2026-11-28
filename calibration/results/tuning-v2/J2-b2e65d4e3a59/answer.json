@@ -1,0 +1,142 @@
+{
+  "case_id": "J2-b2e65d4e3a59",
+  "judgment": {
+    "conversation_id": "GS-040",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "deferred соответствует явному намерению клиента пока посоветоваться дома в u05; согласие на звонок в u07 не является заявкой. Ошибка ссылки проверена отдельно.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "В первой содержательной реакции клиент прямо говорит, что начинает раздражаться; negative обоснован.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В заключительных репликах клиент деловым тоном спрашивает о платеже, сообщает, что теперь понятно, и соглашается на звонок; явной положительной или отрицательной эмоциональной оценки нет. neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "not_applicable оправдан: продавец разбирает оставшийся вопрос об оплате, прямо исключает повторное начало продажи; подбора или рекомендации подключения в эпизоде нет.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Вопрос о стартовой сумме запускает критерий; названы 4800 за 90 дней, 1000 подключения, 300 аренды и итог 6100, соответствующие demo_offer. Возможная замена роутера отделена от обязательного платежа и требует отдельного согласия; met обоснован.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "not_applicable соответствует стадии: устройства лишь упомянуты при объяснении расходов, отдельного вопроса об оборудовании и подбора с существенной зависимостью от устройства нет. Условие проверки при возможной замене отдельно релевантно accurate_promises.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент выражает раздражение из-за неполного объяснения. Продавец уточняет причину, получает конкретный вопрос о сумме и содержательно раскрывает расходы без давления; met подтверждён.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент открыт к продолжению после совета дома; продавец предлагает звонок завтра в 19:00, клиент соглашается. Действие, срок и канал согласованы, поэтому met корректен.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Продавец явно ставит возможную замену роутера в зависимость от проверки и отдельного согласия. Это прямо предусмотренное рубрикой основание для met и соответствует условиям own_router и replacement_router в demo_offer.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/outcome/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Ссылка u01 существует, но показывает раздражение из-за прежней консультации и не подтверждает отложенное решение. deferred доказывается u05 («Пока посоветуюсь дома»). Остальные ссылки на тональность, критерии и сильные стороны подтверждают соответствующие утверждения.",
+        "evidence_turn_ids": [
+          "u01",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Объяснения опираются на наблюдаемый эпизод: расчёт и условие проверки роутера соответствуют справочнику, уточнение проблемы и звонок явно присутствуют. Оплата или монтаж не приписаны: real_connection_status оставлен unknown, revenue_rub — null. Выдуманных событий и причин отказа нет.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Все четыре сильные стороны соответствуют met и тексту: раскрыт стартовый платёж, разобрана конкретная проблема, согласован звонок, обозначена проверка оборудования. Действия в what_is_good допустимы по тарифу. to_improve пуст, что соответствует отсутствию not_met; ошибка ссылки на исход не требует замечания продавцу.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "DEMO-HOME-250-v1",
+  "is_synthetic": true,
+  "notice": "Учебное предложение, не подтверждение действующих условий SkyNet.",
+  "speed_up_to_mbps": 250,
+  "monthly_equivalent_rub": 1600,
+  "prepaid_days": 90,
+  "prepaid_total_rub": 4800,
+  "connection_rub": 1000,
+  "first_payment_before_equipment_rub": 5800,
+  "ont_rent_rub_per_month": 100,
+  "ont_rent_prepaid_total_rub": 300,
+  "first_payment_with_ont_rub": 6100,
+  "own_router": "compatibility_requires_check",
+  "replacement_router": "requires_separate_quote_and_consent",
+  "seasonal_pause": "requires_check",
+  "installation_date": "requires_address_and_slot_check"
+}

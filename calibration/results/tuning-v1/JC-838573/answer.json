@@ -1,0 +1,93 @@
+{
+  "case_id": "JC-838573",
+  "judgment": {
+    "conversation_id": "GS-040",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "Клиент отложил решение, чтобы посоветоваться дома (u05), и согласился только на телефонный разговор завтра в 19:00 (u06–u07). Это deferred, а не согласие на заявку application_agreed.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end",
+        "verdict": "pass",
+        "explanation": "В начале клиент прямо выражает раздражение; в заключительной части задаёт деловой вопрос, сообщает, что объяснение понятно, и согласует звонок без явной эмоциональной оценки. Negative в начале и neutral в конце соответствуют тексту.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "fail",
+        "explanation": "Критерий применим: в u04 продавец явно обозначает необходимость проверки своего роутера до возможной замены и отдельного согласия. Рубрика включает явное указание границ подтверждённых технических условий; это наблюдаемое выполнение (met), а не not_applicable.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria",
+        "verdict": "pass",
+        "explanation": "Доказательства наблюдаемого выполнения price_transparency, objection_handling и next_step содержательны: u04 раскрывает составляющие и итог первого платежа, u02–u04 разбирают причину недовольства, u06–u07 фиксируют время и канал продолжения. Отдельного подбора и вопроса об оборудовании нет, поэтому needs_discovery и equipment_explanation неприменимы. Ошибки исхода, применимости accurate_promises и добавленных событий отдельно отмечены в проверках.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей, выдумано: u04 называет цену, u05 откладывает решение, а u07 подтверждает только будущий звонок. Событий после разговора во входе нет.",
+        "evidence_turn_ids": [
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение об уже успешно выполненном монтаже не подтверждено разговором. Эпизод заканчивается согласованием звонка; ни заявка, ни состоявшееся подключение не зафиксированы.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good",
+        "verdict": "pass",
+        "explanation": "Три указанные сильные стороны следуют из наблюдаемых met: раскрыт первый платёж 4800 + 1000 + 300 = 6100, разобрана конкретная причина недовольства и согласован звонок. Необоснованных рекомендаций нет; отсутствие замечаний to_improve допустимо, поскольку наблюдаемых not_met нет.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      }
+    ]
+  }
+}

@@ -32,6 +32,8 @@ make dev
 - [Ноябрь](data/demo/2026-11/conversations.jsonl): 2 500 разговоров.
 - [Доменные справочники](data/knowledge_base/README.md).
 - [Рубрика, few-shot и 60 кандидатов в golden set на проверку](data/evaluation/README.md).
+- [Отдельный стенд настройки LLM-судьи v2](calibration/judge_v2/README.md).
+- [Результаты двух прогонов судьи: 63 ответа и разбор расхождений](calibration/results/README.md).
 
 Воспроизвести набор из корня репозитория:
 
@@ -41,6 +43,7 @@ python3 scripts/build_demo_dataset.py
 
 ## Документы
 
+- Презентация о сделанном: [HTML](docs/presentation.html) · [PDF](docs/presentation.pdf).
 - [Описание идеи и MVP](docs/idea.md).
 - [Исходная постановка задачи №6](docs/task.pdf).
 - [Исследование конкурентов](docs/research/competitors.md).

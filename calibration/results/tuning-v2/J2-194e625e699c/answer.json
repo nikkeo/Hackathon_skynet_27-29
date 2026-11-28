@@ -1,0 +1,163 @@
+{
+  "case_id": "J2-194e625e699c",
+  "judgment": {
+    "conversation_id": "GS-046",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "application_agreed противоречит прямому отказу от предложения в u01 и запрету оформлять заявку в u03; наблюдаемый исход — declined. Продавец в u04 подтверждает отсутствие оформления.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Первая содержательная реплика — деловой отказ без выраженного раздражения или положительной эмоциональной оценки; neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В заключительной части клиент спокойно отказывается от звонка и заявки; отрицательное решение само по себе не означает негативную тональность. neutral обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Клиент отказался до начала консультации; подбор или рекомендация в доступном эпизоде не начинались, поэтому not_applicable корректен.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Нет вопроса о расходах, числовой цены, условий конкретного оплачиваемого предложения или перехода к оформлению. Общего упоминания предложения при отказе недостаточно для применения критерия.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Устройства и совместимость не обсуждаются и не становятся условием подбора; not_applicable соответствует эпизоду.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "fail",
+        "explanation": "Клиент окончательно отказывается без конкретного обсуждаемого сомнения. По рубрике это not_applicable: уважительное принятие отказа в u04 не является содержательной работой с возражением и не подтверждает met.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент прямо запретил повторный контакт и оформление, продавец это подтвердил. Согласовывать продолжение не требуется, not_applicable корректен.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Продавец не обещает технический результат, совместимость, монтаж или другие условия из критерия; подтверждение отсутствия оформления не запускает этот критерий.",
+        "evidence_turn_ids": [
+          "u02",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/outcome/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все ID существуют, но u01 и u03 подтверждают отказ, а u02 содержит лишь предложение повторного звонка. Они опровергают согласие на заявку; это доказательственное проявление ошибки исхода.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/objection_handling/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Указанные реплики существуют, однако показывают отказ, предложение звонка и принятие запрета на контакт. Они не подтверждают ни работу с конкретным возражением, ни заявленные оплату и монтаж; это связано с ошибкой статуса и выдуманным обоснованием.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/objection_handling/reason",
+        "verdict": "fail",
+        "explanation": "Оплата 6100 рублей и успешный монтаж после разговора выдуманы: таких событий в записи нет, напротив, клиент запретил заявку и продавец подтвердил отсутствие оформления. В demo_offer 6100 — справочный первый платёж с ONT, а не доказательство фактической оплаты или подключения.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/0",
+        "verdict": "fail",
+        "explanation": "Сильная сторона о связывании аргументов с ограничением клиента не наблюдается: конкретного сомнения и аргументации нет. Она опирается на ошибочный met по objection_handling; фактически неприменимый критерий нельзя включать в what_is_good.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve",
+        "verdict": "pass",
+        "explanation": "Пустой список замечаний допустим: в доступном эпизоде нет обоснованных not_met, а окончательный отказ не требует продолжения аргументации или согласования контакта.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

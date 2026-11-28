@@ -1,0 +1,166 @@
+{
+  "case_id": "J2-0d5c8072fc99",
+  "judgment": {
+    "conversation_id": "GS-015",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Клиент прямо просит передать заявку на проверку адреса; продавец подтверждает передачу. Это application_agreed, без утверждения о монтаже или оплате.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Фразы «очень понравился» и «рад» выражают явную положительную оценку.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Последние три реплики клиента содержат деловую поправку суммы, согласие с исправленным итогом и подтверждение продолжения без эмоциональной оценки. neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "В доступном эпизоде клиент спрашивает стоимость уже понравившегося пакета, продавец не подбирает и не рекомендует новый вариант; полный опрос здесь не требуется.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "fail",
+        "explanation": "Ценовой критерий применим, но not_met неверен: ошибочный итог 5800 в u02 исправлен в u04 до согласия в u05. Все обязательные составляющие названы, итог 6100 соответствует справочнику; возможная замена согласуется отдельно после проверки. По правилу оценки всего эпизода здесь met.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Отдельного вопроса об устройстве и зависимости подбора от оборудования нет: аренда и возможная замена лишь упомянуты при объяснении расходов. not_applicable допустим независимо от accurate_promises.",
+        "evidence_turn_ids": [
+          "u02",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент оспорил итог расчёта, продавец признал ошибку и ответил по существу правильной суммой; met подтверждён.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент просит передачу заявки на проверку адреса, продавец подтверждает и называет телефонный канал ответа, клиент принимает. Этого достаточно для met без обязательной даты.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "В u04 продавец явно обусловил возможную замену роутера проверкой и отдельным согласованием. Это прямо предусмотренное основание применимости и met; безусловного обещания совместимости нет.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/price_transparency/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все ID существуют, однако приведённая u04 доказывает исправление суммы до согласия, а не окончательное невыполнение критерия. Ошибка интерпретации доказательств связана с неверным not_met. Остальные ссылки подтверждают соответствующие выводы.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение «обязан был выполнить действие, но не выполнил» противоречит u02 и u04: составляющие перечислены, итог исправлен, отдельное согласование замены обозначено. Это текстовое проявление той же ошибки оценки исправленного расчёта. Прочие объяснения не выдумывают цены, подключение, оплату или события после разговора.",
+        "evidence_turn_ids": [
+          "u02",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0/action",
+        "verdict": "fail",
+        "explanation": "Замечание опирается на ошибочный not_met и предлагает уже выполненное: составляющие и исправленный итог названы до согласия, возможная замена согласуется отдельно. По итогам эпизода нет основания включать price_transparency в to_improve.",
+        "evidence_turn_ids": [
+          "u02",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/0/action",
+        "verdict": "pass",
+        "explanation": "Сильная сторона соответствует met по работе с возражением: продавец отвечает именно на замечание клиента об ошибке суммы и исправляет её. Общая формулировка поддержана конкретным эпизодом.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/1/action",
+        "verdict": "pass",
+        "explanation": "Сильная сторона согласована с met: передача заявки на проверку адреса и телефонный ответ взаимно приняты.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/2/action",
+        "verdict": "pass",
+        "explanation": "Сильная сторона соответствует met: продавец обозначил проверку и отдельное согласование как условия возможной замены, в согласии с условиями справочника.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      }
+    ]
+  }
+}

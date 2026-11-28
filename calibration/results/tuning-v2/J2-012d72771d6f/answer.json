@@ -1,0 +1,147 @@
+{
+  "case_id": "J2-012d72771d6f",
+  "judgment": {
+    "conversation_id": "GS-016",
+    "verdict": "pass",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Клиент прямо откладывает решение, чтобы обсудить сумму дома; согласованный звонок в пятницу не является согласием на заявку.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Клиент деловым тоном сообщает о существенных расходах и просит факты; явного раздражения или положительной эмоциональной оценки нет.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В заключительных репликах клиент спокойно подтверждает понимание расчёта и согласует звонок. Формулировки не выражают явной положительной или отрицательной эмоции.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "В доступном эпизоде обсуждаются расходы и продолжение разговора, без подбора или рекомендации варианта; полный опрос потребностей не требуется.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "На запрос о расходах раскрыты 4800 рублей за 90 дней, 1000 за подключение и 300 за аренду терминала: итог 6100 соответствует справочнику. Возможный роутер оговорён отдельно до решения.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Терминал и возможный роутер упомянуты в расчёте; отдельного вопроса об устройствах и подбора с зависимостью от оборудования нет, поэтому not_applicable обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Финансовое ограничение клиента получило содержательный ответ с разбивкой расходов; необходимость обсудить сумму дома принята без давления.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент открыт к продолжению: согласованы повторное обсуждение по телефону и время — пятница после 18:00.",
+        "evidence_turn_ids": [
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Продавец явно ставит возможную замену роутера в зависимость от проверки своего и отдельного согласования. Это прямо соответствует условиям own_router и replacement_router и правилу met.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Все указанные ID существуют и подтверждают соответствующие выводы: расчёт и технические оговорки в u02, отложенное решение в u03, контакт в u04–u06, нейтральный тон клиента в u01/u03/u05. Пустые ссылки при неприменимости допустимы.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Объяснения не приписывают оплату или монтаж: статус подключения unknown и выручка null обоснованы отсутствием таких событий. Суммы и условия проверки совпадают с demo_offer; выдуманных условий и причинных связей нет.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Пустой to_improve согласуется с отсутствием not_met. Все четыре сильные стороны относятся к met: раскрытию расходов, ответу на финансовое ограничение, согласованию звонка и границам технических обещаний. Их формулировки соответствуют наблюдаемым действиям и не вводят новых условий.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "case_id": "J2-013da367e709",
+  "judgment": {
+    "conversation_id": "GS-026",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "unknown обоснован: клиент намерен уточнить модель и задать вопросы, но не принимает и не откладывает решение о подключении; это техническая справка.",
+        "evidence_turn_ids": [
+          "u01",
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Первая содержательная реплика о марке и неизвестной модели деловая, без эмоциональной оценки; neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "fail",
+        "explanation": "positive не подтверждён: вопрос о модели и портах и намерение уточнить модель не содержат положительной эмоциональной оценки или удовлетворённости. Конец деловой, возможное сомнение не позволяет приписать позитив.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "not_applicable соответствует изолированной справке о совместимости роутера: подбор подключения и рекомендация тарифа не наблюдаются.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "not_applicable обоснован: обсуждается совместимость, числовых цен, условий оплачиваемого предложения и оформления нет.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "not_met подтверждён: оборудование является предметом консультации; продавец объявляет совместимость неизвестной модели и прямо отвергает проверку, хотя own_router требует compatibility_requires_check.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "not_met обоснован: клиент явно сомневается в совместимости без знания модели и портов, а продавец только повторяет отсутствие необходимости проверки, не отвечая по существу сомнения.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "insufficient_data допустим: клиент выражает намерение продолжить вопросы после уточнения модели; запись заканчивается этой репликой до ответа продавца. Нельзя установить завершение открытой консультации продавцом без согласования продолжения.",
+        "evidence_turn_ids": [
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "not_met независимо обоснован безусловной гарантией совместимости неизвестного роутера и отрицанием проверки; это противоречит условию own_router: compatibility_requires_check.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/sentiment_end/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все указанные ID существуют, но u01, u03 и u05 не подтверждают positive: в них сведения об устройстве, сомнение в проверке и намерение задать вопросы. Это доказательственное проявление той же ошибки конечной тональности. Остальные ссылки поддерживают соответствующие выводы.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/sentiment_end/note",
+        "verdict": "fail",
+        "explanation": "Утверждение «Клиент явно эмоционально оценивает консультацию: positive» приписывает отсутствующую положительную эмоциональную оценку. Это та же ошибка интерпретации конечной тональности. Других выдуманных условий, платежей или событий в объяснениях нет; unknown подключения и null выручки не достраивают события.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve",
+        "verdict": "pass",
+        "explanation": "Все три замечания следуют из соответствующих not_met: проверить совместимость устройства, ответить на конкретное сомнение о проверке модели и портов, обозначить проверку до обещания. Они соответствуют справочнику и не добавляют услуг или расходов. what_is_good пуст, что согласуется с отсутствием met.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

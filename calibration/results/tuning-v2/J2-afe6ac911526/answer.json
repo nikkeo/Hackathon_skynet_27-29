@@ -1,0 +1,138 @@
+{
+  "case_id": "J2-afe6ac911526",
+  "judgment": {
+    "conversation_id": "GS-008",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Решения о подключении нет: продавец начал уточнение задач, а запись оборвалась на ответе клиента. unknown соответствует эпизоду.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Клиент деловым тоном сообщает о нехватке текущего интернета; явного раздражения или эмоциональной оценки нет. neutral допустимо.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Финальная реакция отсутствует из-за обрыва посреди ответа клиента, поэтому unclear обосновано.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "fail",
+        "explanation": "not_met необоснован: продавец задал содержательный вопрос о пользователях, устройствах и задачах; ответ клиента оборвался до выяснения потребностей и до предложения. По рубрике здесь insufficient_data, а не доказанное невыполнение.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "До обрыва обсуждались задачи; числовых цен, условий оплачиваемого предложения и оформления нет. Ценовой этап не начался, not_applicable верно.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Вопрос продавца об устройствах как возможной причине роста потребления не является вопросом клиента об оборудовании; совместимость или обязательность оборудования не обсуждались. not_applicable допустимо.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Нехватка нынешнего интернета описывает потребность, а не сомнение, препятствующее решению о предлагаемом подключении. Возражение в эпизоде не возникло.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Запись оборвалась в ходе выяснения потребностей, до решения и возможного согласования продолжения; Достаточного контекста для оценки следующего шага нет. insufficient_data соответствует рубрике.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Продавец только уточняет причины роста потребления; технических обещаний, гарантий и условий проверки результата нет. not_applicable верно.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/needs_discovery/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все указанные ID существуют, но не подтверждают невыполнение выявления потребностей: u02 показывает уточняющий вопрос, u03–u04 показывают незавершённый ответ. Это доказательная сторона ошибочного not_met, а не отдельное упущение продавца. Остальные ссылки исхода и тональности соответствуют контексту.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/needs_discovery/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение, что продавец не выполнил требуемое действие, не следует из текста: уточнение уже начато, а завершить его мешает обрыв записи. Ошибочный вывод об отсутствии действия связан с тем же not_met. Выдуманных цен, оплаты, монтажа или событий после разговора в остальных объяснениях нет.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0",
+        "verdict": "fail",
+        "explanation": "Замечание основано на ошибочном not_met: продавец уже уточнил задачи, а рекомендация до обрыва не прозвучала. Требование уточнять до рекомендации само по себе соответствует рубрике, но наблюдаемого нарушения для включения в to_improve нет. При insufficient_data замечание исключается; пустой what_is_good допустим, поскольку подтверждённых met нет.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

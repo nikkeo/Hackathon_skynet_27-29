@@ -1,0 +1,146 @@
+{
+  "case_id": "J2-7bc9d35057bb",
+  "judgment": {
+    "conversation_id": "GS-015",
+    "verdict": "pass",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Клиент прямо просит передать заявку на проверку адреса; продавец подтверждает передачу, клиент принимает. application_agreed соответствует рубрике и не означает монтаж или оплату.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Первая реакция содержит явную радость и положительную оценку пакета; positive подтверждено.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В последних трёх репликах клиент деловым тоном исправляет сложение, соглашается с итогом и подтверждает дальнейшее действие; явного раздражения или положительной эмоциональной оценки здесь нет. neutral обосновано.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Видимый эпизод начинается с уже выбранного подходящего пакета и вопроса о стартовой стоимости. Продавец не подбирает и не рекомендует вариант; not_applicable допустим без предположений о предыдущем разговоре.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Ценовой этап применим. Первоначальный неверный итог 5800 исправлен на 6100 до согласия клиента; перечислены 4800, 1000 и 300, возможная замена отдельно согласуется после проверки. По правилу оценки всего эпизода met обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Аренда и возможная замена упомянуты в объяснении расходов; отдельного вопроса о назначении или совместимости устройств и подбора оборудования нет. not_applicable соответствует рубрике.",
+        "evidence_turn_ids": [
+          "u02",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент указывает на конкретное противоречие в сумме; продавец признаёт ошибку и исправляет расчёт по существу без давления. met подтверждён.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент согласовал передачу заявки на проверку адреса, продавец подтвердил действие и телефонный канал результата, клиент принял. Этого достаточно для met без обязательного срока.",
+        "evidence_turn_ids": [
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Возможная замена поставлена в зависимость от проверки и отдельного согласования. Рубрика прямо относит обозначение такой технической границы к применимости и выполнению accurate_promises; met обоснован.",
+        "evidence_turn_ids": [
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Все приведённые ID существуют и подтверждают соответствующие интерпретации: исправление расчёта, реакцию на замечание, технические ограничения и согласование заявки. Отсутствие ID у not_applicable не нарушает обязательность доказательств для met/not_met.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Объяснения не выдумывают условий или событий. Исправленная сумма 6100 соответствует справочнику; проверка и отдельное согласование замены названы прямо. Статус реального подключения unknown и выручка null не выводят оплату или монтаж из заявки.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Пустой to_improve соответствует отсутствию not_met. Все четыре сильные стороны связаны с met: раскрытием и исправлением платежа, ответом на арифметическое замечание, согласованным продолжением и границами проверки. Формулировки good_practice допустимы по смыслу; новых услуг или условий не обещают.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      }
+    ]
+  }
+}

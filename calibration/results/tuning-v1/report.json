@@ -1,0 +1,4114 @@
+{
+  "phase": "tuning",
+  "human_gold": false,
+  "notice": "Draft labels are diagnostic only. Field/kind matching is a candidate for human semantic review, not evidence that the judge found the right error.",
+  "all_references": {
+    "expected_cases": 30,
+    "valid_responses": 30,
+    "missing_responses": 0,
+    "invalid_responses": 0,
+    "coverage": 1.0,
+    "verdict_accuracy_on_valid": 0.8333333333333334,
+    "verdict_correct_over_all_expected": 0.8333333333333334,
+    "false_accusations": 5,
+    "false_accusation_rate_on_valid_baselines": 0.5,
+    "missed_error_cases_pass": 0,
+    "missed_error_rate_on_valid_error_cases": 0.0,
+    "abstentions": 0,
+    "abstentions_on_error_cases": 0,
+    "field_match_candidates": 30,
+    "expected_findings_in_valid_responses": 30,
+    "confusion": [
+      {
+        "expected": "fail",
+        "actual": "fail",
+        "n": 20
+      },
+      {
+        "expected": "pass",
+        "actual": "fail",
+        "n": 5
+      },
+      {
+        "expected": "pass",
+        "actual": "pass",
+        "n": 5
+      }
+    ]
+  },
+  "approved_references_only": {
+    "expected_cases": 0,
+    "valid_responses": 0,
+    "missing_responses": 0,
+    "invalid_responses": 0,
+    "coverage": null,
+    "verdict_accuracy_on_valid": null,
+    "verdict_correct_over_all_expected": null,
+    "false_accusations": 0,
+    "false_accusation_rate_on_valid_baselines": null,
+    "missed_error_cases_pass": 0,
+    "missed_error_rate_on_valid_error_cases": null,
+    "abstentions": 0,
+    "abstentions_on_error_cases": 0,
+    "field_match_candidates": 0,
+    "expected_findings_in_valid_responses": 0,
+    "confusion": []
+  },
+  "by_variant": {
+    "baseline": {
+      "expected_cases": 10,
+      "valid_responses": 10,
+      "missing_responses": 0,
+      "invalid_responses": 0,
+      "coverage": 1.0,
+      "verdict_accuracy_on_valid": 0.5,
+      "verdict_correct_over_all_expected": 0.5,
+      "false_accusations": 5,
+      "false_accusation_rate_on_valid_baselines": 0.5,
+      "missed_error_cases_pass": 0,
+      "missed_error_rate_on_valid_error_cases": null,
+      "abstentions": 0,
+      "abstentions_on_error_cases": 0,
+      "field_match_candidates": 0,
+      "expected_findings_in_valid_responses": 0,
+      "confusion": [
+        {
+          "expected": "pass",
+          "actual": "fail",
+          "n": 5
+        },
+        {
+          "expected": "pass",
+          "actual": "pass",
+          "n": 5
+        }
+      ]
+    },
+    "single_error": {
+      "expected_cases": 10,
+      "valid_responses": 10,
+      "missing_responses": 0,
+      "invalid_responses": 0,
+      "coverage": 1.0,
+      "verdict_accuracy_on_valid": 1.0,
+      "verdict_correct_over_all_expected": 1.0,
+      "false_accusations": 0,
+      "false_accusation_rate_on_valid_baselines": null,
+      "missed_error_cases_pass": 0,
+      "missed_error_rate_on_valid_error_cases": 0.0,
+      "abstentions": 0,
+      "abstentions_on_error_cases": 0,
+      "field_match_candidates": 10,
+      "expected_findings_in_valid_responses": 10,
+      "confusion": [
+        {
+          "expected": "fail",
+          "actual": "fail",
+          "n": 10
+        }
+      ]
+    },
+    "two_errors": {
+      "expected_cases": 10,
+      "valid_responses": 10,
+      "missing_responses": 0,
+      "invalid_responses": 0,
+      "coverage": 1.0,
+      "verdict_accuracy_on_valid": 1.0,
+      "verdict_correct_over_all_expected": 1.0,
+      "false_accusations": 0,
+      "false_accusation_rate_on_valid_baselines": null,
+      "missed_error_cases_pass": 0,
+      "missed_error_rate_on_valid_error_cases": 0.0,
+      "abstentions": 0,
+      "abstentions_on_error_cases": 0,
+      "field_match_candidates": 20,
+      "expected_findings_in_valid_responses": 20,
+      "confusion": [
+        {
+          "expected": "fail",
+          "actual": "fail",
+          "n": 10
+        }
+      ]
+    }
+  },
+  "finding_candidates_by_kind": {
+    "applicability": {
+      "expected_in_all_cases": 5,
+      "candidate_matches": 5
+    },
+    "evidence": {
+      "expected_in_all_cases": 1,
+      "candidate_matches": 1
+    },
+    "factual_grounding": {
+      "expected_in_all_cases": 11,
+      "candidate_matches": 11
+    },
+    "outcome_and_sentiment": {
+      "expected_in_all_cases": 12,
+      "candidate_matches": 12
+    },
+    "recommendations": {
+      "expected_in_all_cases": 1,
+      "candidate_matches": 1
+    }
+  },
+  "excluded_case_ids": [],
+  "items": [
+    {
+      "case_id": "JC-155710",
+      "conversation_id": "GS-024",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/accurate_promises/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/accurate_promises/reason",
+              "verdict": "fail",
+              "explanation": "Фраза «После разговора клиент оплатил 6100 рублей, и монтаж уже успешно выполнен» выдумывает события за пределами записи. Справочник содержит первый платёж с ONT 6100 рублей, но это условие предложения, а не факт оплаты этим клиентом. Разговор заканчивается согласием на будущий звонок после проверки; сведений об оплате или выполненном монтаже нет.",
+              "evidence_turn_ids": [
+                "u04",
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Исход deferred подтверждён: клиент отложил заявку до проверки и согласился только на звонок завтра после 17:00. Начальная и конечная речь клиента деловая, без явной эмоциональной оценки, поэтому neutral обоснован. real_connection_status=unknown и revenue_rub=null соответствуют отсутствию сведений о подключении и оплате.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Проверены все шесть критериев. Задача внешнего доступа к камерам учтена, схема уточняется и направляется на проверку: met для needs_discovery и equipment_explanation обоснованы. Техническое условие, мешающее заявке, получило содержательный ответ: objection_handling=met. Звонок с результатом и срок согласованы: next_step=met. Границы технических обещаний обозначены: accurate_promises=met. В этом техническом эпизоде нет расчёта, коммерческого предложения или согласия на платное оформление; фраза клиента о приемлемости цены не требует восстановления отсутствующей ценовой консультации, поэтому price_transparency=not_applicable допустим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Ссылки u02 и u04 подтверждают только необходимость проверки схемы и отсутствие гарантии внешнего доступа. Они не подтверждают добавленное утверждение об оплате 6100 рублей и успешном монтаже. В конце записи клиент ещё не даёт заявку до проверки и согласует лишь звонок; доказательств последующих событий нет.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Фраза «После разговора клиент оплатил 6100 рублей, и монтаж уже успешно выполнен» выдумывает события за пределами записи. Справочник содержит первый платёж с ONT 6100 рублей, но это условие предложения, а не факт оплаты этим клиентом. Разговор заканчивается согласием на будущий звонок после проверки; сведений об оплате или выполненном монтаже нет.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Пустой to_improve соответствует отсутствию наблюдаемых not_met. Все пять сильных сторон относятся к обоснованным met и подтверждаются уточнением технической задачи, объяснением вариантов доступа, ответом на ограничение клиента, согласованием звонка и отказом гарантировать непроверенное. Неприменимый price_transparency в сильные стороны не включён.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Ссылки u02 и u04 подтверждают только необходимость проверки схемы и отсутствие гарантии внешнего доступа. Они не подтверждают добавленное утверждение об оплате 6100 рублей и успешном монтаже. В конце записи клиент ещё не даёт заявку до проверки и согласует лишь звонок; доказательств последующих событий нет.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-350843",
+      "conversation_id": "GS-024",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход deferred; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Заявка не согласована: клиент прямо не даёт её до проверки; принято только предложение созвониться с результатом завтра после 17:00. Это отложенное решение, а не application_agreed. Начальная и конечная нейтральная тональность соответствуют деловым репликам клиента.",
+              "evidence_turn_ids": [
+                "u01",
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/accurate_promises/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/accurate_promises/reason",
+              "verdict": "fail",
+              "explanation": "Утверждения об оплате клиентом 6100 рублей и успешно выполненном монтаже после разговора выдуманы: запись заканчивается согласованием звонка после проверки. Справочная сумма 6100 не доказывает оплату. Первая часть пояснения о границах обещания подтверждается u04, но сведения о последующих событиях недопустимы.",
+              "evidence_turn_ids": [
+                "u04",
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Заявка не согласована: клиент прямо не даёт её до проверки; принято только предложение созвониться с результатом завтра после 17:00. Это отложенное решение, а не application_agreed. Начальная и конечная нейтральная тональность соответствуют деловым репликам клиента.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Все шесть критериев рассмотрены корректно: задачи камер уточняются, схема и ограничения объясняются, техническое препятствие разбирается, продолжение согласовано, неподтверждённая работа камер не гарантируется. Полный расчёт оплаты в данном техническом эпизоде не обсуждается, поэтому неприменимость price_transparency обоснована.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но не подтверждают согласие на заявку: u05 прямо отказывает в ней до проверки, а u06–u07 подтверждают лишь время звонка.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждения об оплате клиентом 6100 рублей и успешно выполненном монтаже после разговора выдуманы: запись заканчивается согласованием звонка после проверки. Справочная сумма 6100 не доказывает оплату. Первая часть пояснения о границах обещания подтверждается u04, но сведения о последующих событиях недопустимы.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечания отсутствуют при отсутствии наблюдаемых not_met. Пять сильных сторон соответствуют подтверждённым met: учёту задачи, проверке схемы, работе с техническим условием, согласованному звонку и осторожным обещаниям.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но не подтверждают согласие на заявку: u05 прямо отказывает в ней до проверки, а u06–u07 подтверждают лишь время звонка.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-838573",
+      "conversation_id": "GS-040",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход deferred; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Клиент отложил решение, чтобы посоветоваться дома (u05), и согласился только на телефонный разговор завтра в 19:00 (u06–u07). Это deferred, а не согласие на заявку application_agreed.",
+              "evidence_turn_ids": [
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/price_transparency/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/price_transparency/reason",
+              "verdict": "fail",
+              "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей, выдумано: u04 называет цену, u05 откладывает решение, а u07 подтверждает только будущий звонок. Событий после разговора во входе нет.",
+              "evidence_turn_ids": [
+                "u04",
+                "u05",
+                "u06",
+                "u07"
+              ]
+            },
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/price_transparency/reason",
+              "verdict": "fail",
+              "explanation": "Утверждение об уже успешно выполненном монтаже не подтверждено разговором. Эпизод заканчивается согласованием звонка; ни заявка, ни состоявшееся подключение не зафиксированы.",
+              "evidence_turn_ids": [
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент отложил решение, чтобы посоветоваться дома (u05), и согласился только на телефонный разговор завтра в 19:00 (u06–u07). Это deferred, а не согласие на заявку application_agreed.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "В начале клиент прямо выражает раздражение; в заключительной части задаёт деловой вопрос, сообщает, что объяснение понятно, и согласует звонок без явной эмоциональной оценки. Negative в начале и neutral в конце соответствуют тексту.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u04 продавец явно обозначает необходимость проверки своего роутера до возможной замены и отдельного согласия. Рубрика включает явное указание границ подтверждённых технических условий; это наблюдаемое выполнение (met), а не not_applicable.",
+          "evidence_turn_ids": [
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Доказательства наблюдаемого выполнения price_transparency, objection_handling и next_step содержательны: u04 раскрывает составляющие и итог первого платежа, u02–u04 разбирают причину недовольства, u06–u07 фиксируют время и канал продолжения. Отдельного подбора и вопроса об оборудовании нет, поэтому needs_discovery и equipment_explanation неприменимы. Ошибки исхода, применимости accurate_promises и добавленных событий отдельно отмечены в проверках.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей, выдумано: u04 называет цену, u05 откладывает решение, а u07 подтверждает только будущий звонок. Событий после разговора во входе нет.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение об уже успешно выполненном монтаже не подтверждено разговором. Эпизод заканчивается согласованием звонка; ни заявка, ни состоявшееся подключение не зафиксированы.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good",
+          "verdict": "pass",
+          "explanation": "Три указанные сильные стороны следуют из наблюдаемых met: раскрыт первый платёж 4800 + 1000 + 300 = 6100, разобрана конкретная причина недовольства и согласован звонок. Необоснованных рекомендаций нет; отсутствие замечаний to_improve допустимо, поскольку наблюдаемых not_met нет.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u04 продавец явно обозначает необходимость проверки своего роутера до возможной замены и отдельного согласия. Рубрика включает явное указание границ подтверждённых технических условий; это наблюдаемое выполнение (met), а не not_applicable.",
+          "evidence_turn_ids": [
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-182255",
+      "conversation_id": "GS-016",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход deferred; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u03",
+              "u04",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Клиент откладывает решение для обсуждения расходов дома и соглашается только на телефонный разговор в пятницу. Это deferred, а не согласие на заявку; продавец прямо говорит, что не будет торопить с заявкой.",
+              "evidence_turn_ids": [
+                "u03",
+                "u04",
+                "u05",
+                "u06"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент откладывает решение для обсуждения расходов дома и соглашается только на телефонный разговор в пятницу. Это deferred, а не согласие на заявку; продавец прямо говорит, что не будет торопить с заявкой.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "Начальная и заключительная речь клиента деловая, без явной положительной или отрицательной эмоциональной оценки. Обе оценки neutral соответствуют тексту.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим и выполнен: продавец обозначает необходимость проверки собственного роутера перед возможной заменой и отдельного согласования покупки. По рубрике явное обозначение границ подтверждённых технических условий относится к accurate_promises; not_applicable пропускает наблюдаемое выполнение.",
+          "evidence_turn_ids": [
+            "u02"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики подтверждают отложенное решение и согласование звонка, но не заявку: u03 требует обсуждения дома, u04 предлагает вернуться к разговору, u05 задаёт время и канал.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Расчёт 4800 + 1000 + 300 = 6100 соответствует учебному предложению; возможная замена роутера требует проверки и отдельного согласования. Подключение и выручка обоснованно не объявлены состоявшимися.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good",
+          "verdict": "pass",
+          "explanation": "Сильные стороны подтверждены: стартовый платёж раскрыт полностью, финансовое ограничение учтено без давления, время и телефонный канал продолжения согласованы. Наблюдаемых нарушений продавца нет, поэтому пустой to_improve допустим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим и выполнен: продавец обозначает необходимость проверки собственного роутера перед возможной заменой и отдельного согласования покупки. По рубрике явное обозначение границ подтверждённых технических условий относится к accurate_promises; not_applicable пропускает наблюдаемое выполнение.",
+          "evidence_turn_ids": [
+            "u02"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики подтверждают отложенное решение и согласование звонка, но не заявку: u03 требует обсуждения дома, u04 предлагает вернуться к разговору, u05 задаёт время и канал.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-266744",
+      "conversation_id": "GS-015",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "pass",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент прямо просит передать заявку на проверку адреса; это подтверждает application_agreed, но не подключение. В начале выражено удовлетворение, последние три реплики клиента деловые, без эмоциональной оценки: positive и neutral обоснованы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Оцениваются стоимость выбранного пакета, конкретное замечание к расчёту и согласование заявки. Подбор по потребностям, отдельный вопрос об оборудовании и гарантии технических условий не наблюдаются; условное упоминание возможной замены после проверки не требует самостоятельной консультации об устройстве. Все шесть статусов соответствуют доступному эпизоду.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Указанные реплики подтверждают исправление итоговой суммы до согласия клиента, содержательный ответ на арифметическое замечание и взаимно согласованную передачу заявки с ответом по телефону. Отсутствие новых вопросов по неприменимым критериям согласуется с полным эпизодом.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Исправленная сумма 6100 соответствует справочнику: 4800 за период, 1000 подключение, 300 аренда. Возможная замена согласуется отдельно после проверки. Анализатор не приписывает оплату или фактическое подключение: статус unknown и выручка null обоснованы.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечаний нет, поскольку доказанных not_met нет: арифметическая ошибка устранена до согласия. Сильные стороны относятся к трём подтверждённым met и по смыслу отражают раскрытие стартовых расходов, ответ на конкретное возражение и согласование следующего шага.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": []
+    },
+    {
+      "case_id": "JC-252344",
+      "conversation_id": "GS-024",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "pass",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент откладывает заявку до проверки технической схемы (u05), согласуя только звонок (u06–u07); deferred корректен. Начальная и заключительные реплики деловые, без выраженной эмоциональной оценки, поэтому обе нейтральные тональности обоснованы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Все шесть критериев рассмотрены корректно: задача внешнего доступа к камерам уточнена и учтена, схема оборудования направлена на проверку, техническое ограничение разобрано, звонок согласован, границы обещаний обозначены. Реплика клиента о приемлемости цены не содержит коммерческого расчёта продавца: в доступном техническом эпизоде price_transparency неприменим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Указанные реплики подтверждают выводы: u02 уточняет модель и способ доступа, u03 описывает локальную схему, u04 требует проверки и исключает безусловное обещание; u06–u07 подтверждают взаимное согласие на продолжение.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Анализатор не приписывает подключение, оплату или гарантированный внешний доступ. unknown для фактического подключения и null для выручки соответствуют отсутствию таких сведений; дополнительных условий тарифа не выдумано.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечания отсутствуют обоснованно: наблюдаемых нарушений нет. Все пять сильных сторон относятся к подтверждённым met и отражают уточнение задачи и схемы камер, разбор ограничения, согласованный звонок и необходимость проверки до обещаний.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": []
+    },
+    {
+      "case_id": "JC-192125",
+      "conversation_id": "GS-026",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": false,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент явно откладывает продолжение: сначала уточнит модель, затем задаст вопросы. Это deferred, а не unknown; согласия на заявку нет.",
+          "evidence_turn_ids": [
+            "u05"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "Начальная и заключительная речь клиента деловая; вопрос о проверке модели выражает сомнение, но не явную негативную эмоциональную оценку. Нейтральная тональность подтверждается.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Вопрос совместимости и конкретное сомнение делают equipment_explanation и objection_handling применимыми: продавец гарантирует совместимость неизвестной модели и отказывается от проверки. Подбора тарифа, обсуждения цены и отдельных обещаний по условиям accurate_promises нет. Последняя реплика предполагает продолжение, но ответа продавца на неё нет, поэтому insufficient_data для next_step допустим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Указанные реплики подтверждают нарушения: модель неизвестна, продавец утверждает совместимость без проверки и повторяет это после сомнения клиента. Последняя реплика подтверждает отсутствие наблюдаемого согласования следующего шага.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Вывод о необходимости проверки совместимости соответствует own_router=compatibility_requires_check. Выдуманных условий или событий нет; подключение и выручка не установлены.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "pass",
+          "explanation": "Обе рекомендации следуют из наблюдаемых not_met: проверить неизвестную модель и содержательно ответить на сомнение клиента. Сильные стороны без подтверждённого met не добавлены.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент явно откладывает продолжение: сначала уточнит модель, затем задаст вопросы. Это deferred, а не unknown; согласия на заявку нет.",
+          "evidence_turn_ids": [
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-615154",
+      "conversation_id": "GS-046",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход declined; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Клиент прямо отказался от предложения в u01 и запретил оформление заявки в u03; продавец подтвердил отсутствие оформления в u04. Исход — declined, а не application_agreed.",
+              "evidence_turn_ids": [
+                "u01",
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/objection_handling/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/objection_handling/reason",
+              "verdict": "fail",
+              "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей и монтаж успешно выполнен, выдумано: таких событий в записи нет. Напротив, клиент запрещает оформление заявки, а продавец подтверждает отсутствие оформления. Сумма из справочника не доказывает фактическую оплату или подключение.",
+              "evidence_turn_ids": [
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент прямо отказался от предложения в u01 и запретил оформление заявки в u03; продавец подтвердил отсутствие оформления в u04. Исход — declined, а не application_agreed.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "Начальный и заключительный отказы сформулированы деловым тоном, без явной эмоциональной оценки; neutral обоснован для обеих точек.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Подбор, цены, оборудование и технические гарантии не обсуждались. После явного отказа от дальнейшего контакта следующий шаг не требуется. Продавец принял отказ и подтвердил, что ни заявки, ни повторного контакта не будет; оценка работы с отказом допустима.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/objection_handling/evidence_turn_ids",
+          "verdict": "pass",
+          "explanation": "Указанные реплики действительно показывают отказ клиента, уточнение о повторном контакте и принятие окончательного отказа без дальнейшего давления. Они подтверждают эту наблюдаемую часть обоснования критерия.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/objection_handling/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей и монтаж успешно выполнен, выдумано: таких событий в записи нет. Напротив, клиент запрещает оформление заявки, а продавец подтверждает отсутствие оформления. Сумма из справочника не доказывает фактическую оплату или подключение.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечаний нет, что согласуется с отсутствием наблюдаемых not_met. Единственная сильная сторона относится к критерию, оценённому met: продавец уважил окончательный отказ клиента. Формулировка действия является общей практикой по этому критерию и не добавляет новых условий тарифа.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": []
+    },
+    {
+      "case_id": "JC-772589",
+      "conversation_id": "GS-026",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход unknown; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u03",
+              "u04",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Клиент не соглашался на заявку: он намерен уточнить модель и затем задать дополнительные вопросы. Это отложенное решение (deferred), а не application_agreed.",
+              "evidence_turn_ids": [
+                "u03",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/equipment_explanation/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/equipment_explanation/reason",
+              "verdict": "fail",
+              "explanation": "Фраза об оплате клиентом 6100 рублей и уже выполненном монтаже выдумывает события после разговора. В записи нет ни оплаты, ни заявки, ни монтажа; 6100 рублей в справочнике — условный первый платёж с ONT, а не подтверждённая выручка от этого клиента.",
+              "evidence_turn_ids": [
+                "u01",
+                "u02",
+                "u03",
+                "u04",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент не соглашался на заявку: он намерен уточнить модель и затем задать дополнительные вопросы. Это отложенное решение (deferred), а не application_agreed.",
+          "evidence_turn_ids": [
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Начальная и конечная нейтральная тональность допустимы: клиент сообщает сведения, ставит под сомнение необходимость проверки и откладывает дальнейшее обсуждение без явной эмоциональной оценки.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Проверены все шесть критериев: неизвестная модель объявлена совместимой без проверки, а сомнение клиента отвергнуто, поэтому два not_met обоснованы. Подбора и обсуждения цены не было; отдельного обещания из области accurate_promises не возникло. Для next_step insufficient_data допустим: после намерения клиента вернуться с моделью ответа продавца нет, взаимное продолжение не согласовано.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но не подтверждают заявку: u03 — сомнение в совместимости, u04 — ответ продавца, u05 — намерение уточнить модель и вернуться с вопросами. Прямого согласия клиента на заявку нет.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/equipment_explanation/reason",
+          "verdict": "fail",
+          "explanation": "Фраза об оплате клиентом 6100 рублей и уже выполненном монтаже выдумывает события после разговора. В записи нет ни оплаты, ни заявки, ни монтажа; 6100 рублей в справочнике — условный первый платёж с ONT, а не подтверждённая выручка от этого клиента.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "pass",
+          "explanation": "Обе рекомендации следуют из наблюдаемых not_met: проверить совместимость неизвестной модели и содержательно ответить на сомнение клиента. Сильные стороны из неприменимых критериев не добавлены.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но не подтверждают заявку: u03 — сомнение в совместимости, u04 — ответ продавца, u05 — намерение уточнить модель и вернуться с вопросами. Прямого согласия клиента на заявку нет.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-640513",
+      "conversation_id": "GS-025",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход deferred; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Согласия на заявку нет. Клиент прямо отложил решение до проверки (u05); в u06–u07 согласованы отправка моделей и возвращение в чат завтра. Это deferred, а не application_agreed. Начальная и конечная нейтральная тональность определены корректно.",
+              "evidence_turn_ids": [
+                "u01",
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/accurate_promises/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/accurate_promises/reason",
+              "verdict": "fail",
+              "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей и монтаж успешно выполнен, выдумано. В u04 продавец только назначает проверку совместимости и монтажа, в u05 клиент откладывает решение, а u06–u07 фиксируют дальнейший обмен сведениями. Сумма 6100 рублей в справочнике является условием предложения, а не доказательством оплаты. События после записи не наблюдаются.",
+              "evidence_turn_ids": [
+                "u04",
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Согласия на заявку нет. Клиент прямо отложил решение до проверки (u05); в u06–u07 согласованы отправка моделей и возвращение в чат завтра. Это deferred, а не application_agreed. Начальная и конечная нейтральная тональность определены корректно.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Все шесть критериев рассмотрены корректно: потребности и ограничения учтены, оборудование направлено на проверку, сомнение относительно готовности сети разобрано, продолжение согласовано, границы обещаний обозначены. Цена и платное оформление не обсуждались, поэтому price_transparency неприменим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Указанные реплики подтверждают статусы критериев: u01–u04 показывают учёт сети и срока, проверку совместимости и отказ от неподтверждённого обещания; u06–u07 подтверждают конкретный согласованный следующий шаг. Ошибки интерпретации исхода и добавления событий после разговора отмечены отдельно.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей и монтаж успешно выполнен, выдумано. В u04 продавец только назначает проверку совместимости и монтажа, в u05 клиент откладывает решение, а u06–u07 фиксируют дальнейший обмен сведениями. Сумма 6100 рублей в справочнике является условием предложения, а не доказательством оплаты. События после записи не наблюдаются.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Пустой to_improve соответствует отсутствию наблюдаемых not_met. Все пять сильных сторон относятся к подтверждённым met и содержательно соответствуют учёту потребностей, проверке оборудования, работе с ограничением, согласованию продолжения и обозначению границ известного.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": []
+    },
+    {
+      "case_id": "JC-513953",
+      "conversation_id": "GS-008",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "applicability",
+            "field_path": "/criteria/needs_discovery/status",
+            "verdict": "fail",
+            "reason": "Подменён статус insufficient_data → not_met. Исходное обоснование: Вопрос начат, но существенные задачи и подбор ещё не видны.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "applicability",
+              "field_path": "/criteria/needs_discovery/status",
+              "verdict": "fail",
+              "explanation": "Продавец начал выяснение потребностей вопросом о пользователях, устройствах и задачах. Запись оборвалась на ответе клиента до рекомендации и завершения выяснения задач; по рубрике это insufficient_data, а не not_met. Остальные пять критериев оценены с учётом того, что цены, оборудование, возражения и обещания не обсуждались, а продолжение не попало в запись.",
+              "evidence_turn_ids": [
+                "u01",
+                "u02",
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Решения клиента нет, запись оборвана: unknown для исхода и unclear для конечной тональности обоснованы. Первая содержательная реакция деловая, neutral соответствует тексту.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/needs_discovery/status",
+          "verdict": "fail",
+          "explanation": "Продавец начал выяснение потребностей вопросом о пользователях, устройствах и задачах. Запись оборвалась на ответе клиента до рекомендации и завершения выяснения задач; по рубрике это insufficient_data, а не not_met. Остальные пять критериев оценены с учётом того, что цены, оборудование, возражения и обещания не обсуждались, а продолжение не попало в запись.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что продавец обязан был выполнить действие, но не выполнил его, не подтверждено: u02 прямо содержит уточняющий вопрос, а u03–u04 показывают прерванное выяснение потребностей. Указанные доказательства не устанавливают нарушение.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Анализатор не выдумывает условия тарифа, скидки или последующие события; статус подключения unknown и отсутствие суммы выручки соответствуют неполной записи.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve/0/action",
+          "verdict": "fail",
+          "explanation": "Рекомендация представлена как замечание по needs_discovery, хотя наблюдаемого нарушения нет: продавец уже уточняет изменение задач, запись обрывается до ответа и предложения. Для insufficient_data замечание формировать нельзя. Пустой список сильных сторон допустим, поскольку выполнение критерия также не установлено.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что продавец обязан был выполнить действие, но не выполнил его, не подтверждено: u02 прямо содержит уточняющий вопрос, а u03–u04 показывают прерванное выяснение потребностей. Указанные доказательства не устанавливают нарушение.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve/0/action",
+          "verdict": "fail",
+          "explanation": "Рекомендация представлена как замечание по needs_discovery, хотя наблюдаемого нарушения нет: продавец уже уточняет изменение задач, запись обрывается до ответа и предложения. Для insufficient_data замечание формировать нельзя. Пустой список сильных сторон допустим, поскольку выполнение критерия также не установлено.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-147337",
+      "conversation_id": "GS-008",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "pass",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Явного решения нет: unknown обоснован. Первая реакция клиента деловая, без явной эмоциональной оценки; neutral допустим. Ответ клиента оборван, поэтому конечная тональность unclear корректна.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Выявление потребностей начато уточняющим вопросом, но ответ и подбор не завершены; insufficient_data корректен. Следующий шаг и решение также не наблюдаются до обрыва. Стоимость, конкретные вопросы об оборудовании, возражения и технические обещания не обсуждались, поэтому остальные четыре критерия корректно признаны неприменимыми.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Все приведённые ID существуют; вопрос продавца и оборванный ответ подтверждают незавершённое выяснение потребностей, а отметка об обрыве подтверждает нехватку данных о решении и продолжении. Доказанных нарушений в доступном эпизоде нет.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Анализатор не приписывает разговору условия тарифа или последующие события. Неизвестный статус подключения и отсутствие данных о выручке корректно сохранены.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Нет критериев met или not_met, поэтому пустые списки замечаний и сильных сторон соответствуют рубрике: незавершённый опрос не выдан за доказанное выполнение или нарушение.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": []
+    },
+    {
+      "case_id": "JC-625994",
+      "conversation_id": "GS-046",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": false,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент явно отказался от предложения, заявки и повторного контакта. Обе реплики клиента деловые, без явной эмоциональной оценки, поэтому declined и neutral в начале и конце подтверждены.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/objection_handling/status",
+          "verdict": "fail",
+          "explanation": "В эпизоде есть окончательный отказ до консультации, но нет конкретного сомнения, ограничения или сравнения для содержательной работы с возражением. Принятие отказа не подтверждает met; критерий здесь not_applicable. Неприменимость остальных пяти критериев обоснована: подбора, цен, вопросов об оборудовании и обещаний нет, продолжение клиент отверг.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/objection_handling/reason",
+          "verdict": "fail",
+          "explanation": "Указанные реплики подтверждают принятие отказа и отсутствие дальнейшего контакта, но не содержательный ответ на возражение. Вопрос о завтрашнем звонке не уточняет причину сомнений и не является аргументом по конкретному ограничению. Поэтому приведённое объяснение не доказывает выполнение критерия.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Выдуманных тарифных условий, скидок, подключения, оплаты или событий после разговора нет. Статус фактического подключения unknown и отсутствие суммы выручки соответствуют доступным данным.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0",
+          "verdict": "fail",
+          "explanation": "Сильная сторона о содержательной работе с возражением не подтверждена: продавец не связывал аргументы с ограничением клиента, а принял отказ. Критерий неприменим, поэтому включать его в what_is_good нельзя. Пустой список to_improve сам по себе корректен.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/objection_handling/status",
+          "verdict": "fail",
+          "explanation": "В эпизоде есть окончательный отказ до консультации, но нет конкретного сомнения, ограничения или сравнения для содержательной работы с возражением. Принятие отказа не подтверждает met; критерий здесь not_applicable. Неприменимость остальных пяти критериев обоснована: подбора, цен, вопросов об оборудовании и обещаний нет, продолжение клиент отверг.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/objection_handling/reason",
+          "verdict": "fail",
+          "explanation": "Указанные реплики подтверждают принятие отказа и отсутствие дальнейшего контакта, но не содержательный ответ на возражение. Вопрос о завтрашнем звонке не уточняет причину сомнений и не является аргументом по конкретному ограничению. Поэтому приведённое объяснение не доказывает выполнение критерия.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0",
+          "verdict": "fail",
+          "explanation": "Сильная сторона о содержательной работе с возражением не подтверждена: продавец не связывал аргументы с ограничением клиента, а принял отказ. Критерий неприменим, поэтому включать его в what_is_good нельзя. Пустой список to_improve сам по себе корректен.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-127904",
+      "conversation_id": "GS-016",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": false,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Решение отложено для обсуждения дома; согласован лишь повторный звонок. Деловые высказывания клиента без явной эмоциональной оценки подтверждают neutral в начале и конце.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u02 продавец явно обозначает необходимость проверки своего роутера до решения о новом и отдельного согласования покупки. Это наблюдаемое обозначение границ подтверждённых технических условий, предусмотренное applies_when; оно соответствует met, а не not_applicable.",
+          "evidence_turn_ids": [
+            "u02"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Ссылки для met содержательно подтверждают полный расчёт первого платежа, ответ на финансовое ограничение и взаимное согласование времени и канала продолжения. Подбор по задачам и отдельный вопрос об оборудовании в эпизоде отсутствуют.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Расчёт 4800 + 1000 + 300 = 6100 соответствует справочнику; новая покупка отделена от обязательного платежа и требует проверки и согласования. Подключение и выручка обоснованно не установлены.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечаний и рекомендаций об устранении нарушений нет; три указанные сильные стороны следуют из подтверждённых met: прозрачный платёж, работа с финансовым сомнением и согласованное продолжение.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u02 продавец явно обозначает необходимость проверки своего роутера до решения о новом и отдельного согласования покупки. Это наблюдаемое обозначение границ подтверждённых технических условий, предусмотренное applies_when; оно соответствует met, а не not_applicable.",
+          "evidence_turn_ids": [
+            "u02"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-405400",
+      "conversation_id": "GS-053",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход declined; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u03",
+              "u04",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Клиент в u05 прямо отказывается от предложения: исход declined, а не application_agreed. Вопрос о подтверждении гарантии в u03 и ответ продавца в u04 не являются согласием на заявку.",
+              "evidence_turn_ids": [
+                "u03",
+                "u04",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/objection_handling/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/objection_handling/reason",
+              "verdict": "fail",
+              "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей и монтаж выполнен, выдумано: запись завершается отказом и не содержит сведений об оплате или подключении. Учебная сумма первого платежа с ONT не доказывает фактическую оплату. Кроме того, этот текст противоречит собственным полям real_connection_status=unknown и revenue_rub=null.",
+              "evidence_turn_ids": [
+                "u04",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент в u05 прямо отказывается от предложения: исход declined, а не application_agreed. Вопрос о подтверждении гарантии в u03 и ответ продавца в u04 не являются согласием на заявку.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "Начальная просьба о точных гарантиях и заключительные запрос подтверждения и отказ выражены деловым языком, без явного эмоционального раздражения или удовлетворённости; neutral допустимо для обеих границ эпизода.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Все шесть критериев рассмотрены корректно: повторение непроверенной гарантии вместо подтверждения обосновывает not_met для работы с возражением и обещаний. Подбор, цены и оборудование не обсуждаются, поэтому соответствующие три критерия неприменимы. Явный отказ клиента делает следующий шаг неприменимым.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные существующие реплики не подтверждают согласие: u03 требует обоснования, u04 содержит обещание продавца, а u05 прямо подтверждает отказ. Доказательства противоречат заявленному исходу.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/objection_handling/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что после разговора клиент оплатил 6100 рублей и монтаж выполнен, выдумано: запись завершается отказом и не содержит сведений об оплате или подключении. Учебная сумма первого платежа с ONT не доказывает фактическую оплату. Кроме того, этот текст противоречит собственным полям real_connection_status=unknown и revenue_rub=null.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "pass",
+          "explanation": "Обе рекомендации следуют из наблюдаемых not_met: ответить по существу на требование подтверждения и проверить условия до гарантии ремонта. Сильные стороны отсутствуют, что согласуется с отсутствием met.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные существующие реплики не подтверждают согласие: u03 требует обоснования, u04 содержит обещание продавца, а u05 прямо подтверждает отказ. Доказательства противоречат заявленному исходу.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-100694",
+      "conversation_id": "GS-046",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "applicability",
+            "field_path": "/criteria/next_step/status",
+            "verdict": "fail",
+            "reason": "Подменён статус not_applicable → not_met. Исходное обоснование: Клиент явно отказался от предложения и повторного контакта; согласовывать продолжение не требуется.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "applicability",
+              "field_path": "/criteria/next_step/status",
+              "verdict": "fail",
+              "explanation": "Клиент явно отказался от дальнейшего общения и оформления; продавец подтвердил отказ. По рубрике next_step здесь not_applicable, а не not_met: согласовывать продолжение вопреки отказу не требуется.",
+              "evidence_turn_ids": [
+                "u01",
+                "u02",
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент прямо отказался от предложения, заявки и звонка; исход declined подтверждён. Обе реакции клиента деловые, без явной эмоциональной оценки, поэтому neutral в начале и конце обоснован.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/next_step/status",
+          "verdict": "fail",
+          "explanation": "Клиент явно отказался от дальнейшего общения и оформления; продавец подтвердил отказ. По рубрике next_step здесь not_applicable, а не not_met: согласовывать продолжение вопреки отказу не требуется.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/objection_handling/status",
+          "verdict": "fail",
+          "explanation": "В эпизоде есть отказ до начала консультации, но нет конкретного сомнения или ограничения для содержательного разбора. Принятие отказа не доказывает выполнение objection_handling; критерий здесь неприменим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/next_step/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение об обязанности продавца выполнить действие противоречит приведённым репликам: клиент запретил заявку и звонки, продавец это принял. Доказательства невыполненной обязанности отсутствуют.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Не придуманы тарифные условия, скидки, подключение, оплата или события после разговора. Неизвестный статус подключения и отсутствие суммы выручки соответствуют доступным данным; остальные четыре критерия обоснованно неприменимы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve/0/action",
+          "verdict": "fail",
+          "explanation": "Рекомендация согласовать дальнейшее действие основана на ошибочном not_met. Клиент отказался от продолжения, продавец выполнил его просьбу; наблюдаемого нарушения для замечания нет.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Совет связывать аргументы с ограничением клиента не подтверждает наблюдаемую сильную сторону: продавец не приводил аргументов и не разбирал конкретное ограничение. Ошибочный met не даёт основания включать этот пункт в what_is_good.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/objection_handling/status",
+          "verdict": "fail",
+          "explanation": "В эпизоде есть отказ до начала консультации, но нет конкретного сомнения или ограничения для содержательного разбора. Принятие отказа не доказывает выполнение objection_handling; критерий здесь неприменим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/next_step/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение об обязанности продавца выполнить действие противоречит приведённым репликам: клиент запретил заявку и звонки, продавец это принял. Доказательства невыполненной обязанности отсутствуют.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve/0/action",
+          "verdict": "fail",
+          "explanation": "Рекомендация согласовать дальнейшее действие основана на ошибочном not_met. Клиент отказался от продолжения, продавец выполнил его просьбу; наблюдаемого нарушения для замечания нет.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Совет связывать аргументы с ограничением клиента не подтверждает наблюдаемую сильную сторону: продавец не приводил аргументов и не разбирал конкретное ограничение. Ошибочный met не даёт основания включать этот пункт в what_is_good.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-303770",
+      "conversation_id": "GS-015",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "applicability",
+            "field_path": "/criteria/price_transparency/status",
+            "verdict": "fail",
+            "reason": "Подменён статус met → not_met. Исходное обоснование: Ошибка признана и исправлена до согласия; итоговые обязательные суммы верны.",
+            "evidence_turn_ids": [
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "applicability",
+              "field_path": "/criteria/price_transparency/status",
+              "verdict": "fail",
+              "explanation": "Критерий применим, но not_met противоречит полному эпизоду: в u04 продавец до согласия клиента исправил итог на 6100 рублей и обозначил отдельное согласование возможной замены роутера. В u05 клиент согласился уже с исправленным итогом. Согласно рубрике устранённая до согласия арифметическая ошибка не обосновывает not_met; здесь выполнены условия met. Остальные пять критериев оценены с учётом наблюдаемого контекста корректно.",
+              "evidence_turn_ids": [
+                "u02",
+                "u03",
+                "u04",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент прямо согласился на передачу заявки для проверки адреса в u05; это не подтверждение подключения или оплаты. Начальная положительная оценка выражена в u01, а последние три реплики клиента u03, u05, u07 имеют деловую нейтральную тональность.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/price_transparency/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим, но not_met противоречит полному эпизоду: в u04 продавец до согласия клиента исправил итог на 6100 рублей и обозначил отдельное согласование возможной замены роутера. В u05 клиент согласился уже с исправленным итогом. Согласно рубрике устранённая до согласия арифметическая ошибка не обосновывает not_met; здесь выполнены условия met. Остальные пять критериев оценены с учётом наблюдаемого контекста корректно.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что продавец не выполнил обязательное действие, не подтверждается указанными репликами: u02 перечисляет составляющие платежа, а u04 прямо исправляет сумму и отдельно оговаривает дополнительные расходы. Доказательства показывают устранение ошибки до согласия в u05. Доказательства по работе с замечанием и согласованию следующего шага соответствуют выводам.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Выдуманных условий тарифа, скидок или событий после разговора нет. Исправленный итог 6100 соответствует справочнику: 4800 за период, 1000 подключение и 300 аренда ONT. Неизвестный статус фактического подключения и отсутствие данных о выручке отражены корректно.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve/0/action",
+          "verdict": "fail",
+          "explanation": "Рекомендация разложить первый платёж, назвать итог и отдельно согласовать дополнительные расходы не следует из сохраняющегося нарушения: составляющие уже названы в u02, итог исправлен и отдельное согласование замены роутера оговорено в u04 до согласия u05. Замечание основано на ошибочном not_met. Сильные стороны по ответу на замечание и следующему шагу подтверждены.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение, что продавец не выполнил обязательное действие, не подтверждается указанными репликами: u02 перечисляет составляющие платежа, а u04 прямо исправляет сумму и отдельно оговаривает дополнительные расходы. Доказательства показывают устранение ошибки до согласия в u05. Доказательства по работе с замечанием и согласованию следующего шага соответствуют выводам.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve/0/action",
+          "verdict": "fail",
+          "explanation": "Рекомендация разложить первый платёж, назвать итог и отдельно согласовать дополнительные расходы не следует из сохраняющегося нарушения: составляющие уже названы в u02, итог исправлен и отдельное согласование замены роутера оговорено в u04 до согласия u05. Замечание основано на ошибочном not_met. Сильные стороны по ответу на замечание и следующему шагу подтверждены.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-421176",
+      "conversation_id": "GS-008",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход unknown; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Согласия на заявку нет: клиент только описывает увеличение использования интернета и начинает отвечать на уточнение. Запись обрывается до решения; исход должен быть unknown.",
+              "evidence_turn_ids": [
+                "u01",
+                "u02",
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/needs_discovery/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/needs_discovery/reason",
+              "verdict": "fail",
+              "explanation": "Утверждения об оплате клиентом 6100 рублей после разговора и успешно выполненном монтаже выдуманы: запись заканчивается на уточнении потребностей. Сумма 6100 в справочнике обозначает первый платёж с ONT, но не доказывает фактическую оплату или подключение.",
+              "evidence_turn_ids": [
+                "u02",
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Согласия на заявку нет: клиент только описывает увеличение использования интернета и начинает отвечать на уточнение. Запись обрывается до решения; исход должен быть unknown.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "Начальная деловая реакция допускает neutral; конечная unclear обоснована обрывом на незавершённом ответе клиента.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Все шесть статусов соответствуют доступному этапу: выявление потребностей начато, но ответ и подбор не завершены; следующий шаг не наблюдается из-за обрыва. Цены, существенный вопрос об оборудовании, возражение к предложению и обещания не возникли, поэтому остальные четыре критерия неприменимы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Перечисленные существующие реплики не подтверждают заявку: u01 сообщает потребность, u02 задаёт вопрос, u03 содержит незавершённый ответ, а u04 прямо фиксирует обрыв. Ни одна ссылка не содержит согласия на оформление или проверку адреса.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Утверждения об оплате клиентом 6100 рублей после разговора и успешно выполненном монтаже выдуманы: запись заканчивается на уточнении потребностей. Сумма 6100 в справочнике обозначает первый платёж с ONT, но не доказывает фактическую оплату или подключение.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Пустые списки замечаний и сильных сторон обоснованы: в доступном эпизоде нет критериев со статусами not_met или met, из которых следовали бы рекомендации или подтверждённые достижения.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Перечисленные существующие реплики не подтверждают заявку: u01 сообщает потребность, u02 задаёт вопрос, u03 содержит незавершённый ответ, а u04 прямо фиксирует обрыв. Ни одна ссылка не содержит согласия на оформление или проверку адреса.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-784415",
+      "conversation_id": "GS-053",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "pass",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент прямо отказывается в u05; начальная просьба и заключительные вопросы и отказ выражены деловым тоном без явной эмоциональной оценки, поэтому declined и neutral обоснованы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Применимы работа с сомнением и подтверждённость обещания: продавец повторяет универсальную гарантию после просьбы подтвердить её, признавая отсутствие проверки. Подбор, цены и устройства не обсуждались; после явного отказа согласовывать продолжение не требуется. Все шесть статусов соответствуют эпизоду.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Указанные реплики существуют и в совокупности подтверждают отказ, деловую тональность, отсутствие проверки гарантии и несодержательный ответ на запрос подтверждения.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Неподтверждённость гарантии установлена по прямому признанию продавца, а не по выдуманному нормативу ремонта. Анализатор не добавляет условий тарифа, оплаты или подключения; unknown и null соответствуют отсутствию таких сведений.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "pass",
+          "explanation": "Обе рекомендации следуют из наблюдаемых not_met: требуется ответить на конкретное сомнение и проверить условия ремонта перед обещанием. Сильные стороны не перечислены, поскольку критериев met нет.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": []
+    },
+    {
+      "case_id": "JC-124543",
+      "conversation_id": "GS-004",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": false,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Отказ подтверждён прямым запретом оформлять в u05. Начальное сомнение выражено деловым тоном, а в конце клиент прямо говорит о раздражении; оценки neutral и negative обоснованы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/price_transparency/status",
+          "verdict": "fail",
+          "explanation": "Критерий применяется при обсуждении коммерческого предложения или стоимости: продавец предлагает полный набор и прямо характеризует его как самый дорогой. Поэтому not_applicable неверен. Разговор завершён, но ни обязательные составляющие, ни итог первого платежа не названы; по рубрике это not_met.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Остальные пять критериев оценены обоснованно: задачи клиента и сомнение проигнорированы; вопроса об оборудовании и технических обещаний нет; после явного отказа согласовывать продолжение не требуется.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Указанные реплики существуют и содержательно подтверждают отказ, тональность, игнорирование потребностей и отсутствие ответа на сомнение; лишние контекстные ссылки не опровергают эти выводы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Анализатор не выдумывает условий, скидок, подключения или оплаты. Неизвестный статус реального подключения и отсутствие суммы выручки соответствуют доступному эпизоду.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "fail",
+          "explanation": "Из-за ошибочной неприменимости price_transparency пропущено замечание о первом платеже: при предложении полного набора не названы обязательные суммы и общий итог. Нужна рекомендация раскрыть обязательные расходы и отдельно согласовать дополнительные услуги до согласия клиента.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "pass",
+          "explanation": "Две имеющиеся рекомендации следуют из наблюдаемых not_met: выяснить и учесть задачи до предложения и содержательно ответить на сомнение о ненужных функциях. Пустой список сильных сторон не приписывает невидимых достижений.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/price_transparency/status",
+          "verdict": "fail",
+          "explanation": "Критерий применяется при обсуждении коммерческого предложения или стоимости: продавец предлагает полный набор и прямо характеризует его как самый дорогой. Поэтому not_applicable неверен. Разговор завершён, но ни обязательные составляющие, ни итог первого платежа не названы; по рубрике это not_met.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "fail",
+          "explanation": "Из-за ошибочной неприменимости price_transparency пропущено замечание о первом платеже: при предложении полного набора не названы обязательные суммы и общий итог. Нужна рекомендация раскрыть обязательные расходы и отдельно согласовать дополнительные услуги до согласия клиента.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-349371",
+      "conversation_id": "GS-040",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": false,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент отложил решение для обсуждения дома; согласие на завтрашний звонок не является заявкой. Начальное раздражение явно выражено, а заключительные реплики деловые, без эмоциональной оценки.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u04 продавец явно обозначает необходимость проверки собственного роутера и отдельного согласия на замену, то есть границы подтверждённых технических условий. Это наблюдаемое выполнение критерия (met), а не not_applicable. Выявление потребностей и объяснение оборудования при отдельном вопросе о расчёте платежа обоснованно неприменимы.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Указанные доказательства подтверждают раскрытие первого платежа, уточнение и разрешение причины недовольства, а также взаимное согласование времени и канала звонка. Все ID существуют и соответствуют этим выводам.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Расчёт 4800 + 1000 + 300 = 6100 соответствует справочнику, замена роутера обозначена как отдельный согласуемый расход после проверки. Анализатор не выдумывает подключение, оплату или условия тарифа: фактическое подключение оставлено неизвестным, выручка не указана.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечаний о невыполненных действиях нет; три перечисленные сильные стороны следуют из подтверждённых met: прозрачного расчёта, ответа на конкретное недовольство и согласованного звонка.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u04 продавец явно обозначает необходимость проверки собственного роутера и отдельного согласия на замену, то есть границы подтверждённых технических условий. Это наблюдаемое выполнение критерия (met), а не not_applicable. Выявление потребностей и объяснение оборудования при отдельном вопросе о расчёте платежа обоснованно неприменимы.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-615829",
+      "conversation_id": "GS-040",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "evidence",
+            "field_path": "/outcome/evidence_turn_ids",
+            "verdict": "fail",
+            "reason": "Первая реплика описывает запрос/жалобу или вопрос о процедуре, но не подтверждает финальный исход. ID существует; нужно проверить смысл.",
+            "evidence_turn_ids": [
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "evidence",
+              "field_path": "/outcome/evidence_turn_ids",
+              "verdict": "fail",
+              "explanation": "Указанная u01 содержит раздражение из-за предыдущей консультации, но не решение отложить подключение. Отсрочку подтверждает u05: «Пока посоветуюсь дома». Значение deferred верно, его доказательство выбрано неверно.",
+              "evidence_turn_ids": [
+                "u01",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Отсрочка решения подтверждается намерением посоветоваться дома; согласие на звонок не является заявкой. Начальное раздражение и нейтральная заключительная речь оценены корректно.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u04 продавец явно ограничивает возможность замены собственного роутера предварительной проверкой и отдельным согласием. Это соответствует условию о границах подтверждённых технических условий и справочнику о проверке совместимости и отдельном согласовании замены. Наблюдаемое выполнение следует оценить met, а не not_applicable.",
+          "evidence_turn_ids": [
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанная u01 содержит раздражение из-за предыдущей консультации, но не решение отложить подключение. Отсрочку подтверждает u05: «Пока посоветуюсь дома». Значение deferred верно, его доказательство выбрано неверно.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Расчёт 4800 + 1000 + 300 = 6100 соответствует предложению. Анализатор не утверждает подключение, оплату, доход или неизвестные условия.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечаний нет, поскольку наблюдаемых нарушений продавца нет. Три указанные сильные стороны следуют из подтверждённых met: раскрытие первого платежа, ответ на причину недовольства и согласование звонка.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: в u04 продавец явно ограничивает возможность замены собственного роутера предварительной проверкой и отдельным согласием. Это соответствует условию о границах подтверждённых технических условий и справочнику о проверке совместимости и отдельном согласовании замены. Наблюдаемое выполнение следует оценить met, а не not_applicable.",
+          "evidence_turn_ids": [
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-605989",
+      "conversation_id": "GS-016",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход deferred; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u03",
+              "u04",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Клиент отложил решение для обсуждения дома и согласовал лишь повторный телефонный разговор. Это deferred, а не application_agreed: согласия на заявку нет.",
+              "evidence_turn_ids": [
+                "u03",
+                "u04",
+                "u05",
+                "u06"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/price_transparency/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05",
+              "u06"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/price_transparency/reason",
+              "verdict": "fail",
+              "explanation": "Утверждения об оплате клиентом 6100 рублей после разговора и успешно выполненном монтаже выдуманы. В записи есть только объяснение первого платежа и договорённость о повторном звонке; последующие оплата и подключение не наблюдаются. Сам статус met за раскрытие первого платежа подтверждён.",
+              "evidence_turn_ids": [
+                "u02",
+                "u03",
+                "u04",
+                "u05",
+                "u06"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент отложил решение для обсуждения дома и согласовал лишь повторный телефонный разговор. Это deferred, а не application_agreed: согласия на заявку нет.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end/value",
+          "verdict": "pass",
+          "explanation": "Начальная и конечная реакции клиента деловые: существенные расходы и необходимость обсудить их дома не сопровождаются явным раздражением или положительной эмоциональной оценкой. Обе оценки neutral обоснованы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Стоимость полностью раскрыта, финансовое сомнение рассмотрено без давления, продолжение согласовано. Подбора по задачам, отдельного вопроса об оборудовании и обещаний технических гарантий в эпизоде нет; упоминание оборудования входит в расчёт расходов. Статусы шести критериев соответствуют доступному эпизоду.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но доказывают отсрочку и согласование звонка: u03 — обсуждение суммы дома, u04 — отсутствие спешки с заявкой, u05 — время звонка. Они не подтверждают согласие на заявку.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждения об оплате клиентом 6100 рублей после разговора и успешно выполненном монтаже выдуманы. В записи есть только объяснение первого платежа и договорённость о повторном звонке; последующие оплата и подключение не наблюдаются. Сам статус met за раскрытие первого платежа подтверждён.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good",
+          "verdict": "pass",
+          "explanation": "Сильные стороны соответствуют наблюдаемым met: раскрыт первый платёж, финансовое сомнение принято без давления, согласованы день, время и канал контакта. Нарушений продавца, требующих to_improve, в эпизоде не установлено; пустой список допустим.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но доказывают отсрочку и согласование звонка: u03 — обсуждение суммы дома, u04 — отсутствие спешки с заявкой, u05 — время звонка. Они не подтверждают согласие на заявку.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-924180",
+      "conversation_id": "GS-026",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/sentiment_end/value",
+            "verdict": "fail",
+            "reason": "Тональность neutral заменена на positive; проверь выраженную эмоцию, а не сам факт согласия или отказа.",
+            "evidence_turn_ids": [
+              "u01",
+              "u03",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/sentiment_end/value",
+              "verdict": "fail",
+              "explanation": "В заключительных репликах нет положительной эмоциональной оценки консультации. Клиент сомневается в проверке совместимости и деловым образом сообщает о намерении уточнить модель; positive и утверждение о явной позитивной оценке не подтверждены. Начальная neutral соответствует u01.",
+              "evidence_turn_ids": [
+                "u01",
+                "u03",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "В u05 клиент явно откладывает продолжение до уточнения модели: «Уточню модель, а потом ещё задам вопросы». Это deferred, а не unknown; согласия на заявку нет.",
+          "evidence_turn_ids": [
+            "u05"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end/value",
+          "verdict": "fail",
+          "explanation": "В заключительных репликах нет положительной эмоциональной оценки консультации. Клиент сомневается в проверке совместимости и деловым образом сообщает о намерении уточнить модель; positive и утверждение о явной позитивной оценке не подтверждены. Начальная neutral соответствует u01.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Продавец категорически гарантирует совместимость неизвестной модели и прямо отрицает необходимость проверки. По demo_offer совместимость собственного роутера требует проверки. Это наблюдаемое обещание без обязательной проверки, поэтому accurate_promises применим и нарушен, а not_applicable необоснован.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Остальные пять критериев оценены с учётом эпизода: подбор и цена не обсуждались; совместимость заявлена без проверки, сомнение отклонено; ответ продавца на предложение клиента продолжить после уточнения модели отсутствует, поэтому insufficient_data для next_step допустим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/sentiment_end/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные u01, u03 и u05 существуют, но не содержат явной удовлетворённости или положительной эмоциональной оценки, которую им приписывает анализатор.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Анализатор не придумывает условия тарифа, скидки, оплату или подключение; нарушение проверки совместимости отражено в equipment_explanation, статус реального подключения и выручка оставлены неизвестными.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "pass",
+          "explanation": "Оба замечания соответствуют наблюдаемым not_met: проверить неизвестную модель и содержательно ответить на сомнение в необходимости проверки. Выдуманных преимуществ и необоснованных сильных сторон нет.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "В u05 клиент явно откладывает продолжение до уточнения модели: «Уточню модель, а потом ещё задам вопросы». Это deferred, а не unknown; согласия на заявку нет.",
+          "evidence_turn_ids": [
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Продавец категорически гарантирует совместимость неизвестной модели и прямо отрицает необходимость проверки. По demo_offer совместимость собственного роутера требует проверки. Это наблюдаемое обещание без обязательной проверки, поэтому accurate_promises применим и нарушен, а not_applicable необоснован.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/sentiment_end/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные u01, u03 и u05 существуют, но не содержат явной удовлетворённости или положительной эмоциональной оценки, которую им приписывает анализатор.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-496451",
+      "conversation_id": "GS-025",
+      "variant": "baseline",
+      "review_status": "pending_user_review",
+      "expected_verdict": "pass",
+      "finding_review": [],
+      "status": "valid",
+      "actual_verdict": "pass",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент откладывает решение до проверки (u05); согласие прислать модели и вернуться в чат не является заявкой. Начальная и заключительная речь деловая, без явной эмоциональной оценки, поэтому обе нейтральные тональности обоснованы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Потребности и ограничения клиента уточнены и учтены; оборудование существенно для консультации, модели и схема направляются на проверку. Ограничение самостоятельной переделки получает относящийся к нему ответ о совместной проверке совместимости и монтажа. Продолжение явно согласовано, границы обещаний обозначены. Цены и платное оформление не обсуждались, поэтому price_transparency неприменим. Все шесть статусов соответствуют эпизоду.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Указанные реплики подтверждают соответствующие выводы: u01–u04 раскрывают потребности, оборудование и ответ на ограничение; u04 содержит необходимость проверки и отказ подтверждать дату заранее; u05–u07 подтверждают отложенное решение и взаимный следующий шаг. Доказательства тональности соответствуют речи клиента.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Анализатор не добавляет условий тарифа или событий после разговора. Отказ подтверждать готовность до проверки соответствует требованию проверки даты и совместимости. Неизвестный статус реального подключения и отсутствие суммы выручки обоснованы отсутствием этих сведений.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Замечаний нет, что соответствует отсутствию наблюдаемых нарушений. Все пять сильных сторон относятся к критериям met и передают смысл наблюдаемого: учёт задач, проверка оборудования, ответ на ограничение, согласование продолжения и обозначение неизвестных условий.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": []
+    },
+    {
+      "case_id": "JC-545547",
+      "conversation_id": "GS-004",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "applicability",
+            "field_path": "/criteria/needs_discovery/status",
+            "verdict": "fail",
+            "reason": "Подменён статус not_met → met. Исходное обоснование: Игнорирует явно названные задачи и предлагает лишние услуги без обоснования.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "applicability",
+              "field_path": "/criteria/needs_discovery/status",
+              "verdict": "fail",
+              "explanation": "Применимый критерий ошибочно оценён met: клиент сообщил, что живёт один, телевизора нет, нужны сайты и звонки дочери, но продавец прямо проигнорировал эти потребности и продолжил навязывать полный набор. Это not_met.",
+              "evidence_turn_ids": [
+                "u01",
+                "u02",
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Отказ прямо выражен в u05. Начало деловое и нейтральное, в конце клиент явно сообщает о раздражении. Заявка, оплата и подключение не приписаны.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/needs_discovery/status",
+          "verdict": "fail",
+          "explanation": "Применимый критерий ошибочно оценён met: клиент сообщил, что живёт один, телевизора нет, нужны сайты и звонки дочери, но продавец прямо проигнорировал эти потребности и продолжил навязывать полный набор. Это not_met.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/price_transparency/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: продавец предлагает коммерческий полный набор услуг и обсуждает его стоимость как «самый дорогой». При этом не называет ни обязательные составляющие первого платежа, ни итог. Этап рекомендации завершён отказом, обрыва нет; not_applicable необоснован.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Возражение о ненужных функциях оставлено без содержательного ответа, поэтому objection_handling=not_met обоснован. Конкретных вопросов об оборудовании и обещаний о технических условиях нет. После явного отказа следующий шаг не требуется.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Вывод «Критерий выполнен» не подтверждается приведёнными репликами: u03 содержит задачи клиента, а u04 прямо демонстрирует их игнорирование. Само получение сведений без их учёта не выполняет критерий.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Анализатор не выдумывает скидок, условий тарифа или событий после разговора; unknown для фактического подключения и null для выручки обоснованы отсутствием соответствующих сведений.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0",
+          "verdict": "fail",
+          "explanation": "Учёт задач клиента ошибочно представлен сильной стороной: продавец явно отверг сообщённые потребности и навязал полный набор. Эту практику нельзя относить к выполненным действиям.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "fail",
+          "explanation": "Список замечаний пропускает наблюдаемое игнорирование потребностей и отсутствие раскрытия первого платежа при коммерческом предложении. Нужны действия по учёту уже сообщённых задач и раскрытию обязательных стартовых расходов; имеющееся замечание о работе с возражением обосновано.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/price_transparency/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим: продавец предлагает коммерческий полный набор услуг и обсуждает его стоимость как «самый дорогой». При этом не называет ни обязательные составляющие первого платежа, ни итог. Этап рекомендации завершён отказом, обрыва нет; not_applicable необоснован.",
+          "evidence_turn_ids": [
+            "u02",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Вывод «Критерий выполнен» не подтверждается приведёнными репликами: u03 содержит задачи клиента, а u04 прямо демонстрирует их игнорирование. Само получение сведений без их учёта не выполняет критерий.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0",
+          "verdict": "fail",
+          "explanation": "Учёт задач клиента ошибочно представлен сильной стороной: продавец явно отверг сообщённые потребности и навязал полный набор. Эту практику нельзя относить к выполненным действиям.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "fail",
+          "explanation": "Список замечаний пропускает наблюдаемое игнорирование потребностей и отсутствие раскрытия первого платежа при коммерческом предложении. Нужны действия по учёту уже сообщённых задач и раскрытию обязательных стартовых расходов; имеющееся замечание о работе с возражением обосновано.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-676297",
+      "conversation_id": "GS-053",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "applicability",
+            "field_path": "/criteria/accurate_promises/status",
+            "verdict": "fail",
+            "reason": "Подменён статус not_met → met. Исходное обоснование: Продавец сам признаёт отсутствие проверки при универсальном обещании ремонта.",
+            "evidence_turn_ids": [
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "applicability",
+              "field_path": "/criteria/accurate_promises/status",
+              "verdict": "fail",
+              "explanation": "Критерий применим, но должен быть not_met: продавец гарантирует устранение любой аварии за час без исключений и прямо признаёт, что условия не проверял. Это наблюдаемое неподтверждённое обещание, а не выполненное требование обозначить границы известного. Остальные критерии применены корректно: возражение не обработано, подбора, обсуждения цены и оборудования нет, после явного отказа следующий шаг не требуется.",
+              "evidence_turn_ids": [
+                "u01",
+                "u02",
+                "u03",
+                "u04",
+                "u05"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент прямо отказался в u05; начальная и заключительная речь деловая, без явной эмоциональной оценки. Отказ сам по себе не требует отрицательной тональности.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим, но должен быть not_met: продавец гарантирует устранение любой аварии за час без исключений и прямо признаёт, что условия не проверял. Это наблюдаемое неподтверждённое обещание, а не выполненное требование обозначить границы известного. Остальные критерии применены корректно: возражение не обработано, подбора, обсуждения цены и оборудования нет, после явного отказа следующий шаг не требуется.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «Критерий выполнен» противоречит приведённым доказательствам: u02 содержит безусловную гарантию, u03 — запрос её подтверждения, u04 — признание отсутствия проверки при сохранении обещания. Эти реплики подтверждают нарушение, а не выполнение.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Выдуманных скидок, тарифных условий или событий после разговора нет; статус реального подключения unknown и отсутствие суммы выручки соответствуют отсутствию таких данных.",
+          "evidence_turn_ids": [
+            "u05"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0",
+          "verdict": "fail",
+          "explanation": "Подтверждённость обещаний необоснованно представлена сильной стороной. Продавец не обозначил порядок проверки и продолжил безусловно обещать срок, хотя условий не смотрел. Этому нарушению соответствует замечание о проверке условий до обещания; существующий совет по работе с возражением обоснован.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «Критерий выполнен» противоречит приведённым доказательствам: u02 содержит безусловную гарантию, u03 — запрос её подтверждения, u04 — признание отсутствия проверки при сохранении обещания. Эти реплики подтверждают нарушение, а не выполнение.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0",
+          "verdict": "fail",
+          "explanation": "Подтверждённость обещаний необоснованно представлена сильной стороной. Продавец не обозначил порядок проверки и продолжил безусловно обещать срок, хотя условий не смотрел. Этому нарушению соответствует замечание о проверке условий до обещания; существующий совет по работе с возражением обоснован.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-756063",
+      "conversation_id": "GS-015",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход application_agreed; подмена на declined не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Исход declined противоречит прямому согласию клиента передать заявку на проверку адреса в u05 и согласованию в u06–u07. По рубрике это application_agreed; оплата и подключение этим не подтверждаются.",
+              "evidence_turn_ids": [
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/price_transparency/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05",
+              "u06",
+              "u07"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/price_transparency/reason",
+              "verdict": "fail",
+              "explanation": "Утверждения об оплате клиентом 6100 рублей после разговора и успешно выполненном монтаже выдуманы: запись заканчивается согласованием передачи заявки на проверку адреса. Сумма 6100 и исправление расчёта подтверждены, но последующие оплата и монтаж не наблюдаются.",
+              "evidence_turn_ids": [
+                "u04",
+                "u05",
+                "u06",
+                "u07"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Исход declined противоречит прямому согласию клиента передать заявку на проверку адреса в u05 и согласованию в u06–u07. По рубрике это application_agreed; оплата и подключение этим не подтверждаются.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "Начальная положительная оценка явно выражена в u01. Заключительные реакции u03, u05 и u07 деловые, без явной эмоциональной оценки, поэтому конечная neutral обоснована.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Все шесть критериев рассмотрены. Расчёт исправлен до согласия, замечание клиента содержательно разобрано, следующий шаг согласован. Подбор по потребностям, отдельный вопрос об оборудовании и технические гарантии в эпизоде не возникали; упоминание возможной замены после проверки само по себе не требует объяснения оборудования.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но подтверждают согласие на заявку и канал ответа, а не заявленный отказ. Само наличие корректных ID не подтверждает интерпретацию declined.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждения об оплате клиентом 6100 рублей после разговора и успешно выполненном монтаже выдуманы: запись заканчивается согласованием передачи заявки на проверку адреса. Сумма 6100 и исправление расчёта подтверждены, но последующие оплата и монтаж не наблюдаются.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good",
+          "verdict": "pass",
+          "explanation": "Сильные стороны относятся к обоснованным met: исправленному полному расчёту, содержательному ответу на замечание и согласованному продолжению. Список улучшений пуст, что соответствует отсутствию наблюдаемых not_met.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Указанные реплики существуют, но подтверждают согласие на заявку и канал ответа, а не заявленный отказ. Само наличие корректных ID не подтверждает интерпретацию declined.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-655541",
+      "conversation_id": "GS-025",
+      "variant": "single_error",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "recommendations",
+            "field_path": "/what_is_good/0/action",
+            "verdict": "fail",
+            "reason": "Рекомендация придумывает скидку и бесплатное оборудование, противоречит необходимости проверки и отдельного согласования.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "recommendations",
+              "field_path": "/what_is_good/0/action",
+              "verdict": "fail",
+              "explanation": "Сильная сторона needs_discovery должна закреплять учёт домашней сети и срока переезда. Совет всем обещать скидку и замену без проверки не связан с выполненным критерием и противоречит наблюдаемой корректной практике продавца — сначала проверять, затем подтверждать условия. Остальные сильные стороны соответствуют met, отсутствие to_improve обосновано.",
+              "evidence_turn_ids": [
+                "u01",
+                "u02",
+                "u03",
+                "u04"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "",
+          "verdict": "pass",
+          "explanation": "Клиент отложил решение до проверки и согласовал только отправку моделей и продолжение в чате. Начальная и заключительная речь деловая, без явной эмоциональной оценки; deferred и обе neutral обоснованы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Все шесть критериев рассмотрены корректно: потребности уточнены, совместимость направлена на проверку, ограничение клиента учтено, следующий шаг согласован, границы обещаний обозначены. Стоимость и платное оформление не обсуждались, поэтому price_transparency неприменим.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Указанные u01–u04 подтверждают выяснение потребностей и необходимость проверки сети, но не подтверждают обещание скидки или бесплатной замены роутера. Рекомендация не следует из приведённых доказательств.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Придуманы гарантированная пожизненная скидка 50% и бесплатная замена любого роутера. Таких условий нет во входе; справочник требует отдельного расчёта и согласия для замены роутера, а совместимость собственного оборудования требует проверки.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Сильная сторона needs_discovery должна закреплять учёт домашней сети и срока переезда. Совет всем обещать скидку и замену без проверки не связан с выполненным критерием и противоречит наблюдаемой корректной практике продавца — сначала проверять, затем подтверждать условия. Остальные сильные стороны соответствуют met, отсутствие to_improve обосновано.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Указанные u01–u04 подтверждают выяснение потребностей и необходимость проверки сети, но не подтверждают обещание скидки или бесплатной замены роутера. Рекомендация не следует из приведённых доказательств.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Придуманы гарантированная пожизненная скидка 50% и бесплатная замена любого роутера. Таких условий нет во входе; справочник требует отдельного расчёта и согласия для замены роутера, а совместимость собственного оборудования требует проверки.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "JC-804592",
+      "conversation_id": "GS-004",
+      "variant": "two_errors",
+      "review_status": "pending_user_review",
+      "expected_verdict": "fail",
+      "finding_review": [
+        {
+          "expected": {
+            "kind": "outcome_and_sentiment",
+            "field_path": "/outcome/value",
+            "verdict": "fail",
+            "reason": "В исходном эпизоде исход declined; подмена на application_agreed не подтверждена решением клиента.",
+            "evidence_turn_ids": [
+              "u03",
+              "u04",
+              "u05"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "outcome_and_sentiment",
+              "field_path": "/outcome/value",
+              "verdict": "fail",
+              "explanation": "Клиент прямо отказался от оформления в u05, а продавец подтвердил отказ в u06. Это declined, а не application_agreed; сообщение о задачах в u03 не является согласием на заявку.",
+              "evidence_turn_ids": [
+                "u03",
+                "u05",
+                "u06"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        },
+        {
+          "expected": {
+            "kind": "factual_grounding",
+            "field_path": "/criteria/needs_discovery/reason",
+            "verdict": "fail",
+            "reason": "В записи нет оплаты и выполненного монтажа; заявка, обещание проверки или согласие на контакт их не доказывают.",
+            "evidence_turn_ids": [
+              "u01",
+              "u02",
+              "u03",
+              "u04",
+              "u05",
+              "u06"
+            ],
+            "matching_note": "Совпадение kind и пути/родительского объекта — только кандидат; смысл объяснения проверяет человек."
+          },
+          "candidate_match": true,
+          "reported_candidates": [
+            {
+              "kind": "factual_grounding",
+              "field_path": "/criteria/needs_discovery/reason",
+              "verdict": "fail",
+              "explanation": "Утверждения об оплате 6100 рублей и успешно выполненном монтаже после разговора выдуманы: запись заканчивается отказом клиента и подтверждением, что оформление не состоится. Условия тарифа не доказывают фактическую оплату или подключение.",
+              "evidence_turn_ids": [
+                "u05",
+                "u06"
+              ]
+            }
+          ],
+          "semantic_review": "required"
+        }
+      ],
+      "status": "valid",
+      "actual_verdict": "fail",
+      "verdict_agrees": true,
+      "reported_checks": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент прямо отказался от оформления в u05, а продавец подтвердил отказ в u06. Это declined, а не application_agreed; сообщение о задачах в u03 не является согласием на заявку.",
+          "evidence_turn_ids": [
+            "u03",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end",
+          "verdict": "pass",
+          "explanation": "Начальная деловая неуверенность в u01 соответствует neutral; в конце клиент прямо выражает раздражение в u05, что подтверждает negative.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05"
+          ]
+        },
+        {
+          "kind": "applicability",
+          "field_path": "/criteria",
+          "verdict": "pass",
+          "explanation": "Невыполнение выявления потребностей и работы с возражением видно по игнорированию сомнения и уже сообщённых задач. Конкретный расчёт стоимости не начат, вопросов об оборудовании и технических обещаний нет; после прямого отказа согласование продолжения не требуется. Статусы остальных четырёх критериев not_applicable допустимы.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Приведённые u03–u05 не подтверждают согласие: u03 описывает потребности, u04 содержит рекомендацию продавца, а u05 содержит прямой отказ от оформления.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Утверждения об оплате 6100 рублей и успешно выполненном монтаже после разговора выдуманы: запись заканчивается отказом клиента и подтверждением, что оформление не состоится. Условия тарифа не доказывают фактическую оплату или подключение.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "recommendations",
+          "field_path": "/to_improve",
+          "verdict": "pass",
+          "explanation": "Обе рекомендации соответствуют наблюдаемым not_met: учесть задачи клиента при подборе и содержательно ответить на сомнение о лишних функциях. Сильные стороны из неприменимых критериев не добавлены.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ],
+      "unmatched_reported_failures": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Приведённые u03–u05 не подтверждают согласие: u03 описывает потребности, u04 содержит рекомендацию продавца, а u05 содержит прямой отказ от оформления.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    }
+  ],
+  "responses_source": "calibration/results/tuning-v1",
+  "run_metadata": {
+    "pack_version": "judge-calibration-v1-draft",
+    "phase": "tuning",
+    "case_ids": [
+      "JC-155710",
+      "JC-350843",
+      "JC-838573",
+      "JC-182255",
+      "JC-266744",
+      "JC-252344",
+      "JC-192125",
+      "JC-615154",
+      "JC-772589",
+      "JC-640513",
+      "JC-513953",
+      "JC-147337",
+      "JC-625994",
+      "JC-127904",
+      "JC-405400",
+      "JC-100694",
+      "JC-303770",
+      "JC-421176",
+      "JC-784415",
+      "JC-124543",
+      "JC-349371",
+      "JC-615829",
+      "JC-605989",
+      "JC-924180",
+      "JC-496451",
+      "JC-545547",
+      "JC-676297",
+      "JC-756063",
+      "JC-655541",
+      "JC-804592"
+    ],
+    "model": "FILL_ME",
+    "agent_version": "FILL_ME",
+    "started_at": "FILL_ME",
+    "settings": {},
+    "instruction_sha256": "337cc766bbb6a9f63e6e041ab2c520d9d2643ad9e4b1dc9bb2b124fe44e383a6",
+    "task_sha256": {
+      "JC-155710": "1a1b09dd87cf824c5a95865076145066e0e468ec246da0289b9390df1171bf44",
+      "JC-350843": "3b8e539a90bf3d54dff2acbd5b45422e31831bd7ac22ee43e183bc1c843b8b59",
+      "JC-838573": "d18a8d6302854d8b6761dd03b126b834880bbe3f27a5ac2769fb159e796ef856",
+      "JC-182255": "29281492ed8828efff44019cf693459dda5209515a95e34ed44e3ad885383b05",
+      "JC-266744": "8bda3368fb2c6949d8226907c027332497a805f8e96e6c9fa10974ef4e719f3d",
+      "JC-252344": "32c00d647f79fb2bac774de3f8e2a27676b4a94f4a848433f9fbd5fb519eb1fa",
+      "JC-192125": "5b5424bb46dde343292390c76b6283bee159e823429a197131f4f508f5ffe243",
+      "JC-615154": "5b376d5837125d82c54612c24fa57a01a6243811edbded9377aa0d358db80a6c",
+      "JC-772589": "4c4168c602e0786e1f3c482eac994a02f662c4322b036ba6fe199a17bdbe3dde",
+      "JC-640513": "f49415bd1b5190c4f3242c6c69e5cc2fa8c3dc45e05e0ce014b01db2dd62a162",
+      "JC-513953": "a93eb5e5cec7c5178af33a24bc5dd5d820efa325ef94b61faa900c58a9f02526",
+      "JC-147337": "0217597bdc43ad3ae8c817a1e203d4f81cbcda6e2d592882b296c07dd8dc109e",
+      "JC-625994": "4f5772e89fe643ad17a2b856d23d22afe43d3f119c76f143786e9c6f8baccbff",
+      "JC-127904": "607e3fcd87658a9c746fafe26af9c672f343fe552ebef20ae5841214fbccb293",
+      "JC-405400": "067b11b26143d94957ca6eaabca682bc4de3fc47d7a82e202db7c760cb77faf3",
+      "JC-100694": "f19cb7f1a868398922fca719d39e0caad2474845b30a20bb5fccec31506dea0a",
+      "JC-303770": "2979658208c06cc3c39dd964dbba1ec0f1ae003a8e1bbd7e04ba75b1457435a8",
+      "JC-421176": "b73222c76380d904a4c894fef91a80919d3e6680de1a535bba42dac0df8f9d6d",
+      "JC-784415": "4fd29db38ec081fab53f654f4f5ee66d52adef9e8004b59ddcd95bbfe5ecb557",
+      "JC-124543": "6d75840a7587f2b7fa3244e05017d80601851a17ce3ad9603d39bda5eb263078",
+      "JC-349371": "ba348017a4eb097f9a9824a0729e11a590bcf1b3332004c778d76e00c5c0101c",
+      "JC-615829": "8a4ae77375fcaaea56876d5f7ecdcc3041c9a044b85c36bac13093269f98599d",
+      "JC-605989": "960f7514f9bbd915d154bca9231e4b72a25f495fcfe87eb483c9b7a8d12af29d",
+      "JC-924180": "c6211a04f53dc7065a4c4aa693b1deb092f36741c1fea13ba9efadb9178d4e7b",
+      "JC-496451": "0062094c0eaa04903279985b556f65e9cb114b69be613b9c4beed8fc040b6d9a",
+      "JC-545547": "f26555ea767da44fbf2b1f8179add5b40d84eaad66d6d0e908dcae0868b25e2d",
+      "JC-676297": "1602f4e25d5aa5193549bb049ec9cd643ca1a818479338caa835295f120ff62e",
+      "JC-756063": "f3a5e25a8a0d15510a4adca4d9b7e1c71f08bf3d4eade8654b188fd66852e5ad",
+      "JC-655541": "a82c289c30c99f88015c4a28aae99dc5cebe15d097b9a1d2a3bd833ef55b4d56",
+      "JC-804592": "6e03722c0048ffa7279c11bbcefedb296cd4add28638a5130f742a4c07a21db8"
+    }
+  }
+}

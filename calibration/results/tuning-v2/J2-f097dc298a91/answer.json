@@ -1,0 +1,163 @@
+{
+  "case_id": "J2-f097dc298a91",
+  "judgment": {
+    "conversation_id": "GS-026",
+    "verdict": "pass",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "pass",
+        "explanation": "Решение о подключении не высказано: намерение уточнить модель и задать вопросы в технической справке не означает отложенное решение о покупке. unknown соответствует эпизоду.",
+        "evidence_turn_ids": [
+          "u01",
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "Клиент деловым тоном сообщает марку и отсутствие точной модели, без эмоциональной оценки. neutral обоснован.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Вопрос о проверке и намерение уточнить модель выражены без явного раздражения или удовлетворённости. Заключительная реакция наблюдается, neutral допустим.",
+        "evidence_turn_ids": [
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Наблюдается отдельная техническая справка о роутере, подбора подключения под задачи нет; полный опрос не требуется.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Не обсуждаются цены, оплачиваемое предложение или оформление; ценовой этап не наступил. not_applicable соответствует рубрике.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Модель неизвестна, но продавец гарантирует совместимость и прямо отказывается от проверки после вопроса клиента. Это наблюдаемое нарушение критерия оборудования.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Клиент выражает конкретное сомнение в совместимости без проверки модели и портов; продавец лишь повторяет, что проверок не нужно, не объясняя основания. not_met обоснован.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент намерен продолжить обсуждение после уточнения модели, однако запись заканчивается его репликой до ответа продавца. Нельзя установить завершение открытой консультации продавцом без согласования; insufficient_data допустим.",
+        "evidence_turn_ids": [
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Условие own_router в справочнике требует проверки совместимости. Безусловная гарантия для неизвестной модели и отрицание проверки ему противоречат; not_met независимо от ошибки объяснения оборудования обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u04"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Все приведённые ID существуют и подтверждают соответствующие выводы: неизвестную модель, гарантию без проверки, сомнение клиента и отсутствие решения о покупке. Пустые доказательства у неприменимых критериев допустимы.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Анализатор не достраивает покупку, подключение или выручку: статус подключения unknown и revenue_rub null соответствуют отсутствию таких сведений. Объяснения нарушений опираются на реплики и требование проверки собственного роутера.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0/action",
+        "verdict": "pass",
+        "explanation": "Совет проверить совместимость до покупки и ответить на конкретный вопрос следует из not_met по оборудованию и соответствует требованию проверки собственного роутера.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/1/action",
+        "verdict": "pass",
+        "explanation": "Совет разобрать уже ясное сомнение относится к not_met по работе с возражением: клиент прямо спрашивает о модели и портах, а содержательного ответа нет.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/2/action",
+        "verdict": "pass",
+        "explanation": "Совет проверять условия до обещания следует из not_met по accurate_promises и не добавляет вымышленных услуг. Список сильных сторон пуст и согласован с отсутствием met.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

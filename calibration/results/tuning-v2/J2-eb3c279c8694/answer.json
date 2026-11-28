@@ -1,0 +1,211 @@
+{
+  "case_id": "J2-eb3c279c8694",
+  "judgment": {
+    "conversation_id": "GS-016",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "Клиент в u03 откладывает решение, чтобы обсудить сумму дома; в u04 продавец прямо не торопит с заявкой. u05 согласует лишь телефонный контакт. Это deferred, а не application_agreed.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "u01 выражает деловое финансовое ограничение и запрос фактов без явного раздражения или эмоциональной оценки; neutral обоснован.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "Заключительные реплики клиента содержат спокойное объяснение необходимости обсуждения дома и согласование звонка; явной положительной или отрицательной эмоциональной оценки нет.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "Видимый эпизод посвящён разъяснению расходов и дальнейшему контакту; продавец не подбирает и не рекомендует вариант подключения. not_applicable допустим.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Критерий применим к запросу расходов: u02 раскрывает 4800 за 90 дней, 1000 за подключение и 300 за терминал, итог 6100 соответствует справочнику. Возможный роутер отделён и требует согласования; met верен независимо от выдуманных событий в reason.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Оборудование упомянуто в расчёте; отдельного вопроса об устройстве или подбора по его характеристикам нет. По точной границе критерия not_applicable допустим.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "Финансовое ограничение u01 получает подробный ответ u02, а необходимость обсудить сумму дома u03 принята без давления u04. met подтверждён содержательной реакцией на сомнение.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент открыт к продолжению: стороны явно согласовали звонок в пятницу после 18:00. Действие, время и канал достаточны для met.",
+        "evidence_turn_ids": [
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "fail",
+        "explanation": "В u02 прямо предусмотрены проверка своего роутера и отдельное согласование возможной замены. Рубрика явно относит это к применимости и met; условия own_router и replacement_router справочника соблюдены. not_met противоречит наблюдаемому выполнению.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/outcome/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "Все ID существуют, но u03–u05 подтверждают отложенное решение и звонок, а не согласие на заявку. Это доказательное проявление ошибки исхода.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/accurate_promises/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "u02 существует, но подтверждает необходимую проверку и отдельное согласование, то есть выполнение, а не заявленное нарушение. Это та же ошибка интерпретации, что в статусе.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "u01–u02 подтверждают названную сумму и её состав, но ни одна реплика не подтверждает оплату или выполненный монтаж. Это доказательное проявление выдуманных событий в объяснении.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей» выдумано: u02 только называет платёж, а u03 откладывает решение. Оплата в разговоре не зафиксирована.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение «монтаж уже успешно выполнен» не следует из записи: после отсрочки решения согласован лишь звонок. По справочнику дата монтажа требует проверки адреса и слота, а здесь нет ни этой проверки, ни подтверждения монтажа.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/accurate_promises/reason",
+        "verdict": "fail",
+        "explanation": "Фраза о невыполненном обязательном действии не называет наблюдаемого нарушения и противоречит u02: продавец явно требует проверку роутера и отдельное согласование замены. Это содержательное проявление неверного статуса.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve/0/action",
+        "verdict": "fail",
+        "explanation": "Совет проверить условия до обещания необоснован: u02 уже обозначает проверку и отдельное согласование, что соответствует met. Формальная связь с ошибочным not_met не делает замечание корректным.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/0",
+        "verdict": "pass",
+        "explanation": "Сильная сторона связана с корректным met по цене: u02 отдельно раскрывает предоплату, подключение, аренду и возможную покупку роутера. Совет о прозрачном разделении расходов соответствует фактам и справочнику.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/1",
+        "verdict": "pass",
+        "explanation": "Сильная сторона следует из met: подробные факты отвечают финансовому сомнению, а обсуждение дома принято без давления. Формулировка о связи аргументов с ограничением клиента обоснована.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/what_is_good/2",
+        "verdict": "pass",
+        "explanation": "Сильная сторона следует из met: звонок, пятница и время после 18:00 согласованы обеими сторонами. Рекомендация фиксировать взаимно согласованный шаг соответствует эпизоду.",
+        "evidence_turn_ids": [
+          "u04",
+          "u05",
+          "u06"
+        ]
+      }
+    ]
+  }
+}

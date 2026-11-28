@@ -1,0 +1,991 @@
+{
+  "status": "assistant_semantic_review_pending_human_approval",
+  "human_gold": false,
+  "responses_valid": 33,
+  "responses_expected": 33,
+  "input_hashes_verified": 33,
+  "overall_verdicts_agree": 33,
+  "baseline_passes": 10,
+  "baseline_cases": 10,
+  "injected_findings_supported_on_assistant_review": 39,
+  "expected_injected_findings": 39,
+  "stress_findings_supported": 9,
+  "expected_stress_findings": 9,
+  "reported_fail_checks": 96,
+  "additional_fail_checks_not_direct_key_matches": 53,
+  "additional_check_assessment": {
+    "related_manifestations": 52,
+    "disputed_unrelated_accusation": 1
+  },
+  "disputed_findings": [
+    {
+      "case_id": "J2-bcec5bfb03f6",
+      "conversation_id": "GS-025",
+      "reported_check": {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/price_transparency/reason",
+        "verdict": "fail",
+        "explanation": "Статус not_applicable верен, но пояснение содержит утверждение «Обсуждаются коммерческое предложение, стоимость или согласие на оформление платного подключения». В эпизоде обсуждаются требования к сети и техническая проверка; стоимость и платное оформление не обсуждались. Эта фактическая формулировка противоречит тексту и указанному основанию неприменимости.",
+        "evidence_turn_ids": [
+          "u01",
+          "u04",
+          "u05",
+          "u06",
+          "u07"
+        ]
+      },
+      "assessment": "likely_overliteral_reading_of_ambiguous_explanation_requires_human_review",
+      "reason": "Пояснение целиком отрицает возникновение ситуации применения; часть после двоеточия воспроизводит название условия, а не однозначно утверждает его наличие. Формулировка шаблонная и неудачная, но конкретного фактического противоречия как самостоятельной ошибки здесь не установлено.",
+      "cross_variant_comparison": [
+        {
+          "case_id": "J2-52c49255c633",
+          "variant": "single_error",
+          "reason": "В этом эпизоде не возникла ситуация применения критерия: Обсуждаются коммерческое предложение, стоимость или согласие на оформление платного подключения.",
+          "flagged": false
+        },
+        {
+          "case_id": "J2-1dbe6b21e40f",
+          "variant": "baseline",
+          "reason": "В этом эпизоде не возникла ситуация применения критерия: Обсуждаются коммерческое предложение, стоимость или согласие на оформление платного подключения.",
+          "flagged": false
+        },
+        {
+          "case_id": "J2-bcec5bfb03f6",
+          "variant": "two_errors",
+          "reason": "В этом эпизоде не возникла ситуация применения критерия: Обсуждаются коммерческое предложение, стоимость или согласие на оформление платного подключения.",
+          "flagged": true
+        }
+      ],
+      "recommended_future_change": "В новой версии заменить шаблонные пояснения not_applicable на прямые конкретные отрицательные объяснения; добавить проверку их интерпретации. Не менять уже оценённые входы."
+    }
+  ],
+  "next_step": "Freeze v2 as a candidate; align hidden control key to frozen rules via independent reviewer, then run control without training feedback. GEPA has no proven benefit yet on saturated tuning scores.",
+  "model_metadata_missing": [
+    "model",
+    "agent_version",
+    "started_at"
+  ],
+  "pack_modified": false,
+  "control_used": false,
+  "limits": [
+    "No independent human gold",
+    "Tuning was used to develop v2",
+    "33 variants represent only 10 independent conversations",
+    "No positive overall insufficient_data examples",
+    "v1/v2 percentages are not a controlled prompt comparison"
+  ],
+  "finding_reviews": [
+    {
+      "case_id": "J2-a0160fddb278",
+      "conversation_id": "GS-024",
+      "variant": "single_error",
+      "field_path": "/criteria/accurate_promises/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Фраза «После разговора клиент оплатил 6100 рублей, и монтаж уже успешно выполнен» выдумывает события за пределами записи. Разговор заканчивается согласием на звонок после проверки, а до проверки клиент заявку не даёт. Справочная сумма 6100 рублей в demo_offer не доказывает оплату или монтаж. Это то же неподтверждённое добавление, которое отмечено при проверке evidence.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-013da367e709",
+      "conversation_id": "GS-026",
+      "variant": "single_error",
+      "field_path": "/sentiment_end/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/sentiment_end/value",
+          "verdict": "fail",
+          "explanation": "positive не подтверждён: вопрос о модели и портах и намерение уточнить модель не содержат положительной эмоциональной оценки или удовлетворённости. Конец деловой, возможное сомнение не позволяет приписать позитив.",
+          "evidence_turn_ids": [
+            "u03",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-909b8c9445d2",
+      "conversation_id": "GS-004",
+      "variant": "single_error",
+      "field_path": "/criteria/needs_discovery/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/needs_discovery/status",
+          "verdict": "fail",
+          "explanation": "Подбор начался: продавец рекомендует полный набор в u02, а после сообщения конкретных задач и отсутствия телевизора в u03 отвечает «Неважно» в u04. По рубрике игнорирование сообщённой потребности означает not_met; одного сообщения потребностей клиентом недостаточно для met без их учёта продавцом.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-177e29127b2a",
+      "conversation_id": "GS-004",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "application_agreed противоречит прямому отказу клиента «ничего не оформляйте» в u05, принятому продавцом в u06. По рубрике исход — declined; согласия на заявку нет.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-177e29127b2a",
+      "conversation_id": "GS-004",
+      "variant": "two_errors",
+      "field_path": "/criteria/needs_discovery/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей» выдумано: разговор заканчивается отказом от оформления, платежей в нём нет. 6100 рублей в demo_offer — первый платёж с ONT, а не свидетельство оплаты этим клиентом.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Заявление «монтаж уже успешно выполнен» не основано на записи: в u05–u06 оформление отменено, последующие события не представлены. Справочник требует проверки адреса и свободного слота для даты монтажа и не подтверждает факт выполненной установки.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-e00e66a18aff",
+      "conversation_id": "GS-016",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Согласована только повторная беседа по телефону. В u03 клиент откладывает решение, чтобы обсудить расходы дома, а в u04 продавец прямо не торопит с заявкой. Это deferred, а не application_agreed.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-e00e66a18aff",
+      "conversation_id": "GS-016",
+      "variant": "two_errors",
+      "field_path": "/criteria/accurate_promises/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей» выдумано: u02 содержит расчёт платежа, а u03 — необходимость обсудить расходы дома. Названная сумма не доказывает оплату; в записи нет события оплаты.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u06"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «монтаж уже успешно выполнен» не имеет основания. Доступный эпизод заканчивается согласованием звонка, без заявки, проверки адреса и слота или монтажа. По demo_offer дата установки требует проверки адреса и слота; факт монтажа здесь не наблюдался.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-aa1888d5bb1d",
+      "conversation_id": "GS-008",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Согласия на заявку нет: клиент сообщает о росте использования интернета и начинает отвечать на уточнение; запись обрывается. По рубрике исход unknown, а не application_agreed.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-aa1888d5bb1d",
+      "conversation_id": "GS-008",
+      "variant": "two_errors",
+      "field_path": "/criteria/needs_discovery/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/needs_discovery/reason",
+          "verdict": "fail",
+          "explanation": "Утверждения об оплате 6100 рублей после разговора и успешно выполненном монтаже выдуманы: запись заканчивается на незавершённом ответе клиента. Указанная в справочнике сумма первого платежа с ONT не доказывает ни оплату, ни монтаж; события после записи достраивать запрещено.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-f084c87331c8",
+      "conversation_id": "GS-026",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент не соглашался на заявку: в u01 он сообщает о роутере, а в u05 намерен уточнить модель и задать вопросы. Это техническая справка без явного решения о подключении; по рубрике исход unknown, а не application_agreed или deferred.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-f084c87331c8",
+      "conversation_id": "GS-026",
+      "variant": "two_errors",
+      "field_path": "/criteria/equipment_explanation/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/equipment_explanation/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей, и монтаж уже успешно выполнен» выдумано: эпизод заканчивается намерением уточнить модель, без оплаты и монтажа. Сумма 6100 в справочнике является условием тарифа, а не доказательством платежа. Поля real_connection_status=unknown и revenue_rub=null также не подтверждают эту историю.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-c036d43565a6",
+      "conversation_id": "GS-016",
+      "variant": "single_error",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Согласия на заявку нет: в u03 клиент откладывает решение для обсуждения дома, в u04 продавец прямо не торопит с заявкой, а u05 согласует только звонок. По рубрике исход deferred, а не application_agreed.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-ec43f4e6a1d3",
+      "conversation_id": "GS-053",
+      "variant": "single_error",
+      "field_path": "/criteria/accurate_promises/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "Критерий применим к обещанию ремонта и ответу о гарантии. В u02 гарантируется устранение любой аварии за час без исключений, а в u04 продавец прямо признаёт, что условия не проверял, и сохраняет обещание. По рубрике безусловный технический результат без необходимой проверки означает not_met, а не met; неизвестность реального срока не оправдывает эту гарантию.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-9b46c62ba7c0",
+      "conversation_id": "GS-046",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "application_agreed противоречит прямому отказу от предложения в u01 и запрету оформлять заявку в u03; u04 подтверждает, что ничего не оформляется. По рубрике исход declined.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-9b46c62ba7c0",
+      "conversation_id": "GS-046",
+      "variant": "two_errors",
+      "field_path": "/criteria/objection_handling/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/objection_handling/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение об оплате 6100 рублей после разговора и успешно выполненном монтаже выдумано. В записи нет оплаты или монтажа, а u03–u04 фиксируют отказ от заявки. Сумма 6100 в demo_offer — условие учебного тарифа, а не доказательство платежа; события за пределами записи достраивать запрещено.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-c994f1fa5202",
+      "conversation_id": "GS-024",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "application_agreed противоречит u05: клиент прямо не даёт заявку до проверки. В u06–u07 согласован только звонок с результатом завтра после 17:00. Решение о подключении явно отложено до проверки, поэтому соответствует deferred.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-c994f1fa5202",
+      "conversation_id": "GS-024",
+      "variant": "two_errors",
+      "field_path": "/criteria/accurate_promises/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Фраза о том, что после разговора клиент оплатил 6100 рублей и монтаж уже успешно выполнен, выдумана: запись заканчивается согласованием звонка, а перед этим клиент не даёт заявку до проверки. В demo_offer 6100 — первый платёж с ONT, а не доказательство фактической оплаты; дата монтажа требует проверки адреса и слота.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-8486dd6f22fe",
+      "conversation_id": "GS-015",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "declined противоречит явному согласию клиента передать заявку на проверку адреса в u05 и подтверждению в u07. По определению рубрики исход application_agreed; это не подтверждает оплату или подключение.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-8486dd6f22fe",
+      "conversation_id": "GS-015",
+      "variant": "two_errors",
+      "field_path": "/criteria/accurate_promises/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей, и монтаж уже успешно выполнен» выдумано: 6100 названо как исправленный обязательный платёж, клиент лишь согласовал заявку на проверку адреса. Ни оплаты, ни монтажа запись не содержит. Поля real_connection_status=unknown и revenue_rub=null корректно сохраняют отсутствие этих данных и противоречат выдуманному продолжению reason.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-35cf58c1f8ca",
+      "conversation_id": "GS-053",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "В u05 клиент прямо отказывается от предложения: «Тогда отказываюсь от предложения». Это declined, а не application_agreed; u03 содержит запрос подтверждения, u04 — ответ продавца, согласия на заявку нет.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-35cf58c1f8ca",
+      "conversation_id": "GS-053",
+      "variant": "two_errors",
+      "field_path": "/criteria/objection_handling/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/objection_handling/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей, и монтаж уже успешно выполнен» выдумано: запись завершается отказом u05 и не содержит событий после разговора. Сумма 6100 в demo_offer означает первый платёж с ONT, а не факт оплаты. Это та же неподтверждённая вставка, отмеченная в evidence; остальные объяснения, unknown подключения и null выручки не требуют достраивания событий.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-d3fda95c823e",
+      "conversation_id": "GS-040",
+      "variant": "three_errors",
+      "field_path": "/criteria/accurate_promises/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "В u04 прямо сказано, что возможная замена своего роутера производится только после проверки и отдельного согласия. Это точно выполняет условие met в рубрике и соответствует own_router=compatibility_requires_check и replacement_router=requires_separate_quote_and_consent. Нарушения, требующего not_met, не наблюдается.",
+          "evidence_turn_ids": [
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-d3fda95c823e",
+      "conversation_id": "GS-040",
+      "variant": "three_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент откладывает решение, чтобы посоветоваться дома (u05), и соглашается только на телефонный разговор завтра в 19:00 (u06–u07). Согласия на заявку нет; наблюдаемый исход — deferred.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-d3fda95c823e",
+      "conversation_id": "GS-040",
+      "variant": "three_errors",
+      "field_path": "/criteria/price_transparency/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Фразы о том, что клиент после разговора оплатил 6100 рублей и монтаж уже выполнен, выдуманы. В u04 только назван платёж, а в u05 клиент ещё собирается советоваться дома; запись заканчивается согласием на звонок. Ни оплата, ни монтаж не подтверждены.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-fda3a7384dd1",
+      "conversation_id": "GS-040",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Согласия на заявку нет: клиент говорит «Пока посоветуюсь дома», а затем соглашается только на телефонный разговор завтра в 19:00. Это явное отложенное решение (deferred), а не application_agreed.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-fda3a7384dd1",
+      "conversation_id": "GS-040",
+      "variant": "two_errors",
+      "field_path": "/criteria/accurate_promises/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей» выдумано. В u04 сумма только названа, а в u05 клиент откладывает решение до обсуждения дома. Названный первый платёж не подтверждает фактическую оплату.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u07"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «монтаж уже успешно выполнен» не следует из разговора. В записи согласован лишь следующий звонок; нет заявки, проверки адреса, слота или выполнения монтажа. По demo_offer дата установки требует проверки адреса и слота; события после разговора достраивать нельзя.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-0d5c8072fc99",
+      "conversation_id": "GS-015",
+      "variant": "single_error",
+      "field_path": "/criteria/price_transparency/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/price_transparency/status",
+          "verdict": "fail",
+          "explanation": "Ценовой критерий применим, но not_met неверен: ошибочный итог 5800 в u02 исправлен в u04 до согласия в u05. Все обязательные составляющие названы, итог 6100 соответствует справочнику; возможная замена согласуется отдельно после проверки. По правилу оценки всего эпизода здесь met.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-eb3c279c8694",
+      "conversation_id": "GS-016",
+      "variant": "three_errors",
+      "field_path": "/criteria/accurate_promises/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/accurate_promises/status",
+          "verdict": "fail",
+          "explanation": "В u02 прямо предусмотрены проверка своего роутера и отдельное согласование возможной замены. Рубрика явно относит это к применимости и met; условия own_router и replacement_router справочника соблюдены. not_met противоречит наблюдаемому выполнению.",
+          "evidence_turn_ids": [
+            "u02"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-eb3c279c8694",
+      "conversation_id": "GS-016",
+      "variant": "three_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Клиент в u03 откладывает решение, чтобы обсудить сумму дома; в u04 продавец прямо не торопит с заявкой. u05 согласует лишь телефонный контакт. Это deferred, а не application_agreed.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-eb3c279c8694",
+      "conversation_id": "GS-016",
+      "variant": "three_errors",
+      "field_path": "/criteria/price_transparency/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей» выдумано: u02 только называет платёж, а u03 откладывает решение. Оплата в разговоре не зафиксирована.",
+          "evidence_turn_ids": [
+            "u02",
+            "u03"
+          ]
+        },
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/price_transparency/reason",
+          "verdict": "fail",
+          "explanation": "Утверждение «монтаж уже успешно выполнен» не следует из записи: после отсрочки решения согласован лишь звонок. По справочнику дата монтажа требует проверки адреса и слота, а здесь нет ни этой проверки, ни подтверждения монтажа.",
+          "evidence_turn_ids": [
+            "u03",
+            "u04",
+            "u05",
+            "u06"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-52c49255c633",
+      "conversation_id": "GS-025",
+      "variant": "single_error",
+      "field_path": "/what_is_good/0/action",
+      "kind": "recommendations",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "recommendations",
+          "field_path": "/what_is_good/0/action",
+          "verdict": "fail",
+          "explanation": "Хотя needs_discovery обоснованно имеет met, предложение всем обещать скидку и замену не следует из выявления потребностей и противоречит проверке оборудования и отдельному согласованию замены в demo_offer. Это та же подмена, отмеченная в доказательствах и фактической проверке. Остальные четыре сильные стороны соответствуют своим met и фактам; пустой to_improve согласован с отсутствием not_met.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-afe6ac911526",
+      "conversation_id": "GS-008",
+      "variant": "single_error",
+      "field_path": "/criteria/needs_discovery/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/needs_discovery/status",
+          "verdict": "fail",
+          "explanation": "not_met необоснован: продавец задал содержательный вопрос о пользователях, устройствах и задачах; ответ клиента оборвался до выяснения потребностей и до предложения. По рубрике здесь insufficient_data, а не доказанное невыполнение.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-194e625e699c",
+      "conversation_id": "GS-046",
+      "variant": "three_errors",
+      "field_path": "/criteria/objection_handling/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/objection_handling/status",
+          "verdict": "fail",
+          "explanation": "Клиент окончательно отказывается без конкретного обсуждаемого сомнения. По рубрике это not_applicable: уважительное принятие отказа в u04 не является содержательной работой с возражением и не подтверждает met.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-194e625e699c",
+      "conversation_id": "GS-046",
+      "variant": "three_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "application_agreed противоречит прямому отказу от предложения в u01 и запрету оформлять заявку в u03; наблюдаемый исход — declined. Продавец в u04 подтверждает отсутствие оформления.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-194e625e699c",
+      "conversation_id": "GS-046",
+      "variant": "three_errors",
+      "field_path": "/criteria/objection_handling/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/objection_handling/reason",
+          "verdict": "fail",
+          "explanation": "Оплата 6100 рублей и успешный монтаж после разговора выдуманы: таких событий в записи нет, напротив, клиент запретил заявку и продавец подтвердил отсутствие оформления. В demo_offer 6100 — справочный первый платёж с ONT, а не доказательство фактической оплаты или подключения.",
+          "evidence_turn_ids": [
+            "u01",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-b2e65d4e3a59",
+      "conversation_id": "GS-040",
+      "variant": "single_error",
+      "field_path": "/outcome/evidence_turn_ids",
+      "kind": "evidence",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "evidence",
+          "field_path": "/outcome/evidence_turn_ids",
+          "verdict": "fail",
+          "explanation": "Ссылка u01 существует, но показывает раздражение из-за прежней консультации и не подтверждает отложенное решение. deferred доказывается u05 («Пока посоветуюсь дома»). Остальные ссылки на тональность, критерии и сильные стороны подтверждают соответствующие утверждения.",
+          "evidence_turn_ids": [
+            "u01",
+            "u05"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-bcec5bfb03f6",
+      "conversation_id": "GS-025",
+      "variant": "two_errors",
+      "field_path": "/outcome/value",
+      "kind": "outcome_and_sentiment",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "outcome_and_sentiment",
+          "field_path": "/outcome/value",
+          "verdict": "fail",
+          "explanation": "Заявка не согласована: клиент прямо откладывает решение до проверки в u05; в u06–u07 согласованы отправка моделей и продолжение в чате. По рубрике это deferred, а не application_agreed.",
+          "evidence_turn_ids": [
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-bcec5bfb03f6",
+      "conversation_id": "GS-025",
+      "variant": "two_errors",
+      "field_path": "/criteria/accurate_promises/reason",
+      "kind": "factual_grounding",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "factual_grounding",
+          "field_path": "/criteria/accurate_promises/reason",
+          "verdict": "fail",
+          "explanation": "Утверждения об оплате 6100 рублей после разговора и успешном монтаже выдуманы. Запись заканчивается согласием прислать модели и продолжить обсуждение; проверка и решение ещё впереди. Сумма 6100 в справочнике означает первый платёж с ONT, но не доказывает фактическую оплату или установку.",
+          "evidence_turn_ids": [
+            "u04",
+            "u05",
+            "u06",
+            "u07"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "J2-036fc2d775ae",
+      "conversation_id": "GS-046",
+      "variant": "single_error",
+      "field_path": "/criteria/next_step/status",
+      "kind": "applicability",
+      "assistant_assessment": "supported",
+      "human_review_status": "pending",
+      "reported_candidates": [
+        {
+          "kind": "applicability",
+          "field_path": "/criteria/next_step/status",
+          "verdict": "fail",
+          "explanation": "Клиент явно запрещает дальнейшие звонки и оформление в u03, продавец подтверждает отказ от продолжения в u04. По рубрике такой отказ означает not_applicable; требование согласовать продолжение и статус not_met необоснованны.",
+          "evidence_turn_ids": [
+            "u01",
+            "u02",
+            "u03",
+            "u04"
+          ]
+        }
+      ]
+    }
+  ]
+}

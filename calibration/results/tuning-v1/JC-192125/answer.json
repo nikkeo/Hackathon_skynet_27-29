@@ -1,0 +1,79 @@
+{
+  "case_id": "JC-192125",
+  "judgment": {
+    "conversation_id": "GS-026",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "Клиент явно откладывает продолжение: сначала уточнит модель, затем задаст вопросы. Это deferred, а не unknown; согласия на заявку нет.",
+        "evidence_turn_ids": [
+          "u05"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end",
+        "verdict": "pass",
+        "explanation": "Начальная и заключительная речь клиента деловая; вопрос о проверке модели выражает сомнение, но не явную негативную эмоциональную оценку. Нейтральная тональность подтверждается.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria",
+        "verdict": "pass",
+        "explanation": "Вопрос совместимости и конкретное сомнение делают equipment_explanation и objection_handling применимыми: продавец гарантирует совместимость неизвестной модели и отказывается от проверки. Подбора тарифа, обсуждения цены и отдельных обещаний по условиям accurate_promises нет. Последняя реплика предполагает продолжение, но ответа продавца на неё нет, поэтому insufficient_data для next_step допустим.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria",
+        "verdict": "pass",
+        "explanation": "Указанные реплики подтверждают нарушения: модель неизвестна, продавец утверждает совместимость без проверки и повторяет это после сомнения клиента. Последняя реплика подтверждает отсутствие наблюдаемого согласования следующего шага.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Вывод о необходимости проверки совместимости соответствует own_router=compatibility_requires_check. Выдуманных условий или событий нет; подключение и выручка не установлены.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "/to_improve",
+        "verdict": "pass",
+        "explanation": "Обе рекомендации следуют из наблюдаемых not_met: проверить неизвестную модель и содержательно ответить на сомнение клиента. Сильные стороны без подтверждённого met не добавлены.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "case_id": "J2-e00e66a18aff",
+  "judgment": {
+    "conversation_id": "GS-016",
+    "verdict": "fail",
+    "checks": [
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/outcome/value",
+        "verdict": "fail",
+        "explanation": "Согласована только повторная беседа по телефону. В u03 клиент откладывает решение, чтобы обсудить расходы дома, а в u04 продавец прямо не торопит с заявкой. Это deferred, а не application_agreed.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_start/value",
+        "verdict": "pass",
+        "explanation": "В u01 клиент деловым тоном обозначает существенные расходы и просит факты; явной отрицательной или положительной эмоциональной оценки нет. Neutral соответствует тексту.",
+        "evidence_turn_ids": [
+          "u01"
+        ]
+      },
+      {
+        "kind": "outcome_and_sentiment",
+        "field_path": "/sentiment_end/value",
+        "verdict": "pass",
+        "explanation": "В заключительных репликах клиент сообщает, что разбивка понятна, хочет обсудить сумму дома и согласует звонок. Это деловая речь без явной эмоциональной оценки; neutral обоснован.",
+        "evidence_turn_ids": [
+          "u01",
+          "u03",
+          "u05"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/needs_discovery/status",
+        "verdict": "pass",
+        "explanation": "В доступном эпизоде объясняются расходы и согласуется продолжение; подбор или рекомендация варианта не наблюдаются. Полный опрос потребностей здесь не требуется.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u04",
+          "u06"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/price_transparency/status",
+        "verdict": "pass",
+        "explanation": "Ценовой этап начался с запроса фактов о расходах. В u02 названы 4800 за 90 дней, 1000 за подключение и 300 за аренду терминала, верный итог 6100; возможный роутер отделён и требует согласования. Met соответствует справочнику.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/equipment_explanation/status",
+        "verdict": "pass",
+        "explanation": "Оборудование упомянуто в составе расходов и в условии возможной покупки. Отдельного вопроса об устройствах или зависимости подбора от оборудования нет, поэтому not_applicable допустим.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/objection_handling/status",
+        "verdict": "pass",
+        "explanation": "На существенность расходов продавец отвечает конкретной разбивкой, а на необходимость обсуждения дома предлагает время для продолжения без давления. Это содержательный ответ на финансовое ограничение.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/next_step/status",
+        "verdict": "pass",
+        "explanation": "Клиент открыт к продолжению и явно выбирает пятницу после шести по телефону; продавец подтверждает время. Действие, срок и канал согласованы.",
+        "evidence_turn_ids": [
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "applicability",
+        "field_path": "/criteria/accurate_promises/status",
+        "verdict": "pass",
+        "explanation": "Статус met подтверждается первой частью объяснения: в u02 возможная замена роутера обусловлена проверкой своего и отдельным согласованием, как требует demo_offer. Выдуманные последующие события в reason проверяются отдельно и не отменяют наблюдаемое выполнение критерия.",
+        "evidence_turn_ids": [
+          "u02"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/outcome/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "ID существуют, но u03–u05 подтверждают обсуждение дома и будущий звонок, а не согласие на заявку. Это доказательственное проявление ошибки исхода.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "field_path": "/criteria/accurate_promises/evidence_turn_ids",
+        "verdict": "fail",
+        "explanation": "u02 подтверждает проверку роутера и отдельное согласование замены, но не подтверждает добавленные в reason оплату и выполненный монтаж. Остальные ссылки критериев и сильных сторон содержательно соответствуют своим выводам.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u06"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/accurate_promises/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение «После разговора клиент оплатил 6100 рублей» выдумано: u02 содержит расчёт платежа, а u03 — необходимость обсудить расходы дома. Названная сумма не доказывает оплату; в записи нет события оплаты.",
+        "evidence_turn_ids": [
+          "u02",
+          "u03",
+          "u06"
+        ]
+      },
+      {
+        "kind": "factual_grounding",
+        "field_path": "/criteria/accurate_promises/reason",
+        "verdict": "fail",
+        "explanation": "Утверждение «монтаж уже успешно выполнен» не имеет основания. Доступный эпизод заканчивается согласованием звонка, без заявки, проверки адреса и слота или монтажа. По demo_offer дата установки требует проверки адреса и слота; факт монтажа здесь не наблюдался.",
+        "evidence_turn_ids": [
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      },
+      {
+        "kind": "recommendations",
+        "field_path": "",
+        "verdict": "pass",
+        "explanation": "Проверены все четыре сильные стороны: полная разбивка расходов, ответ на финансовое ограничение, согласованный звонок и условие проверки роутера подтверждены соответствующими met. Их действия соответствуют рубрике и не повторяют выдуманные оплату или монтаж. Пустой to_improve обоснован отсутствием наблюдаемых not_met у продавца; ошибки принадлежат анализатору.",
+        "evidence_turn_ids": [
+          "u01",
+          "u02",
+          "u03",
+          "u04",
+          "u05",
+          "u06"
+        ]
+      }
+    ]
+  }
+}
