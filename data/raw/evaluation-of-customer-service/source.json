@@ -1,0 +1,9 @@
+{
+  "dataset": "katarinaaaaa/evaluation-of-customer-service",
+  "url": "https://huggingface.co/datasets/katarinaaaaa/evaluation-of-customer-service",
+  "revision": "3d141a4d6135389f47d9467d6d31d61cd9e9f173",
+  "downloaded_at": "2026-11-28",
+  "declared_license": "apache-2.0",
+  "sha256": "fdab85b3afcdac25474abe4dd1e7591e634b368555eb448b46791eb644d87641",
+  "rows": 5000
+}

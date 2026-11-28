@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "seed": 20261128,
+  "is_synthetic": true,
+  "generation_method": "seeded scenario templates, no LLM",
+  "source_dataset": "katarinaaaaa/evaluation-of-customer-service",
+  "source_url": "https://huggingface.co/datasets/katarinaaaaa/evaluation-of-customer-service",
+  "source_file_sha256": "fdab85b3afcdac25474abe4dd1e7591e634b368555eb448b46791eb644d87641",
+  "source_declared_license": "Apache-2.0",
+  "source_rows": 5000,
+  "unique_parsed_source_dialogues": 2497,
+  "unparsed_source_rows": 10,
+  "telecom_reference_dialogues": 55,
+  "conversations": 5000,
+  "months": {
+    "2026-11": 2500,
+    "2026-10": 2500
+  },
+  "employees": 4,
+  "distinct_transcripts": 5000,
+  "annotation_status": "generator expected labels; independent human review pending",
+  "all_metadata_simulated": true,
+  "source_revision": "3d141a4d6135389f47d9467d6d31d61cd9e9f173",
+  "monthly_files": [
+    {
+      "path": "2026-10/conversations.jsonl",
+      "rows": 2500,
+      "sha256": "2d2e904c3652e5e17f7bd7f6c487c9d49252f51a61e6c4692741f68498dd383c"
+    },
+    {
+      "path": "2026-10/expected_annotations.jsonl",
+      "rows": 2500,
+      "sha256": "68924be562765bd40a007639d02d65a7319985e82cf9d6e9e7a2be5fe4fb3d4f"
+    },
+    {
+      "path": "2026-11/conversations.jsonl",
+      "rows": 2500,
+      "sha256": "37d2bda0cfe9f6cb0286169d82377fe71d5718b7385f42b0217b86684123053f"
+    },
+    {
+      "path": "2026-11/expected_annotations.jsonl",
+      "rows": 2500,
+      "sha256": "417e488ca97c68846fe81c5adf610db55d4bef172af81d0c5cf5be4f87e55455"
+    }
+  ]
+}

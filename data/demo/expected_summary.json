@@ -1,0 +1,598 @@
+{
+  "origin": "generator_expected_not_real_model_output",
+  "notice": "For validation and demonstration planning only. Never substitute for actual analyzer results.",
+  "employees_months": [
+    {
+      "month": "2026-10",
+      "employee_id": "seller_01",
+      "employee_name": "Алексей Смирнов",
+      "conversations": 625,
+      "outcomes": {
+        "application_agreed": 175,
+        "unknown": 40,
+        "deferred": 191,
+        "declined": 219
+      },
+      "sentiment_start": {
+        "negative": 138,
+        "neutral": 405,
+        "positive": 82
+      },
+      "sentiment_end": {
+        "neutral": 310,
+        "unclear": 40,
+        "negative": 131,
+        "positive": 144
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "not_met": 102,
+          "met": 511,
+          "insufficient_data": 12
+        },
+        "price_transparency": {
+          "met": 394,
+          "not_met": 219,
+          "insufficient_data": 12
+        },
+        "equipment_explanation": {
+          "not_met": 59,
+          "not_applicable": 249,
+          "met": 305,
+          "insufficient_data": 12
+        },
+        "objection_handling": {
+          "met": 508,
+          "not_met": 105,
+          "insufficient_data": 12
+        },
+        "next_step": {
+          "met": 311,
+          "not_applicable": 247,
+          "not_met": 55,
+          "insufficient_data": 12
+        },
+        "accurate_promises": {
+          "met": 255,
+          "not_applicable": 305,
+          "not_met": 53,
+          "insufficient_data": 12
+        }
+      },
+      "to_improve": {
+        "needs_discovery": 102,
+        "equipment_explanation": 59,
+        "price_transparency": 219,
+        "objection_handling": 105,
+        "next_step": 55,
+        "accurate_promises": 53
+      },
+      "what_is_good": {
+        "price_transparency": 394,
+        "objection_handling": 508,
+        "accurate_promises": 255,
+        "next_step": 311,
+        "needs_discovery": 511,
+        "equipment_explanation": 305
+      }
+    },
+    {
+      "month": "2026-10",
+      "employee_id": "seller_02",
+      "employee_name": "Мария Волкова",
+      "conversations": 625,
+      "outcomes": {
+        "application_agreed": 138,
+        "declined": 228,
+        "deferred": 219,
+        "unknown": 40
+      },
+      "sentiment_start": {
+        "neutral": 412,
+        "positive": 82,
+        "negative": 131
+      },
+      "sentiment_end": {
+        "neutral": 310,
+        "positive": 160,
+        "unclear": 47,
+        "negative": 108
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "not_met": 218,
+          "met": 390,
+          "insufficient_data": 17
+        },
+        "price_transparency": {
+          "not_met": 92,
+          "met": 516,
+          "insufficient_data": 17
+        },
+        "equipment_explanation": {
+          "met": 295,
+          "not_applicable": 249,
+          "not_met": 64,
+          "insufficient_data": 17
+        },
+        "objection_handling": {
+          "met": 527,
+          "not_met": 81,
+          "insufficient_data": 17
+        },
+        "next_step": {
+          "met": 305,
+          "not_applicable": 251,
+          "not_met": 52,
+          "insufficient_data": 17
+        },
+        "accurate_promises": {
+          "not_met": 61,
+          "met": 245,
+          "not_applicable": 302,
+          "insufficient_data": 17
+        }
+      },
+      "to_improve": {
+        "needs_discovery": 218,
+        "price_transparency": 92,
+        "accurate_promises": 61,
+        "equipment_explanation": 64,
+        "next_step": 52,
+        "objection_handling": 81
+      },
+      "what_is_good": {
+        "equipment_explanation": 295,
+        "objection_handling": 527,
+        "next_step": 305,
+        "needs_discovery": 390,
+        "price_transparency": 516,
+        "accurate_promises": 245
+      }
+    },
+    {
+      "month": "2026-10",
+      "employee_id": "seller_03",
+      "employee_name": "Даниил Орлов",
+      "conversations": 625,
+      "outcomes": {
+        "application_agreed": 219,
+        "declined": 238,
+        "deferred": 128,
+        "unknown": 40
+      },
+      "sentiment_start": {
+        "positive": 99,
+        "neutral": 397,
+        "negative": 129
+      },
+      "sentiment_end": {
+        "neutral": 307,
+        "unclear": 45,
+        "positive": 154,
+        "negative": 119
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "met": 511,
+          "not_met": 97,
+          "insufficient_data": 17
+        },
+        "price_transparency": {
+          "met": 504,
+          "not_met": 104,
+          "insufficient_data": 17
+        },
+        "equipment_explanation": {
+          "not_met": 67,
+          "not_applicable": 238,
+          "met": 303,
+          "insufficient_data": 17
+        },
+        "objection_handling": {
+          "met": 510,
+          "not_met": 98,
+          "insufficient_data": 17
+        },
+        "next_step": {
+          "met": 219,
+          "not_applicable": 261,
+          "not_met": 128,
+          "insufficient_data": 17
+        },
+        "accurate_promises": {
+          "met": 259,
+          "not_applicable": 302,
+          "insufficient_data": 17,
+          "not_met": 47
+        }
+      },
+      "to_improve": {
+        "equipment_explanation": 67,
+        "needs_discovery": 97,
+        "objection_handling": 98,
+        "next_step": 128,
+        "price_transparency": 104,
+        "accurate_promises": 47
+      },
+      "what_is_good": {
+        "needs_discovery": 511,
+        "price_transparency": 504,
+        "objection_handling": 510,
+        "accurate_promises": 259,
+        "next_step": 219,
+        "equipment_explanation": 303
+      }
+    },
+    {
+      "month": "2026-10",
+      "employee_id": "seller_04",
+      "employee_name": "Ольга Белова",
+      "conversations": 625,
+      "outcomes": {
+        "unknown": 40,
+        "deferred": 226,
+        "application_agreed": 112,
+        "declined": 247
+      },
+      "sentiment_start": {
+        "positive": 111,
+        "neutral": 381,
+        "negative": 133
+      },
+      "sentiment_end": {
+        "neutral": 323,
+        "unclear": 40,
+        "positive": 140,
+        "negative": 122
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "met": 513,
+          "not_met": 99,
+          "insufficient_data": 13
+        },
+        "price_transparency": {
+          "met": 503,
+          "not_met": 109,
+          "insufficient_data": 13
+        },
+        "equipment_explanation": {
+          "not_applicable": 242,
+          "not_met": 63,
+          "met": 307,
+          "insufficient_data": 13
+        },
+        "objection_handling": {
+          "met": 404,
+          "not_met": 208,
+          "insufficient_data": 13
+        },
+        "next_step": {
+          "not_applicable": 274,
+          "met": 287,
+          "not_met": 51,
+          "insufficient_data": 13
+        },
+        "accurate_promises": {
+          "not_applicable": 305,
+          "met": 262,
+          "not_met": 45,
+          "insufficient_data": 13
+        }
+      },
+      "to_improve": {
+        "price_transparency": 109,
+        "equipment_explanation": 63,
+        "objection_handling": 208,
+        "needs_discovery": 99,
+        "next_step": 51,
+        "accurate_promises": 45
+      },
+      "what_is_good": {
+        "needs_discovery": 513,
+        "price_transparency": 503,
+        "objection_handling": 404,
+        "next_step": 287,
+        "equipment_explanation": 307,
+        "accurate_promises": 262
+      }
+    },
+    {
+      "month": "2026-11",
+      "employee_id": "seller_01",
+      "employee_name": "Алексей Смирнов",
+      "conversations": 625,
+      "outcomes": {
+        "application_agreed": 213,
+        "declined": 194,
+        "deferred": 188,
+        "unknown": 30
+      },
+      "sentiment_start": {
+        "neutral": 390,
+        "negative": 160,
+        "positive": 75
+      },
+      "sentiment_end": {
+        "neutral": 347,
+        "negative": 117,
+        "positive": 120,
+        "unclear": 41
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "met": 559,
+          "insufficient_data": 10,
+          "not_met": 56
+        },
+        "price_transparency": {
+          "met": 451,
+          "not_met": 164,
+          "insufficient_data": 10
+        },
+        "equipment_explanation": {
+          "not_applicable": 265,
+          "met": 308,
+          "insufficient_data": 10,
+          "not_met": 42
+        },
+        "objection_handling": {
+          "met": 568,
+          "not_met": 47,
+          "insufficient_data": 10
+        },
+        "next_step": {
+          "met": 373,
+          "not_applicable": 214,
+          "not_met": 28,
+          "insufficient_data": 10
+        },
+        "accurate_promises": {
+          "met": 276,
+          "not_applicable": 309,
+          "not_met": 30,
+          "insufficient_data": 10
+        }
+      },
+      "to_improve": {
+        "next_step": 28,
+        "price_transparency": 164,
+        "objection_handling": 47,
+        "accurate_promises": 30,
+        "needs_discovery": 56,
+        "equipment_explanation": 42
+      },
+      "what_is_good": {
+        "needs_discovery": 559,
+        "price_transparency": 451,
+        "objection_handling": 568,
+        "accurate_promises": 276,
+        "next_step": 373,
+        "equipment_explanation": 308
+      }
+    },
+    {
+      "month": "2026-11",
+      "employee_id": "seller_02",
+      "employee_name": "Мария Волкова",
+      "conversations": 625,
+      "outcomes": {
+        "application_agreed": 181,
+        "declined": 203,
+        "deferred": 211,
+        "unknown": 30
+      },
+      "sentiment_start": {
+        "neutral": 402,
+        "negative": 132,
+        "positive": 91
+      },
+      "sentiment_end": {
+        "neutral": 331,
+        "negative": 90,
+        "unclear": 47,
+        "positive": 157
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "not_met": 148,
+          "met": 468,
+          "insufficient_data": 9
+        },
+        "price_transparency": {
+          "met": 575,
+          "insufficient_data": 9,
+          "not_met": 41
+        },
+        "equipment_explanation": {
+          "not_applicable": 254,
+          "met": 331,
+          "insufficient_data": 9,
+          "not_met": 31
+        },
+        "objection_handling": {
+          "met": 575,
+          "not_met": 41,
+          "insufficient_data": 9
+        },
+        "next_step": {
+          "met": 354,
+          "not_applicable": 224,
+          "not_met": 38,
+          "insufficient_data": 9
+        },
+        "accurate_promises": {
+          "not_applicable": 305,
+          "met": 277,
+          "not_met": 34,
+          "insufficient_data": 9
+        }
+      },
+      "to_improve": {
+        "needs_discovery": 148,
+        "accurate_promises": 34,
+        "objection_handling": 41,
+        "next_step": 38,
+        "equipment_explanation": 31,
+        "price_transparency": 41
+      },
+      "what_is_good": {
+        "price_transparency": 575,
+        "objection_handling": 575,
+        "next_step": 354,
+        "needs_discovery": 468,
+        "equipment_explanation": 331,
+        "accurate_promises": 277
+      }
+    },
+    {
+      "month": "2026-11",
+      "employee_id": "seller_03",
+      "employee_name": "Даниил Орлов",
+      "conversations": 625,
+      "outcomes": {
+        "declined": 212,
+        "deferred": 145,
+        "unknown": 30,
+        "application_agreed": 238
+      },
+      "sentiment_start": {
+        "negative": 131,
+        "neutral": 404,
+        "positive": 90
+      },
+      "sentiment_end": {
+        "positive": 146,
+        "neutral": 331,
+        "unclear": 48,
+        "negative": 100
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "met": 561,
+          "not_met": 52,
+          "insufficient_data": 12
+        },
+        "price_transparency": {
+          "met": 571,
+          "not_met": 42,
+          "insufficient_data": 12
+        },
+        "equipment_explanation": {
+          "not_met": 29,
+          "met": 337,
+          "not_applicable": 247,
+          "insufficient_data": 12
+        },
+        "objection_handling": {
+          "met": 572,
+          "insufficient_data": 12,
+          "not_met": 41
+        },
+        "next_step": {
+          "not_applicable": 230,
+          "met": 283,
+          "not_met": 100,
+          "insufficient_data": 12
+        },
+        "accurate_promises": {
+          "met": 278,
+          "not_applicable": 306,
+          "not_met": 29,
+          "insufficient_data": 12
+        }
+      },
+      "to_improve": {
+        "equipment_explanation": 29,
+        "needs_discovery": 52,
+        "next_step": 100,
+        "accurate_promises": 29,
+        "price_transparency": 42,
+        "objection_handling": 41
+      },
+      "what_is_good": {
+        "needs_discovery": 561,
+        "price_transparency": 571,
+        "objection_handling": 572,
+        "accurate_promises": 278,
+        "equipment_explanation": 337,
+        "next_step": 283
+      }
+    },
+    {
+      "month": "2026-11",
+      "employee_id": "seller_04",
+      "employee_name": "Ольга Белова",
+      "conversations": 625,
+      "outcomes": {
+        "declined": 222,
+        "deferred": 217,
+        "application_agreed": 156,
+        "unknown": 30
+      },
+      "sentiment_start": {
+        "negative": 122,
+        "neutral": 403,
+        "positive": 100
+      },
+      "sentiment_end": {
+        "negative": 83,
+        "positive": 148,
+        "neutral": 349,
+        "unclear": 45
+      },
+      "criteria_status_counts": {
+        "needs_discovery": {
+          "met": 561,
+          "not_met": 50,
+          "insufficient_data": 14
+        },
+        "price_transparency": {
+          "met": 570,
+          "not_met": 41,
+          "insufficient_data": 14
+        },
+        "equipment_explanation": {
+          "met": 317,
+          "not_met": 33,
+          "not_applicable": 261,
+          "insufficient_data": 14
+        },
+        "objection_handling": {
+          "met": 438,
+          "not_met": 173,
+          "insufficient_data": 14
+        },
+        "next_step": {
+          "not_applicable": 238,
+          "met": 344,
+          "not_met": 29,
+          "insufficient_data": 14
+        },
+        "accurate_promises": {
+          "not_applicable": 305,
+          "met": 280,
+          "not_met": 26,
+          "insufficient_data": 14
+        }
+      },
+      "to_improve": {
+        "needs_discovery": 50,
+        "equipment_explanation": 33,
+        "accurate_promises": 26,
+        "objection_handling": 173,
+        "next_step": 29,
+        "price_transparency": 41
+      },
+      "what_is_good": {
+        "needs_discovery": 561,
+        "price_transparency": 570,
+        "equipment_explanation": 317,
+        "objection_handling": 438,
+        "accurate_promises": 280,
+        "next_step": 344
+      }
+    }
+  ]
+}

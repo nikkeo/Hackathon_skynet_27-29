@@ -1,0 +1,22 @@
+[
+  {
+    "employee_id": "seller_01",
+    "name": "Алексей Смирнов",
+    "is_synthetic": true
+  },
+  {
+    "employee_id": "seller_02",
+    "name": "Мария Волкова",
+    "is_synthetic": true
+  },
+  {
+    "employee_id": "seller_03",
+    "name": "Даниил Орлов",
+    "is_synthetic": true
+  },
+  {
+    "employee_id": "seller_04",
+    "name": "Ольга Белова",
+    "is_synthetic": true
+  }
+]
