@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.venv
+__pycache__
+.pytest_cache
+runtime
+reports
+data/raw
+data/demo/2026-10
+data/demo/2026-11
+data/evaluation/review.xlsx
+*.pyc

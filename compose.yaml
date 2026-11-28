@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./runtime:/app/runtime
+      - ./data:/app/data:ro
+    restart: unless-stopped
+  worker:
+    build: .
+    env_file: .env
+    profiles: ["tools"]
+    volumes:
+      - ./runtime:/app/runtime
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+    command: ["status"]

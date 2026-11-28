@@ -1,2 +1,16 @@
 /data/raw/evaluation-of-customer-service/dataset.json
 /scripts/__pycache__/
+/data/raw/evaluation_sources/
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+/runtime/
+/reports/
+/dist/
+/build/

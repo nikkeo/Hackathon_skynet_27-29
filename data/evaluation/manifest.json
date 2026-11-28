@@ -1,0 +1,188 @@
+{
+  "version": "skynet-eval-v1-draft",
+  "human_approved": false,
+  "ready_for_quality_claims": false,
+  "rubric_version": "skynet-sales-v1-draft",
+  "cases": 60,
+  "few_shot_examples": 6,
+  "split_counts": {
+    "development": 20,
+    "judge_calibration": 20,
+    "holdout": 20
+  },
+  "focus_coverage": {
+    "needs_discovery": 10,
+    "price_transparency": 10,
+    "equipment_explanation": 10,
+    "objection_handling": 10,
+    "next_step": 10,
+    "accurate_promises": 10
+  },
+  "source_counts": {
+    "talkmap/telecom-conversation-corpus": 38,
+    "kapibala-ai/kapibala-sales-dialogues": 22
+  },
+  "source_family_count": 60,
+  "outcome_counts": {
+    "application_agreed": 12,
+    "deferred": 26,
+    "declined": 12,
+    "unknown": 10
+  },
+  "criterion_status_counts": {
+    "met": 136,
+    "not_applicable": 167,
+    "not_met": 42,
+    "insufficient_data": 15
+  },
+  "coverage_by_split": {
+    "development": {
+      "outcomes": {
+        "application_agreed": 4,
+        "deferred": 8,
+        "declined": 5,
+        "unknown": 3
+      },
+      "criteria": {
+        "needs_discovery": {
+          "met": 4,
+          "not_met": 2,
+          "not_applicable": 14
+        },
+        "price_transparency": {
+          "met": 7,
+          "not_met": 2,
+          "insufficient_data": 1,
+          "not_applicable": 10
+        },
+        "equipment_explanation": {
+          "not_applicable": 14,
+          "met": 5,
+          "not_met": 1
+        },
+        "objection_handling": {
+          "not_applicable": 4,
+          "not_met": 7,
+          "met": 9
+        },
+        "next_step": {
+          "met": 9,
+          "not_applicable": 6,
+          "insufficient_data": 2,
+          "not_met": 3
+        },
+        "accurate_promises": {
+          "not_applicable": 15,
+          "met": 4,
+          "not_met": 1
+        }
+      }
+    },
+    "judge_calibration": {
+      "outcomes": {
+        "declined": 4,
+        "unknown": 3,
+        "application_agreed": 3,
+        "deferred": 10
+      },
+      "criteria": {
+        "needs_discovery": {
+          "not_met": 2,
+          "insufficient_data": 1,
+          "not_applicable": 11,
+          "met": 6
+        },
+        "price_transparency": {
+          "not_applicable": 12,
+          "not_met": 2,
+          "met": 6
+        },
+        "equipment_explanation": {
+          "not_applicable": 13,
+          "not_met": 3,
+          "met": 3,
+          "insufficient_data": 1
+        },
+        "objection_handling": {
+          "not_met": 6,
+          "not_applicable": 2,
+          "met": 11,
+          "insufficient_data": 1
+        },
+        "next_step": {
+          "not_applicable": 4,
+          "insufficient_data": 3,
+          "met": 12,
+          "not_met": 1
+        },
+        "accurate_promises": {
+          "not_applicable": 12,
+          "met": 7,
+          "not_met": 1
+        }
+      }
+    },
+    "holdout": {
+      "outcomes": {
+        "deferred": 8,
+        "declined": 3,
+        "application_agreed": 5,
+        "unknown": 4
+      },
+      "criteria": {
+        "needs_discovery": {
+          "met": 13,
+          "not_applicable": 5,
+          "insufficient_data": 1,
+          "not_met": 1
+        },
+        "price_transparency": {
+          "not_applicable": 14,
+          "met": 5,
+          "not_met": 1
+        },
+        "equipment_explanation": {
+          "met": 9,
+          "not_applicable": 10,
+          "not_met": 1
+        },
+        "objection_handling": {
+          "not_applicable": 6,
+          "met": 9,
+          "not_met": 4,
+          "insufficient_data": 1
+        },
+        "next_step": {
+          "met": 11,
+          "not_applicable": 3,
+          "not_met": 3,
+          "insufficient_data": 3
+        },
+        "accurate_promises": {
+          "not_applicable": 12,
+          "met": 6,
+          "not_met": 1,
+          "insufficient_data": 1
+        }
+      }
+    }
+  },
+  "all_target_dialogues_are_adapted": true,
+  "source_labels_used": false,
+  "all_annotations_are_assistant_drafts": true,
+  "known_limits": [
+    "Only 20 proposed final holdout cases",
+    "Both source datasets are synthetic",
+    "Translated/domain-adapted input; no real SkyNet conversations",
+    "Original salesperson behaviour and outcomes are not preserved",
+    "Human review and judge calibration not yet performed",
+    "Shared source phrasing with training data cannot be ruled out"
+  ],
+  "files_sha256": {
+    "rubric.yaml": "3febe433a2740450807ec0bd561e16cfb896e0a10922aee5d9f686184db017f5",
+    "conversations.jsonl": "0d3190f6e29d00d51c431b785e2321b7b5f9bf3c01cd7f342bf6eca54851a7c4",
+    "annotations.draft.jsonl": "791ee6f902d11d880d56827033730a688dec8db5f73b8ea22b528b8d13a87a47",
+    "few_shot.json": "713d7d4fee10968fbd864c458f8a0daa7d332ab0705c956d5755e66a73f9d593",
+    "sources/source_references.jsonl": "167fa1847d8434d1b64335e066f9e102dae267fab27911d30a048ed0039933d8"
+  }
+}

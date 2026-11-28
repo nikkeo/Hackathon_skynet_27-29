@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "judgment"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conversation_id",
+        "verdict",
+        "checks"
+      ],
+      "properties": {
+        "conversation_id": {
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "insufficient_data"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "field_path",
+              "verdict",
+              "explanation",
+              "evidence_turn_ids"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "outcome_and_sentiment",
+                  "applicability",
+                  "evidence",
+                  "factual_grounding",
+                  "recommendations"
+                ]
+              },
+              "field_path": {
+                "type": "string"
+              },
+              "verdict": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "insufficient_data"
+                ]
+              },
+              "explanation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_turn_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

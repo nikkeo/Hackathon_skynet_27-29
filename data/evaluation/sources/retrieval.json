@@ -1,0 +1,42 @@
+{
+  "extraction_date": "2026-11-28",
+  "datasets": [
+    {
+      "dataset": "kapibala-ai/kapibala-sales-dialogues",
+      "revision": "c94eb4fbc32d6f73f15bdb3dfc84600afd809844",
+      "declared_license": "cc-by-4.0",
+      "revision_verified_after_extraction": true
+    },
+    {
+      "dataset": "talkmap/telecom-conversation-corpus",
+      "revision": "c8bfc7797a347b493f65fdc4e4c9694a8a19b56f",
+      "declared_license": "mit",
+      "revision_verified_after_extraction": true
+    }
+  ],
+  "cached_downloads": [
+    {
+      "local_cache_file": "kapibala_conversations.jsonl",
+      "sha256": "ea10d0469f210e2d146e8e6483ad52706c645731d2e6d0e46df37c239898fe58",
+      "bytes": 6179365
+    },
+    {
+      "local_cache_file": "kapibala_meta.jsonl",
+      "sha256": "6e838c0f17787cbba7a4385dfb64e5d0444005b9f2c9c0691036bb46f9879099",
+      "bytes": 216771
+    },
+    {
+      "local_cache_file": "talkmap_first100.json",
+      "sha256": "44dd567f8ace3ce7e5260639157f68ca1782cb098439a62024ecf7297a3a6aff",
+      "bytes": 31859
+    },
+    {
+      "local_cache_file": "talkmap_rows_3000.json",
+      "sha256": "79e1b87367b0d20824e6fa0955db99f145b8145c83e53ee579bac670581b07c3",
+      "bytes": 936450
+    }
+  ],
+  "talkmap_sampling": "Viewer default/train rows 0..2999, 30 pages of 100; not the full CSV",
+  "source_selection": "22 English baseline standard conversations with unique setting IDs; 38 unique Talkmap conversation IDs",
+  "license_and_provenance_note": "Card-declared licenses; both sources describe synthetic data; no source output labels used."
+}

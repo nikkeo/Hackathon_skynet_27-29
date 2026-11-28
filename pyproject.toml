@@ -1,0 +1,31 @@
+[project]
+name = "skynet-signal"
+version = "0.1.0"
+description = "Local conversation analysis and evaluation environment with OpenRouter"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "httpx>=0.27,<1",
+  "pydantic-settings>=2.6,<3",
+  "PyYAML>=6,<7",
+  "jsonschema>=4.23,<5",
+]
+
+[project.scripts]
+skynet = "skynet_signal.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+evaluation = ["openpyxl>=3.1,<4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skynet_signal"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
