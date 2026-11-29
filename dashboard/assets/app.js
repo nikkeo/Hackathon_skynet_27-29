@@ -40,7 +40,9 @@ async function boot() {
   try {
     state.page = 1;
     const filters = await api("/api/filters");
-    state.employee = options($("employee"), filters.employees.map(e => ({value: e.id, label: e.name})), state.employee, "Нет сотрудников");
+    const employees = filters.employees.map(e => ({value: e.id, label: e.name}));
+    if (employees.length) employees.unshift({value: "", label: "Все сотрудники"});
+    state.employee = options($("employee"), employees, state.employee, "Нет сотрудников");
     state.month = options($("month"), [...filters.months].reverse().map(m => ({value: m, label: monthLabel(m)})), state.month, "Нет периодов");
     $("empty-state").hidden = filters.conversation_count > 0;
     await refresh();
@@ -71,8 +73,12 @@ async function refresh() {
 }
 function renderDashboard(data) {
   const s = data.summary, before = data.previous_summary;
-  $("employee-name").textContent = state.employee ? $("employee").selectedOptions[0].textContent : "Эффективность сотрудников";
-  $("scope").textContent = `${state.employee ? $("employee").selectedOptions[0].textContent : "Нет сотрудников"} · ${monthLabel(data.month)}`;
+  $("employee-name").textContent = state.employee ? $("employee").selectedOptions[0].textContent : "Общий обзор";
+  $("overview-label").textContent = state.employee ? "СОТРУДНИК / ЛИЧНЫЙ ОБЗОР" : "КОМАНДА / ОБЩИЙ ОБЗОР";
+  $("scope").textContent = `${state.employee ? $("employee").selectedOptions[0].textContent : "Все сотрудники"} · ${monthLabel(data.month)}`;
+  $("improve-label").textContent = state.employee ? "ИНДИВИДУАЛЬНЫЙ ПЛАН РАЗВИТИЯ" : "НАПРАВЛЕНИЯ РАЗВИТИЯ КОМАНДЫ";
+  $("improve-description").textContent = state.employee ? "Повторяющиеся замечания в консультациях сотрудника." : "Повторяющиеся замечания в консультациях всех сотрудников.";
+  $("good-label").textContent = state.employee ? "СИЛЬНЫЕ СТОРОНЫ СОТРУДНИКА" : "СИЛЬНЫЕ СТОРОНЫ КОМАНДЫ";
   $("coverage").textContent = `Рассчитано по ${num(s.included_conversations)} из ${num(s.total_conversations)} разговоров`;
   $("data-label").textContent = state.dataset === "evaluation_candidate" ? "Учебный оценочный набор" : data.is_synthetic ? "Учебные данные" : s.total_conversations ? "Результаты анализа" : "Нет загруженных разговоров";
   $("comparison").textContent = data.previous_month ? `Изменение к ${monthLabel(data.previous_month)}` : "Нет периода для сравнения";
@@ -86,7 +92,16 @@ function renderDashboard(data) {
   }
   $("tones").replaceChildren();
   Object.entries(tones).forEach(([key, name]) => {
-    const line = el("span"); line.append(el("i", key), document.createTextNode(`${name} `), el("b", null, pct(s.sentiment_rates[key]))); $("tones").append(line);
+    const rate = s.sentiment_rates[key], count = s.sentiment_end[key];
+    const color = `var(--sp-${{positive:"green", neutral:"neutral", negative:"red", unclear:"unclear"}[key]})`;
+    const card = el("article", "sp-tone-card");
+    const ring = svg("svg", {viewBox:"0 0 100 100",role:"img","aria-label":`${name}: ${pct(rate)}, ${num(count)} из ${num(s.included_conversations)} разговоров`});
+    ring.append(svg("circle", {cx:50,cy:50,r:40,fill:"none",stroke:"var(--sp-line)","stroke-width":8}));
+    if (rate > 0) ring.append(svg("circle", {cx:50,cy:50,r:40,fill:"none",stroke:color,"stroke-width":8,pathLength:100,
+      "stroke-dasharray":`${Math.max(0, Math.min(100, rate*100))} 100`,"stroke-linecap":"round",transform:"rotate(-90 50 50)"}));
+    ring.append(svg("text", {x:50,y:52,"text-anchor":"middle","dominant-baseline":"middle",fill:"var(--sp-ink)","font-size":19,"font-weight":600},pct(rate)));
+    card.append(ring, el("b", null, name), el("small", null, s.included_conversations ? `${num(count)} из ${num(s.included_conversations)}` : "Нет данных"));
+    $("tones").append(card);
   });
   $("quality-note").textContent = `${s.without_current_analysis ? `Без актуального разбора: ${num(s.without_current_analysis)}. ` : ""}${s.needs_review ? `Требуют проверки и исключены из метрик: ${num(s.needs_review)}. ` : ""}Проверено судьёй: ${num(s.judge_checked)}. ${data.assets_are_draft ? "Рубрика и примеры находятся на настройке." : ""}`;
   $("improve-rows").replaceChildren();
@@ -111,13 +126,13 @@ function emptyRow(body, columns, text) {const row = el("tr"), cell = el("td", "s
 function renderJournal(data) {
   $("journal-count").textContent = `${num(data.total)} разговоров · нажмите на номер, чтобы открыть разбор`;
   $("journal-rows").replaceChildren();
-  if (!data.items.length) emptyRow($("journal-rows"), 7, "Разговоров за выбранный период нет.");
+  if (!data.items.length) emptyRow($("journal-rows"), 8, "Разговоров за выбранный период нет.");
   data.items.forEach(item => {
     const row = el("tr"), first = el("td"), button = el("button", "sp-call-open", item.conversation_id);
     button.addEventListener("click", () => openCase(item.conversation_id)); first.append(button);
     const date = new Intl.DateTimeFormat("ru-RU", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow"}).format(new Date(item.started_at));
     const duration = item.duration_seconds == null ? "—" : `${Math.floor(item.duration_seconds/60)}:${String(item.duration_seconds%60).padStart(2,"0")}`;
-    row.append(first, el("td", null, date), el("td", null, duration), el("td", null, outcomes[item.outcome] || "Нет разбора"),
+    row.append(first, el("td", null, item.employee_name), el("td", null, date), el("td", null, duration), el("td", null, outcomes[item.outcome] || "Нет разбора"),
       el("td", null, tones[item.sentiment_end] || "—"), el("td", null, num(item.issue_count)),
       el("td", null, item.judge_verdict === "pass" ? "Проверен судьёй" : item.judge_verdict ? "Нужна проверка" : "Не проверен судьёй"));
     $("journal-rows").append(row);
@@ -182,11 +197,11 @@ function renderChart(container, rows, rates) {
     rows.forEach((r,i)=>{
       if(!r.included_conversations || s.value(r)==null){flush();return;}
       const value=s.value(r),px=x(i),py=y(value);
-      const mark=rates?svg("circle",{cx:px,cy:py,r:4,fill:s.color}):svg("rect",{x:px+(si?1:-15),y:py,width:14,height:Math.max(0,y(0)-py),rx:2,fill:s.color});
-      mark.append(svg("title",{},`${monthLabel(r.month)} · ${s.label}: ${rates?pct(value):num(value)}`));chart.append(mark);if(rates)segment.push(`${px},${py}`);
+      const mark=svg("circle",{cx:px,cy:py,r:4,fill:s.color});
+      mark.append(svg("title",{},`${monthLabel(r.month)} · ${s.label}: ${rates?pct(value):num(value)}`));chart.append(mark);segment.push(`${px},${py}`);
     });flush();
   });
-  const legend=el("div","sp-chart-legend");series.forEach(s=>{const item=el("span"),swatch=el("i");swatch.style.background=s.color;item.append(swatch,document.createTextNode(s.label));legend.append(item);});
+  const legend=el("div","sp-chart-legend");series.forEach((s,i)=>{const item=el("span"),swatch=el("i");swatch.style.borderColor=s.color;swatch.style.borderTopStyle=i?"dashed":"solid";item.append(swatch,document.createTextNode(s.label));legend.append(item);});
   container.append(chart,legend);
 }
 function renderCharts(){if(!state.dashboard)return;renderChart($("volume-chart"),state.dashboard.monthly,false);renderChart($("rate-chart"),state.dashboard.monthly,true);}

@@ -45,7 +45,8 @@ python3 scripts/build_demo_dataset.py
 
 ## Документы
 
-- Презентация о сделанном: [HTML](docs/presentation.html) · [PDF](docs/presentation.pdf).
+- Презентация на 3 минуты по шаблону SkyNet: [PPTX](docs/presentation.pptx) · [HTML](docs/presentation.html) · [PDF](docs/presentation.pdf).
+- [Текст выступления с таймингом](docs/presentation-notes.md).
 - [Описание идеи и MVP](docs/idea.md).
 - [Исходная постановка задачи №6](docs/task.pdf).
 - [Исследование конкурентов](docs/research/competitors.md).

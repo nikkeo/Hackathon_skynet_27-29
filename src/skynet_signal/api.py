@@ -26,6 +26,13 @@ def create_app(settings=None, *, pipeline=None):
     app.state.pipeline = service
     app.mount("/assets", StaticFiles(directory=ROOT / "dashboard/assets"), name="assets")
 
+    @app.middleware("http")
+    async def fresh_dashboard(request, call_next):
+        response = await call_next(request)
+        if request.url.path == "/" or request.url.path.startswith("/assets/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(ROOT / "dashboard/index.html")
